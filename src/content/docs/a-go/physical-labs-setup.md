@@ -80,7 +80,7 @@ PC 에는 ROS 2 를 설치하지 않습니다. 앱은 네트워크로 로봇 안
 3. 창 `새 로봇 생성` 에서 **Lekiwi** (`모바일 베이스 + 로봇 팔`) 카드를 누릅니다.
 4. 빈 **로봇 설정** 탭이 열립니다. **로봇 저장** 을 누르기 전까지는 로봇 창고에 카드가 생기지 않습니다.
 
-![새 로봇 생성 창 — SO-101 · SO-102 · Lekiwi 카드를 고를 수 있고, 나머지 세 카드는 준비 중으로 흐리다](/img/physical_labs/new-robot-dialog.webp)
+![새 로봇 생성 창 — SO-101 · SO-102 · Lekiwi · Dual SO-102 카드를 고를 수 있고, reBot · Dual SO-101 카드는 준비 중으로 흐리다](/img/physical_labs/new-robot-dialog.webp)
 
 *A-Go(LeKiwi)는 앱에서 **Lekiwi** 로 보입니다.*
 

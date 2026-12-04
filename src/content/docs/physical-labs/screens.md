@@ -167,7 +167,7 @@ Physical Labs 창에는 운영체제의 제목 표시줄이 없습니다. 창을
 3. 그 기종의 빈 로봇으로 작업 화면이 열립니다. 제목은 기종 이름이고, 첫 탭은 **로봇 설정** 입니다.
 4. 이름과 포트를 채우고 **로봇 저장** 을 누릅니다. 저장해야 로봇 창고에 카드가 생깁니다. 채우는 방법은 [로봇 설정](/docs/physical-labs/robot-settings)에 있습니다.
 
-![새 로봇 생성 창 — SO-101 · SO-102 · Lekiwi 카드와, 준비 중인 reBot · Dual SO-101 · Dual SO-102 카드](/img/physical_labs/new-robot-dialog.webp)
+![새 로봇 생성 창 — SO-101 · SO-102 · Lekiwi · Dual SO-102 카드와, 준비 중인 reBot · Dual SO-101 카드](/img/physical_labs/new-robot-dialog.webp)
 
 *기종을 고르는 **새 로봇 생성** 창입니다. 오른쪽 아래 **취소** 로 닫습니다.*
 
