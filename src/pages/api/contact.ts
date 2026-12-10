@@ -4,10 +4,17 @@ import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 import { buildQuoteExcel, type QuoteItem } from '../../lib/buildQuoteExcel';
 
-const getEnv = (key: string): string =>
-  (import.meta.env[key] as string | undefined) ?? process.env[key] ?? '';
-
-const resend = new Resend(getEnv('RESEND_API_KEY'));
+// 비밀값 원칙: 환경변수는 요청 시점에 서버 런타임에서만 읽는다 (career-apply.ts 와 같은 방식).
+// 이 파일에는 Astro 의 "env 객체 통째" 표현(점 없이 끝나는 import·meta·env 나 대괄호 접근)을 주석에서도 쓰지 않는다 —
+// 그 표현이 있으면 Astro 4 가 빌드 때 .env 값을 번들에 문자열로 써 넣는다 (.agent/operations.md 참고).
+// Netlify Functions 는 process.env, 로컬 개발 서버는 Vite loadEnv 로 .env 를 직접 읽는다(셸 값 우선). 개발 분기는 빌드에서 제거된다.
+const runtimeEnv = async (): Promise<Record<string, string | undefined>> => {
+  if (import.meta.env.DEV) {
+    const { loadEnv } = await import('vite');
+    return loadEnv('development', process.cwd(), '');
+  }
+  return process.env;
+};
 
 interface ContactPayload {
   name: string;
@@ -178,9 +185,19 @@ export const POST: APIRoute = async ({ request }) => {
     })
   );
 
+  const env = await runtimeEnv();
+  let resend: Resend;
+  try {
+    // 키가 비면 SDK 가 생성 단계에서 예외를 던진다 — 예전에는 모듈 로드 실패(500)였고, 지금은 같은 500 을 JSON 으로 돌려준다
+    resend = new Resend(env.RESEND_API_KEY ?? '');
+  } catch {
+    console.error('Resend 설정 오류: RESEND_API_KEY 없음');
+    return new Response(JSON.stringify({ success: false, error: '이메일 전송에 실패했습니다.' }), { status: 500 });
+  }
+
   const { error } = await resend.emails.send({
-    from: getEnv('QUOTE_FROM'),
-    to: getEnv('QUOTE_TO'),
+    from: env.QUOTE_FROM ?? '',
+    to: env.QUOTE_TO ?? '',
     replyTo: body.email,
     subject: `[로보시지 문의] ${typeLabel} — ${body.name}`,
     html: buildEmailHtml(body),
