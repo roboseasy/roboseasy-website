@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CareerHeroTech from '../../components/career/CareerHeroTech.astro';
+import CareerProcess from '../../components/career/CareerProcess.astro';
+import CareerDocs from '../../components/career/CareerDocs.astro';
+import CareerShareMeta from '../../components/career/CareerShareMeta.astro';
+import { CAREER_ONLINE_APPLY_OPEN } from '../../lib/career-apply.mjs';
+import '../../styles/pages/career.css';
+
+// 채용 중인 공고를 앞에, 같은 상태끼리는 order 순
+const positions = (await getCollection('careers')).sort(
+  (a, b) => Number(a.data.status === 'closed') - Number(b.data.status === 'closed') || a.data.order - b.data.order,
+);
+const open = positions.filter((p) => p.data.status === 'open');
+// 검색·공유 설명은 공고 데이터에서 만든다 — 공고가 바뀌거나 마감돼도 설명이 따라간다
+const description = open.length
+  ? `로보시지(RoboSEasy) 채용 — 채용 중인 포지션: ${open.map((p) => p.data.title).join(', ')}. 직무 소개와 채용 절차를 확인하세요.`
+  : '로보시지(RoboSEasy) 채용 — 현재 채용 중인 포지션이 없습니다. 채용 절차와 회사 소개를 확인하세요.';
+// 공유 카드는 2줄 안팎에서 잘리므로 채용 중인 직무를 맨 앞에 둔다
+const shareDescription = open.length
+  ? `채용 중: ${open.map((p) => p.data.title).join(', ')}. 직무 소개와 채용 절차를 확인하세요.`
+  : '현재 채용 중인 포지션이 없습니다. 채용 절차와 회사 소개를 확인하세요.';
+// 모든 공고가 마감되면 WE ARE HIRING 이미지 대신 사이트 공통 공유 이미지(SeoMeta 기본값, 같은 1200×630)를 쓴다
+
+// 홈페이지 Hardware 카드(TheRobotStudio 공식 파트너)와 제품 목록(A-Ba(SO-ARM101), A-Go(LeKiwi)) 표기를 따른다.
+// 제품명 하이픈 뒤에 단어 결합자(U+2060)를 넣어 'A-' 나 'SO-' 에서 줄이 끊기지 않게 했다
+const areas = [
+  { en: 'Hardware', title: '로봇 하드웨어', desc: 'TheRobotStudio 공식 파트너입니다. A-⁠Ba(SO-⁠ARM101)와 A-⁠Go(LeKiwi) 등 누구나 시작할 수 있는 가격의 로봇을 선보입니다.' },
+  { en: 'Software', title: 'Physical Labs', desc: '로봇 데이터 수집부터 학습까지의 전 과정을 어떤 환경에서든 Physical Labs 하나로 진행할 수 있게 합니다.' },
+  { en: 'Education', title: '교육', desc: '개인부터 학교, 기업까지 다양한 고객에게 로봇과 Physical AI 교육 프로그램, 그리고 워크숍을 제공합니다.' },
+  { en: 'Community', title: '커뮤니티', desc: 'Physical AI 커뮤니티와 유튜브, SNS, 블로그로 로봇 기술과 소식을 함께 나눕니다.' },
+];
+---
+<BaseLayout
+  title="채용 | 로보시지 RoboSEasy"
+  description={description}
+  path="/career"
+  image={open.length ? '/img/career_img/og-career.png' : undefined}
+  shareTitle={open.length ? '로보시지 채용 — 함께할 동료를 찾습니다' : '로보시지 채용'}
+  shareDescription={shareDescription}
+  bodyClass="career-page"
+>
+  <CareerShareMeta slot="head" alt={open.length ? undefined : '로보시지 RoboSEasy — 대한민국 Physical AI의 대중화를 이끄는 ROBOSEASY'} />
+  <main class="career">
+    <CareerHeroTech positions={open} />
+
+    <!-- 채용공고 -->
+    <section class="cr-section cr-surface" id="positions" aria-labelledby="cr-positions-title">
+      <div class="cr-container">
+        <div class="cr-section__head">
+          <h2 class="cr-section__title" id="cr-positions-title">채용공고</h2>
+          <p class="cr-section__aside">{open.length > 0 ? `${open.length}개 포지션 채용 중` : '진행 중인 채용 없음'}{!CAREER_ONLINE_APPLY_OPEN && open.length > 0 && ' · 온라인 접수 준비 중'}</p>
+        </div>
+        <ul class="cr-jobs">
+          {positions.map((p) => (
+            <li class:list={['cr-job', p.data.status === 'closed' && 'is-closed']} id={`job-${p.id}`}>
+              <div class="cr-job__name">
+                <h3 class="cr-job__title"><a href={`/career/${p.id}`} class="cr-job__link">{p.data.title}</a></h3>
+                <p class="cr-job__en" lang="en">{p.data.titleEn}</p>
+              </div>
+              <p class="cr-job__summary">{p.data.summary}</p>
+              <p class="cr-job__meta">
+                {p.data.status === 'open'
+                  ? <span class="cr-status"><span class="cr-status-dot" aria-hidden="true"></span>채용 중</span>
+                  : <span class="cr-status cr-status--closed">채용 마감</span>}
+                <span>모집 인원 {p.data.headcount}</span>
+              </p>
+              <span class="cr-job__more" aria-hidden="true">자세히 보기<Icon name="solar:alt-arrow-right-linear" /></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 회사 소개 -->
+    <section class="cr-section cr-about" id="about" aria-labelledby="cr-about-title">
+      <div class="cr-container cr-about__grid">
+        <div class="cr-about__intro">
+          <h2 class="cr-section__title" id="cr-about-title">로보시지는<br />이런 일을 합니다</h2>
+          <p>
+            로보시지는 제품과 소프트웨어, 교육을 통해 전국민의 Physical AI 접근성을 높이는 회사입니다.
+            로봇을 연구실 밖으로 꺼내 더 많은 사람이 직접 만지고 배우고 활용할 수 있도록 만들고 있습니다.
+          </p>
+          <a class="cr-textlink" href="/">로보시지 홈페이지 둘러보기</a>
+        </div>
+        <ul class="cr-about__areas">
+          {areas.map((a) => (
+            <li class="cr-area">
+              <p class="cr-area__en" lang="en">{a.en}</p>
+              <h3 class="cr-area__title">{a.title}</h3>
+              <p class="cr-area__desc">{a.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 채용 절차 -->
+    <section class="cr-section cr-surface" aria-labelledby="cr-process-title">
+      <div class="cr-container">
+        <div class="cr-section__head">
+          <h2 class="cr-section__title" id="cr-process-title">채용 절차</h2>
+        </div>
+        <CareerProcess />
+      </div>
+    </section>
+
+    <!-- 지원 안내 -->
+    <section class="cr-section cr-sunken" aria-labelledby="cr-guide-title">
+      <div class="cr-container cr-guide">
+        <div>
+          <h2 class="cr-section__title" id="cr-guide-title">지원 안내</h2>
+          <p class="cr-guide__note">
+            {CAREER_ONLINE_APPLY_OPEN
+              ? '지원은 각 직무 공고의 지원하기 버튼에서 시작합니다.'
+              : '온라인 지원 접수를 준비하고 있습니다. 각 직무 공고에서 지원서 양식을 확인할 수 있으며, 제출은 접수가 시작된 뒤 가능합니다.'}
+          </p>
+        </div>
+        <CareerDocs />
+      </div>
+    </section>
+  </main>
+</BaseLayout>

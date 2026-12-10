@@ -8,6 +8,9 @@ interface Props {
   image?: string;
   /** og:type. 기본 'website' */
   type?: 'website' | 'article';
+  /** 공유 카드(OG/Twitter) 전용 제목·설명. 없으면 title/description 그대로 — 지정한 페이지만 달라진다 */
+  shareTitle?: string;
+  shareDescription?: string;
 }
 
 const {
@@ -17,6 +20,8 @@ const {
   /* og:image는 PNG 유지 — WebP는 카카오톡 PC 등 일부 스크래퍼에서 미표시. og 전용이라 용량 이득도 없음 */
   image = '/img/common_img/og-image.png',
   type = 'website',
+  shareTitle = title,
+  shareDescription = description,
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://roboseasy.ai';
@@ -29,13 +34,13 @@ const absoluteImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={shareTitle} />
+<meta property="og:description" content={shareDescription} />
 <meta property="og:image" content={absoluteImage} />
 <meta property="og:url" content={canonical} />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={shareTitle} />
+<meta name="twitter:description" content={shareDescription} />
 <meta name="twitter:image" content={absoluteImage} />

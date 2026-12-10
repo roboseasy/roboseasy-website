@@ -13,6 +13,9 @@ interface Props {
   path?: string;
   /** OG/Twitter 이미지 (절대/상대 URL). 기본값은 '/img/common_img/og-image.png' */
   image?: string;
+  /** 공유 카드(OG/Twitter) 전용 제목·설명. 생략하면 title/description을 쓴다 */
+  shareTitle?: string;
+  shareDescription?: string;
   /** body에 추가할 클래스 (페이지별 스타일 hook용) */
   bodyClass?: string;
   /** 페이지 테마 고정: 'light'면 라이트, 그 외(기본)는 다크 (shop=라이트, 나머지=다크) */
@@ -21,7 +24,7 @@ interface Props {
   shopNav?: boolean;
 }
 
-const { title, description, path, image, bodyClass, lockTheme = false, shopNav = false } = Astro.props;
+const { title, description, path, image, shareTitle, shareDescription, bodyClass, lockTheme = false, shopNav = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="ko" data-theme={lockTheme === 'light' ? 'light' : 'dark'}>
@@ -32,7 +35,7 @@ const { title, description, path, image, bodyClass, lockTheme = false, shopNav =
     <link rel="icon" type="image/png" sizes="32x32" href="/img/common_img/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/img/common_img/favicon-16x16.png" />
 
-    <SeoMeta title={title} description={description} path={path} image={image} />
+    <SeoMeta title={title} description={description} path={path} image={image} shareTitle={shareTitle} shareDescription={shareDescription} />
     <slot name="head" />
   </head>
   <body class:list={[bodyClass, shopNav && 'has-shop-nav']}>

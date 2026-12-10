@@ -8,13 +8,13 @@ import { Icon } from 'astro-icon/components';
     <a href="/" class="header__logo">
       <img class="header__logo-image" src="/img/common_img/logo.webp" alt="RoboSEasy Logo" />
     </a>
-    <button class="header__menu-toggle" aria-label="메뉴 열기">
+    <button class="header__menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
       <span></span>
       <span></span>
       <span></span>
     </button>
     <div class="header__overlay"></div>
-    <nav class="header__nav">
+    <nav class="header__nav" id="site-nav">
       <button class="header__nav-close" aria-label="메뉴 닫기">
         <Icon name="fa6-solid:xmark" />
       </button>
@@ -24,6 +24,7 @@ import { Icon } from 'astro-icon/components';
         <li class="header__nav-item"><a class="header__nav-link" href="/programs">Programs</a></li>
         <li class="header__nav-item"><a class="header__nav-link" href="/documents">Documents</a></li>
         <li class="header__nav-item"><a class="header__nav-link" href="/news">News</a></li>
+        <li class="header__nav-item"><a class="header__nav-link" href="/career">Career</a></li>
         <li class="header__nav-item"><a class="header__nav-link" href="/contact">Contact Us</a></li>
       </ul>
     </nav>
@@ -39,26 +40,34 @@ import { Icon } from 'astro-icon/components';
     const overlay = header.querySelector('.header__overlay');
     const closeBtn = header.querySelector('.header__nav-close');
 
-    const closeMenu = () => {
+    // returnFocus: 키보드로 닫을 때 메뉴 버튼으로 포커스를 돌려준다 (닫힌 메뉴 안에 포커스가 남지 않게)
+    const closeMenu = (returnFocus = false) => {
+      const wasOpen = nav?.classList.contains('is-open');
       menuToggle?.classList.remove('is-active');
+      menuToggle?.setAttribute('aria-expanded', 'false');
       nav?.classList.remove('is-open');
       overlay?.classList.remove('is-visible');
       document.body.style.overflow = '';
+      if (wasOpen && returnFocus) (menuToggle as HTMLElement | null)?.focus();
     };
 
     if (menuToggle && nav && overlay) {
       menuToggle.addEventListener('click', () => {
         menuToggle.classList.toggle('is-active');
-        nav.classList.toggle('is-open');
+        const open = nav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(open));
         overlay.classList.toggle('is-visible');
-        document.body.style.overflow = nav.classList.contains('is-open') ? 'hidden' : '';
+        document.body.style.overflow = open ? 'hidden' : '';
       });
 
-      overlay.addEventListener('click', closeMenu);
-      closeBtn?.addEventListener('click', closeMenu);
+      overlay.addEventListener('click', () => closeMenu());
+      closeBtn?.addEventListener('click', () => closeMenu(true));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) closeMenu(true);
+      });
 
       header.querySelectorAll('.header__nav-link').forEach((link) => {
-        link.addEventListener('click', closeMenu);
+        link.addEventListener('click', () => closeMenu());
       });
     }
   }

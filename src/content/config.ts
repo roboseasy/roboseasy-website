@@ -48,4 +48,39 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { programs, docs, legal };
+// 채용 공고 — 파일명이 URL slug (/career/<파일명>). 'apply'는 지원서 경로라 쓰지 않는다.
+// 선택 필드는 값을 넣는 순간 상세 페이지에 나타나고, 비워두면 화면에서 숨는다.
+const careers = defineCollection({
+  type: 'data',
+  schema: z.object({
+    /** 국문 직무명 (예: '경영지원 매니저') */
+    title: z.string(),
+    /** 영문 직무명 */
+    titleEn: z.string(),
+    /** 목록·메타 설명용 한 줄 요약 */
+    summary: z.string(),
+    /** 상세 페이지 직무 소개 */
+    intro: z.string(),
+    /** 채용 상태 — 'closed' 면 지원서 직무 목록에서 빠지고 지원 버튼이 비활성화된다 */
+    status: z.enum(['open', 'closed']),
+    /** 모집 인원 표기 그대로 (예: '0명', '2명') */
+    headcount: z.string(),
+    /** 주요 업무 */
+    responsibilities: z.array(z.string()).min(1),
+    /** 목록 표시 순서 */
+    order: z.number(),
+    // ─── 근무 조건 (값이 있는 항목만 화면에 표시) ───
+    employmentType: z.string().optional(),
+    experience: z.string().optional(),
+    salary: z.string().optional(),
+    location: z.string().optional(),
+    workDays: z.string().optional(),
+    workHours: z.string().optional(),
+    deadline: z.string().optional(),
+    qualifications: z.array(z.string()).optional(),
+    preferred: z.array(z.string()).optional(),
+    benefits: z.array(z.string()).optional(),
+  }),
+});
+
+export const collections = { programs, docs, legal, careers };
