@@ -31,7 +31,7 @@ export const MAX_LEN = { name: 50, phone: 20, email: 100, region: 30, portfolioU
  * 공고·상세·하단 바의 지원 버튼 문구가 이 값을 따른다 (false 면 '지원서 미리보기'와 접수 준비 중 안내).
  * 서버의 최종 차단(production 은 항상 disabled)과 별개로 화면 안내만 정한다. 운영 모드를 추가할 때 함께 바꾼다.
  */
-export const CAREER_ONLINE_APPLY_OPEN = false;
+export const CAREER_ONLINE_APPLY_OPEN = true;
 
 /**
  * 지원서 동의 문구 판 — 동의 문구를 바꾸면 반드시 함께 올린다.
