@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+// Career 히어로 — 그래픽 없이 제목·소개·버튼만으로 구성한 타이포그래피 히어로. positions 는 채용 중인 공고만 받는다.
+interface Props {
+  positions: CollectionEntry<'careers'>[];
+}
+const { positions } = Astro.props;
+---
+<section class="cr-hero-tech" aria-labelledby="cr-hero-tech-title">
+  <div class="cr-hero-tech__inner">
+    <p class="cr-hero-tech__kicker">RoboSEasy Careers</p>
+    <h1 class="cr-hero-tech__title" id="cr-hero-tech-title">로봇이 더 쉽고,<br />더 가까워지도록.</h1>
+    <p class="cr-hero-tech__lead">
+      로보시지는 로봇 하드웨어와 Physical Labs 소프트웨어, 교육으로 Physical AI의 문턱을 낮추고 있습니다.
+      좋은 기술이 사람에게 닿으려면 운영과 소통, 디자인이 함께 움직여야 합니다.
+      {/* 열린 공고가 없으면 모집 중이라는 문장을 빼고 사실만 알린다 (공유 이미지 전환과 같은 조건) */}
+      {positions.length > 0 ? '그 일을 함께할 동료를 찾습니다.' : '지금은 진행 중인 채용이 없습니다.'}
+    </p>
+    <div class="cr-hero-tech__ctas">
+      <a class="cr-btn cr-btn--brand" href="#positions">채용공고 보기</a>
+      <a class="cr-btn cr-btn--ghost" href="#about">회사 소개</a>
+    </div>
+  </div>
+
+  {positions.length > 0 && (
+    <nav class="cr-hero-tech__index" aria-label="채용 중인 포지션 바로가기">
+      <p class="cr-hero-tech__index-label">채용 중인 포지션 {positions.length}</p>
+      <ul class="cr-hero-tech__index-list">
+        {positions.map((p) => (
+          <li><a href={`/career/${p.id}`}>{p.data.title}<span lang="en">{p.data.titleEn}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</section>

@@ -26,5 +26,11 @@ export default defineConfig({
     // 문서(src/content/docs) 콜아웃·표·코드 블록 렌더링 보정 — src/lib/rehype-docs.mjs
     rehypePlugins: [rehypeDocs],
   },
-  integrations: [sitemap({ filter: (page) => !addonPaths.has(new URL(page).pathname) }), icon()],
+  vite: {
+    // 채용 API(api/career-apply)가 production 배포에서 mock·test 모드를 켜지 못하게 빌드 시점 CONTEXT 를 박아 둔다.
+    // Netlify 런타임에 CONTEXT 가 없을 수 있어 process.env 대신 빌드 값을 쓴다. 로컬 빌드는 '' (= 차단)
+    define: { __CAREER_DEPLOY_CONTEXT__: JSON.stringify(process.env.CONTEXT ?? '') },
+  },
+  // /career/apply 는 접수 전 미리보기(noindex) — 검색에 노출하지 않는다
+  integrations: [sitemap({ filter: (page) => { const p = new URL(page).pathname; return !addonPaths.has(p) && !p.startsWith('/career/apply'); } }), icon()],
 });

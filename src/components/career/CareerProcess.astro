@@ -1,0 +1,17 @@
+---
+// 채용 절차 — 메인과 직무 상세가 함께 쓴다. 색은 감싼 섹션의 --cr-* 변수를 따른다.
+const steps = [
+  { title: '서류 전형', desc: '이력서와 함께 제출한 자료를 검토합니다.' },
+  { title: '면접 전형', desc: '직무 경험과 일하는 방식에 대해 이야기를 나눕니다.' },
+  { title: '최종 채용', desc: '최종 결과를 안내하고 입사를 준비합니다.' },
+];
+---
+<ol class="cr-process">
+  {steps.map((s, i) => (
+    <li class="cr-process__step">
+      <span class="cr-process__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <strong class="cr-process__title">{s.title}</strong>
+      <p class="cr-process__desc">{s.desc}</p>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,15 @@
+---
+// Career 페이지 공유 카드 보강 태그 — BaseLayout의 head 슬롯으로 넣어 사이트 공통 SeoMeta는 건드리지 않는다.
+// 이미지 크기는 public/img/career_img/og-*.png 규격(1200×630)과 같아야 한다
+interface Props {
+  /** 공유 이미지 대체 텍스트. 생략하면 Career 메인 이미지(og-career.png) 설명 */
+  alt?: string;
+}
+const { alt = '로보시지 채용 — WE ARE HIRING, 함께할 동료를 찾습니다' } = Astro.props;
+---
+<meta property="og:site_name" content="로보시지 RoboSEasy" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+<meta name="twitter:image:alt" content={alt} />
