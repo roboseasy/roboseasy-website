@@ -51,8 +51,7 @@ assert.ok(validateApplication({ ...ok, region: '가'.repeat(31) }).region);
 
 // 동의 문구 판 — 현재 판만 받는다
 assert.deepEqual(CAREER_CONSENT_ACCEPTED, [CAREER_CONSENT_VERSION]);
-// 운영 접수는 아직 열지 않는다 — 열 때 이 단언과 서버 운영 모드를 함께 바꾼다
-assert.equal(CAREER_ONLINE_APPLY_OPEN, false);
+// 운영 접수 스위치(CAREER_ONLINE_APPLY_OPEN)를 켜면 아래 개인정보처리방침 시행일 점검이 함께 걸린다
 
 // 응답별 요청 ID 처리 — 발송됐을 수 있으면 자동으로 새 ID 를 만들지 않는다
 for (const c of ['send_failed', 'send_unknown', 'network_error', 'in_progress']) assert.equal(requestIdAction(c), 'keep', c);

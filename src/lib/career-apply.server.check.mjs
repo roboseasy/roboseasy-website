@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
 import { CAREER_LIVE_RECIPIENT, CAREER_TEST_RECIPIENT, CAREER_TEST_TOKEN_HEADER, RESEND_SANDBOX_SENDER, SUBMIT_WINDOW_MS, buildCareerEmail, checkMailConfig, createCareerApplyHandler, resolveMode, testAccess } from './career-apply.server.mjs';
-import { CAREER_CONSENT_VERSION } from './career-apply.mjs';
+import { CAREER_CONSENT_VERSION, CAREER_ONLINE_APPLY_OPEN } from './career-apply.mjs';
 import { _test as inspectInternals, inspectFileStructure } from './career-file-inspect.server.mjs';
 
 const POSITIONS = [
@@ -249,7 +249,7 @@ await test('mock 모드는 발송하지 않는다', async () => {
 
 // ─── 차단 ───
 await test('disabled 모드 직접 호출 — 본문을 읽지 않고 거부', async () => {
-  const cases = [[{}, 'local'], [{ CAREER_MODE: 'disabled' }, 'local'], [{ CAREER_MODE: 'live' }, 'local'], [{ ...TEST_ENV, CAREER_MODE: 'live' }, 'production'], [TEST_ENV, 'production'], [TEST_ENV, '']];
+  const cases = [[{}, 'local'], [{ CAREER_MODE: 'disabled' }, 'local'], [{ CAREER_MODE: 'live' }, 'local'], ...(CAREER_ONLINE_APPLY_OPEN ? [] : [[{ ...TEST_ENV, CAREER_MODE: 'live' }, 'production']]), [TEST_ENV, 'production'], [TEST_ENV, '']];
   for (const [env, deployContext] of cases) {
     const { calls, h } = setup({ env });
     const req = post(form());
@@ -820,7 +820,7 @@ await test('live 설정 — QUOTE_FROM 으로 보내고 수신자는 admin 고�
 
 await test('live 켜짐 조건 — production + 코드 스위치 둘 다일 때만', async () => {
   for (const ctx of ['production', 'deploy-preview', 'branch-deploy', 'local', '']) {
-    assert.equal(resolveMode('live', ctx), 'disabled', `스위치 꺼짐 ${ctx}`);
+    assert.equal(resolveMode('live', ctx), CAREER_ONLINE_APPLY_OPEN && ctx === 'production' ? 'live' : 'disabled', `현재 스위치 ${ctx}`);
     assert.equal(resolveMode('live', ctx, false), 'disabled', ctx);
   }
   assert.equal(resolveMode('live', 'production', true), 'live');
@@ -828,8 +828,8 @@ await test('live 켜짐 조건 — production + 코드 스위치 둘 다일 때�
   for (const ctx of ['deploy-preview', 'branch-deploy', 'local', '', 'dev']) assert.equal(resolveMode('live', ctx, true), 'disabled', `스위치 켜짐이어도 ${ctx} 는 차단`);
   assert.equal(resolveMode('live', 'production', 'true'), 'disabled', '불리언 true 만 인정');
   for (const m of ['test', 'mock']) assert.equal(resolveMode(m, 'production', true), 'disabled', `production 에서 ${m} 는 계속 차단`);
-  // 지금 코드(스위치 꺼짐) 그대로의 핸들러 — production 에서는 어떤 CAREER_MODE 여도 발송 안 함
-  for (const CAREER_MODE of ['live', 'test', 'mock']) {
+  // 지금 코드 그대로의 핸들러 — production 에서 test·mock 은 항상, live 는 스위치가 꺼져 있으면 발송 안 함
+  for (const CAREER_MODE of CAREER_ONLINE_APPLY_OPEN ? ['test', 'mock'] : ['live', 'test', 'mock']) {
     const env = { ...TEST_ENV, ...LIVE_ENV, CAREER_MODE };
     const { h, calls, submit } = setup({ env, context: 'production' });
     assert.equal((await (await h.status({ env, deployContext: 'production' })).json()).mode, 'disabled', CAREER_MODE);

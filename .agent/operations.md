@@ -65,13 +65,13 @@ git push origin main
 - 지금: `runtimeEnv()`(개발 서버는 Vite `loadEnv`, 그 밖은 `process.env`)로 POST 처리 때 읽고, Resend 객체도 발송 직전에 만든다. 키가 비면 예전처럼 500 이지만 이제 JSON 응답(`이메일 전송에 실패했습니다.`)으로 돌려준다. 발신·수신·답장 주소·제목·본문·첨부·검증·견적서 생성은 그대로, Netlify 변수 이름도 그대로
 - 검증(가짜 값, 네트워크 차단): `.env` 파일 방식·`process.env` 방식 격리 빌드 모두 `.netlify`·`dist` 에서 가짜 키·주소 0건 (수정 전 코드는 같은 조건에서 2파일 검출). 빌드된 함수에 런타임 가짜 값을 넣어 문의 14개 경우(잘못된 요청 6, 정상·구매 견적·Resend 오류, 견적서 다운로드 3, 채용 2)의 응답과 Resend 발송 인자(제목·본문·답장·첨부)가 수정 전과 같고, from/to/키는 런타임 값을 쓰는 것을 확인
 - **남은 일 (배포 후)** — ① deploy-preview 에서 담당자가 문의 폼 1건 실제 수신 확인 ② 운영 배포 후 운영 문의 1건 확인 ③ Resend 새 키 발급 → Netlify `RESEND_API_KEY` 교체 → 재배포 → 문의 1건 확인 → 예전 키 폐기 ④ 운영 함수 번들에 키 문자열이 없는지 확인(값은 출력하지 않고 일치 여부만)
-- Career 운영 전환(`CAREER_MODE=live`)은 위 키 교체가 끝난 뒤에 한다 — 같은 키를 쓰기 때문
+- Career 는 같은 키를 쓴다 — 키 교체(③) 뒤에는 문의·채용을 각 1건씩 다시 확인한다. 키 교체는 C1 수정이 운영에 배포된 뒤에만 의미가 있으므로 Career 운영 전환 배포 이후에 해도 된다(보수적으로 하려면 스위치 `false` 로 먼저 배포 → 키 교체 → 스위치 `true` 배포의 두 단계)
 
 ## 채용 지원 접수 (/career/apply → /api/career-apply)
 
 ### 상태: 운영 접수 닫힘
 
-- **공고 상태(채용 중/마감)와 온라인 접수는 별개다.** 공고는 "채용 중"이어도 `CAREER_ONLINE_APPLY_OPEN = false`(`src/lib/career-apply.mjs`)인 동안 화면은 "지원서 미리보기 · 온라인 접수 준비 중"으로 표시하고 제출해도 전송하지 않는다. 이 값을 `true` 로 바꾸는 것은 아래 "운영 전 필수 조건"을 모두 끝낸 뒤 회사 결정으로 한다
+- **공고 상태(채용 중/마감)와 온라인 접수는 별개다.** 공고는 "채용 중"이어도 `CAREER_ONLINE_APPLY_OPEN = false`(`src/lib/career-apply.mjs`)인 동안 공고의 버튼은 "지원서 작성", 지원서 화면은 "온라인 접수 준비 중"으로 표시하고 제출해도 전송하지 않는다. 이 값을 `true` 로 바꾸는 것은 아래 "운영 전 필수 조건"을 모두 끝낸 뒤 회사 결정으로 한다
 - 서버는 화면과 별도로 마지막에 막는다: 빌드 시점 Netlify `CONTEXT`(astro.config.mjs `define`)로 판정해 `mock`·`test` 는 로컬 `npm run dev` 와 deploy-preview·branch-deploy 에서만, `live` 는 production 이면서 `CAREER_ONLINE_APPLY_OPEN = true` 일 때만 켜진다. **지금(스위치 false)은 production 이 어떤 `CAREER_MODE` 여도 disabled.** 상태 조회(GET)가 실패해도 화면은 disabled 로 동작한다
   - `mock`: 서버 검증·메일 생성까지만, 발송 안 함 (API 키 불필요)
   - `test`: 문의와 같은 `RESEND_API_KEY`·`QUOTE_FROM` 으로 `khs0521@roboseasy.ai` 에만 실제 발송. **테스트 토큰(`CAREER_TEST_TOKEN`)이 맞는 요청에만** 열리고, 나머지 방문자에게는 disabled 와 같다
@@ -118,13 +118,17 @@ git push origin main
 6. **정리** — 테스트 메일 삭제, Deploy Previews 의 `CAREER_MODE` 를 `disabled` 로 되돌리고 `CAREER_TEST_TOKEN` 삭제 → 재배포 → 4 를 다시 해 닫힘 확인
 - **로컬 빌드 결과를 `netlify deploy` 로 올리지 않는다**
 
-### 운영 전환 (테스트 성공 + 아래 "운영 전 필수 조건" 완료 + 회사 승인 후)
+### 운영 전환 (아래 "운영 전 필수 조건" 완료 + 회사 승인 후)
 
-0. **개인정보처리방침 시행일** — `src/content/legal/privacy.md` 제13조 `[YYYY년 MM월 DD일]` 을 실제 정식 배포일로 바꾼다(회사 확인). `CAREER_ONLINE_APPLY_OPEN = true` 인데 자리표시가 남아 있으면 `node src/lib/career-apply.check.mjs` 가 실패한다. 처리방침 변경 공지(제13조 2항: 시행 7일 전)도 회사가 정한다
-1. Netlify `CAREER_MODE` 의 **Production 컨텍스트 값을 `live`** 로 (미리보기 컨텍스트는 `disabled`/`test` 그대로). 키·발신은 문의와 같은 값 그대로, 새 키 발급 없음
-2. 코드 스위치 `CAREER_ONLINE_APPLY_OPEN = true` (`src/lib/career-apply.mjs` 한 줄) — 화면의 "지원하기"·접수 안내와 서버 live 허용이 함께 바뀐다. 커밋·병합·배포는 승인 후
-3. 배포 후 운영 `/career/apply` 에서 안내가 "온라인 지원"인지 확인 → 회사 담당자가 가상 지원서 1건으로 `admin@roboseasy.ai` 수신 확인(제목에 `[테스트]` 없음) → 테스트 메일 삭제
-4. 되돌리기: production `CAREER_MODE` 를 `disabled` 로 바꾸고 재배포(Netlify 에서 "Trigger deploy")하면 disabled. 스위치를 되돌리는 코드 배포도 가능
+배포 구조: PR #60 은 `features/career-page` → `develop`. 운영(roboseasy.ai)은 `main` 푸시로 배포된다(위 "배포"). 아래 커밋·병합·Netlify 변경은 각각 승인 후 회사 담당자가 한다.
+
+1. **미리보기 정리 확인** — Deploy Previews 컨텍스트의 `CAREER_MODE` 가 `disabled`, `CAREER_TEST_TOKEN` 삭제(위 테스트 6). Production 컨텍스트에는 토큰이 없어야 한다(있어도 production 에서는 test 가 켜지지 않지만 남길 이유가 없다)
+2. **Production 환경변수** — `CAREER_MODE` 의 Production 값만 `live`(Secret 아님, Functions 범위). `RESEND_API_KEY`·`QUOTE_FROM` 은 문의와 같은 값 그대로. 이 단계만으로는 열리지 않는다 — 코드 스위치가 `false` 인 동안 production 은 어떤 `CAREER_MODE` 여도 disabled 라 순서상 먼저 해 둬도 안전하다
+3. **운영 전환 커밋 (두 줄)** — ① `src/content/legal/privacy.md` 제13조 `[YYYY년 MM월 DD일]` → 실제 운영 배포일 ② `src/lib/career-apply.mjs` `CAREER_ONLINE_APPLY_OPEN = false` → `true`. 점검 두 개는 스위치 상태를 따라가므로 수정할 필요 없다. 커밋 전 `node src/lib/career-apply.check.mjs && node src/lib/career-apply.server.check.mjs` — 시행일이 자리표시면 실패한다. 커밋 예: `UPDATE: Career 온라인 지원 접수 시작`
+4. **미리보기 확인** — 이 커밋의 deploy-preview 에서 공고 버튼이 "지원하기"로 바뀌고, `/api/career-apply` 는 `"mode":"disabled"`(미리보기에서는 live 가 켜지지 않는다)인지 확인
+5. **병합·배포** — PR #60 → `develop` 병합 → `develop` → `main` 병합(운영 배포). 이 배포에 문의 API C1 수정·처리방침 개정도 함께 나간다
+6. **운영 확인** — 시크릿 창에서 `https://roboseasy.ai/api/career-apply` → `"mode":"live"`, `/career/apply` 안내 "온라인 지원". 회사 담당자가 가상 정보·가상 PDF 로 1건 제출 → "지원서가 접수되었습니다." → `admin@roboseasy.ai` 수신(제목 `[RoboSEasy 채용] …`, `[테스트]` 없음, 첨부 열림) → Resend delivered 확인 → 테스트 메일 삭제. 문의 폼 1건도 확인(C1 배포 확인)
+7. **되돌리기** — 가장 빠른 방법: Netlify Production `CAREER_MODE` 를 `disabled` 로 바꾸고 "Trigger deploy"(환경변수는 새 배포부터 적용) → `/api/career-apply` 가 `disabled`, 제출은 503. 화면 버튼까지 되돌리려면 스위치 `false` 커밋을 배포한다. 직전 배포로 "Publish deploy" 해도 된다(C1·처리방침도 같이 되돌아감에 주의)
 
 - 처리 로직 `src/lib/career-apply.server.mjs`, 파일 구조 검사 `src/lib/career-file-inspect.server.mjs`, 화면·서버 공통 규칙 `src/lib/career-apply.mjs` (파일 정책·길이 제한·동의 문구 판 상수는 여기 한 곳)
 
@@ -181,7 +185,7 @@ git push origin main
 
 | 방안 | 비용 | 복잡도 | 현재 구조와의 호환 |
 |---|---|---|---|
-| Netlify 코드 기반 Rate limiting | 모든 요금제, 프로젝트당 규칙 무료·Personal 2개 / Pro 5개 (docs.netlify.com …/rate-limiting, 2026-12-10 확인) | 낮음 — 설정만 | **Astro 가 만드는 SSR 함수에는 `export const config`(rateLimit)를 넣을 수 없다**(Netlify 문서 명시). 남는 방법은 `netlify.toml` 리다이렉트 규칙의 `[redirects.rate_limit]`(`window_limit`·`window_size` 최대 180초·`aggregate_by = ["ip","domain"]`, 초과 시 429) 인데, 이 규칙이 SSR 함수가 처리하는 `/api/career-apply` 경로에 실제로 걸리는지는 **문서에 없어 미리보기에서 확인해야 한다**. 차단은 최대 10초 늦게 시작. 이번 작업에서는 적용하지 않음 |
+| Netlify 코드 기반 Rate limiting | 모든 요금제, 프로젝트당 규칙 무료·Personal 2개 / Pro 5개 (docs.netlify.com …/rate-limiting, 2026-12-10 확인) | 낮음 — 설정만 | **Astro 가 만드는 SSR 함수에는 `export const config`(rateLimit)를 넣을 수 없다**(Netlify 문서 명시). 남는 방법은 `netlify.toml` 리다이렉트 규칙의 `[redirects.rate_limit]`(`window_limit`·`window_size` 최대 180초·`aggregate_by = ["ip","domain"]`, 초과 시 429) 인데, 이 규칙이 SSR 함수가 처리하는 `/api/career-apply` 경로에 실제로 걸리는지는 **문서에 없어 미리보기에서 확인해야 한다**. 차단은 최대 10초 늦게 시작. **Edge Function 으로는 가능** — 같은 문서에 Edge Function `export const config = { path, rateLimit: { windowLimit, windowSize, aggregateBy: ["ip","domain"] } }` 예시가 있고, 요청 체인에서 rate limit → edge → 서버리스 함수 순이라 Astro 함수 앞에서 막는다. 본문은 `context.next()` 만 하는 파일 하나(`netlify/edge-functions/`). 미확인: Astro 어댑터 사이트와의 공존, rateLimit 이 `method: "POST"` 만 세는지, 무료·Personal 의 edge 호출 크레딧 소모 — 미리보기에서 확인해야 해 이번 작업에서는 적용하지 않음 (2026-12-10 문서 확인) |
 | Cloudflare Turnstile | 무료 | 중간 — 화면 위젯 스크립트 + 서버 siteverify 호출 | Cloudflare 계정·외부 스크립트·외부 호출 추가(외부 서비스 승인 필요). 봇 대량 제출에 가장 효과적 |
 | 공유 저장소(Netlify Blobs 등) 기반 횟수 제한·중복 기록 | 요금 공개 기준 불명확 — 확인 필요 | 중간~높음 | 기본은 최종 일관성이라 동시 요청을 완전히 막지 못함(조건부 쓰기 `onlyIfNew` 로 일부 보완). DB 도입 없음 원칙과 충돌 여부 회사 판단 필요 |
 
@@ -198,17 +202,25 @@ git push origin main
 
 지원서·첨부는 서버에 저장되지 않고 수신 메일함이 원본이다. 보유기간: 채용 전형 종료 후 최대 6개월, 목적 달성 시 지원 메일·첨부·별도 저장본을 지체 없이 파기, 인재풀 없음, 채용 담당자만 열람 (개인정보처리방침 제2·3·6·7·9조, 지원서 동의 문구 `2026-12-10` 판). 두 문구가 어긋나지 않는지 `career-apply.check.mjs` 가 확인한다.
 
-### 운영 전 필수 조건
+### 운영 전 필수 조건 (2026-12-10 기준)
 
-1. 개인정보처리방침·동의 문구 — **보유·파기·접근 정책 반영 완료**(처리방침 채용 항목, 동의 판 `2026-12-10`). 남은 것: 처리방침 시행일(제13조 자리표시), Netlify·Resend 처리 위치·보관 기간·삭제 방법 확인, 국외 이전을 동의 화면에도 고지할지 법률 검토 (`.agent/career-privacy-draft.md` 4절)
-2. 문의 API 비밀값 문제(C1) — **코드 수정·격리 검증 완료**. 남은 것: 배포 후 운영 API 키 교체와 운영 함수 번들 점검 (위 "문의 API 런타임 조회 전환")
-3. 회사 도메인 발신(`@roboseasy.ai`) Resend 도메인 인증, 실제 수신 메일함·열람 권한 확정
-4. 봇 대량 제출 대책(위 비교표) 중 하나 결정·적용 — 지금 횟수 제한은 인스턴스별이라 분산 요청 제한이 아니다
-5. 배포 미리보기에서 실제 업로드 한도·`context.ip`·rate limit 확인
-6. 회사 Resend 로 미리보기 실제 발송 테스트 성공 (위 "회사 Resend 실제 발송 테스트") — `QUOTE_FROM` 이 `@roboseasy.ai` 주소인지, 키·발신 변수가 Functions 범위인지 이때 확인된다
-7. 인스턴스 간 공유 저장소 여부 결정 — 중복 기록·첫 시도 메일 내용·횟수 제한이 지금은 인스턴스 메모리 기준이다. 도입하지 않으면 이 한계(재시도 사이 배포 시 "접수됐을 수 있음" 안내, 인스턴스별 횟수 제한)를 수용한다고 결정
-8. 첨부파일 악성코드 검사·격리 절차 결정 (위 "열람 절차" 제안 — 지금 검사는 형식 검사이지 악성코드 검사가 아니다)
-9. 운영 전환 (위 "운영 전환") — production `CAREER_MODE=live` + `CAREER_ONLINE_APPLY_OPEN = true` (별도 승인). live 판정·admin 수신·테스트 표시 제거는 코드에 이미 들어가 있다
+완료: 보유·파기·열람 범위 정책 반영(처리방침·동의 판 `2026-12-10`), C1 코드 수정, 회사 Resend 로 Deploy Preview #60 실제 발송 테스트 성공(test → `khs0521@roboseasy.ai`), live 경로 격리 검증(가짜 Resend: 세 직무 모두 `admin@roboseasy.ai` 만, 테스트 토큰 무관, 중복 1회 발송).
+
+**필수 — 이것이 끝나기 전에는 접수를 열지 않는다**
+
+1. 처리방침 시행일 확정과 변경 고지 방식 — 제13조 2항이 "시행 7일 전 공지"를 약속하므로, 공지 없이 배포일=시행일로 할지 회사가 정한다. 시행일 자리표시는 지금 운영 사이트에도 있다(이번 PR 이전부터)
+2. Resend·Netlify 보관 기간 확인 — 동의 문구가 "지원 이메일·첨부·별도 저장본 지체 없이 파기"를 약속한다. Resend 는 메일·로그 30일(Free·Pro·Scale 요금표), 첨부·본문 보관과 개별 삭제 방법은 문서에 없음 → 회사 계정 요금제 확인 + Resend 문의. Netlify 함수 로그는 24시간~7일(요금제), 이 코드는 지원자 정보를 로그에 남기지 않는다
+3. `admin@roboseasy.ai` 수신함 — 실제 수신 가능, 열람자(채용 담당자만), 2단계 인증. 미리보기 테스트는 `khs0521@` 로만 했으므로 운영 첫 1건으로 확인한다(운영 전환 6)
+4. C1 후속 — 운영 배포 후 Resend 키 교체(위 "문의 API 런타임 조회 전환" 남은 일 ③). Career 는 같은 키를 쓰므로 교체 뒤 문의·채용 각 1건 확인
+5. 남용 대책 수용 결정 — 지금 방어: Origin 필수·허니팟·IP 10분 8회·인스턴스 발송 10분 20회(모두 인스턴스 메모리)·Resend 멱등키(24시간, 인스턴스 무관). 분산 대량 제출은 못 막는다(Resend 하루 한도를 소진하면 문의 메일도 막힘). 이 한계를 수용하고 열지, Edge Function rate limit(위 비교표)을 먼저 미리보기에서 시험할지 결정
+6. 첨부 열람 절차 — 서버 검사는 형식·구조 검사(PDF 실행형 요소 거부 포함)이지 악성코드 검사가 아니다. 메일 보안 검사(Google Workspace 등)가 켜져 있는지, 첨부는 브라우저 미리보기로 열기 같은 담당자 절차를 정한다
+
+**이후 개선 (열고 나서 해도 됨)**
+
+- Edge Function rate limit 또는 Turnstile, 공유 저장소 — 남용이 실제로 보이면
+- 악성코드 검사 서비스 연동 — 유료·외부 서비스라 별도 승인
+- 처리방침 제6조 Resend 연락처(`privacy@resend.com`) — Resend 처리방침은 삭제 요청 창구로 `support@resend.com` 을 안내한다. 회사 확인 후 정리
+- 발송 실패(`send_failed`) 뒤 내용을 고쳐 다시 내면 "이미 접수됐을 수 있습니다"가 뜨는 보수적 동작 — 중복 발송 방지를 위한 것, 문의가 오면 조정
 
 ### 점검
 
