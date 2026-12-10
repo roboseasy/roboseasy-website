@@ -22,6 +22,8 @@
 - [ ] 커스텀 404 페이지(`src/pages/404.astro`) 추가 — 현재 Netlify 기본 404 노출
 - [ ] contact 폼 모바일 가로 오버플로우 수정
 - [ ] `SeoMeta`의 `type` prop(og:type)이 `BaseLayout`에서 전달되지 않아 쓸 수 없다 — `og:type='article'`이 필요해지면 통로를 뚫어야 함
+- [x] **문의 API 비밀값 런타임 조회 (보안, 채용 운영 전 필수)** — 2026-12-10 `contact.ts` 를 요청 시점 조회로 바꿈, 격리 빌드 가짜 키 0건 확인. **남은 것: 배포 후 운영 키 교체·번들 점검** — [operations.md](operations.md) "문의 API 런타임 조회 전환"
+- [x] **공통 모바일 메뉴 접근성** (Codex M3, 2026-12-09) — 닫힌 메뉴는 `visibility: hidden`(페이드가 끝난 뒤 적용, 애니메이션 유지)으로 Tab 에서 빠지고, 토글 버튼 `aria-expanded`·`aria-controls` 동기화, `Escape`·닫기 버튼으로 닫으면 토글 버튼으로 포커스 복귀. 모바일 미디어쿼리(≤1024px) 안에서만 적용해 데스크톱 메뉴는 그대로. 열 때 첫 링크로 포커스 이동은 하지 않음(토글 다음 Tab 이 첫 링크). 스크린리더 실기기 확인은 안 함
 
 ### 정리 (동작 영향 없음)
 - [ ] 미사용 CSS 변수 **24개** — `tokens.css`의 `--color-celestial-cyan`·`--color-chalk`·`--color-error`·`--color-fog`·`--color-iris-mid`·`--color-lavender-mist`·`--color-periwinkle-glow`·`--color-powder-violet`·`--color-pure-white`·`--color-success`·`--color-warning`·`--fw-thin`·`--fw-light`·`--fw-extrabold`·`--gradient-cta`·`--gradient-shimmer`·`--section-gap`·`--shadow-xl-2`·`--spacing-4`·`--spacing-20`·`--spacing-36`·`--spacing-128`·`--spacing-168`, `contact.astro`의 `--accent-mid`

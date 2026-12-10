@@ -466,7 +466,9 @@ body.has-shop-nav .footer {
         transform: translateY(-10px);
         opacity: 0;
         pointer-events: none;
-        transition: transform 0.22s ease, opacity 0.22s ease;
+        /* 닫힌 메뉴의 링크가 Tab 포커스를 받지 않게 visibility 로 숨긴다 — 닫힐 때는 페이드가 끝난 뒤 숨김 */
+        visibility: hidden;
+        transition: transform 0.22s ease, opacity 0.22s ease, visibility 0s linear 0.22s;
         z-index: 999;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
@@ -475,6 +477,8 @@ body.has-shop-nav .footer {
         transform: translateY(0);
         opacity: 1;
         pointer-events: auto;
+        visibility: visible;
+        transition-delay: 0s;
     }
 
     .header__nav-close {

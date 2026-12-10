@@ -1,0 +1,152 @@
+---
+import { existsSync } from 'node:fs';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CareerProcess from '../../components/career/CareerProcess.astro';
+import CareerDocs from '../../components/career/CareerDocs.astro';
+import CareerShareMeta from '../../components/career/CareerShareMeta.astro';
+import { CAREER_ONLINE_APPLY_OPEN } from '../../lib/career-apply.mjs';
+import '../../styles/pages/career.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('careers');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'careers'>;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const isOpen = d.status === 'open';
+const applyHref = `/career/apply?position=${entry.id}`;
+// 공고 상태(채용 중)와 온라인 접수 가능 여부는 다르다 — 접수가 열리기 전에는 지원서를 '미리보기'로 안내한다
+const applyLabel = CAREER_ONLINE_APPLY_OPEN ? '지원하기' : '지원서 미리보기';
+// 직무별 공유 이미지(public/img/career_img/og-<slug>.png). 새 공고에 아직 없으면 Career 메인 이미지로 대신한다
+const jobImage = `/img/career_img/og-${entry.id}.png`;
+const hasJobImage = existsSync(`public${jobImage}`);
+const applyNote = '온라인 지원 접수 준비 중입니다. 지원서 화면은 미리 볼 수 있지만 아직 제출되지 않습니다.';
+
+// 근무 조건 — 데이터에 값이 들어온 항목만 노출
+const conditions = [
+  ['고용 형태', d.employmentType],
+  ['경력', d.experience],
+  ['근무지', d.location],
+  ['근무 요일', d.workDays],
+  ['근무 시간', d.workHours],
+  ['급여', d.salary],
+  ['모집 기간', d.deadline],
+].filter((c): c is [string, string] => Boolean(c[1]));
+const extraLists = [
+  ['자격 요건', d.qualifications],
+  ['우대 사항', d.preferred],
+  ['복리후생', d.benefits],
+].filter((l): l is [string, string[]] => Boolean(l[1]?.length));
+---
+<BaseLayout
+  title={`${d.title} 채용 | 로보시지 RoboSEasy`}
+  description={`로보시지 ${d.title}(${d.titleEn}) 채용 — ${d.summary}`}
+  path={`/career/${entry.id}`}
+  image={hasJobImage ? jobImage : '/img/career_img/og-career.png'}
+  shareTitle={`${d.title} 채용${isOpen ? '' : '(마감)'} · 로보시지`}
+  shareDescription={isOpen ? d.summary : `채용이 마감된 공고입니다. ${d.summary}`}
+  bodyClass="career-page career-page--detail"
+>
+  <CareerShareMeta slot="head" alt={hasJobImage ? `로보시지 ${d.title}(${d.titleEn}) 채용` : undefined} />
+  <main class="career">
+    <header class="cr-detail-hero">
+      <div class="cr-container">
+        <a class="cr-back" href={`/career#job-${entry.id}`}><Icon name="solar:alt-arrow-left-linear" aria-hidden="true" />채용 목록</a>
+        <h1 class="cr-detail-hero__title">{d.title}</h1>
+        <p class="cr-detail-hero__en" lang="en">{d.titleEn}</p>
+        <p class="cr-detail-hero__meta">
+          {isOpen
+            ? <span class="cr-status"><span class="cr-status-dot" aria-hidden="true"></span>채용 중</span>
+            : <span class="cr-status cr-status--closed">채용 마감</span>}
+          <span>모집 인원 {d.headcount}</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="cr-detail">
+      <div class="cr-container cr-detail__grid">
+        <aside class="cr-apply" aria-label="지원 요약">
+          <p class="cr-apply__title">{d.title}</p>
+          <dl class="cr-apply__facts">
+            <div><dt>모집 인원</dt><dd>{d.headcount}</dd></div>
+            {conditions.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            <div><dt>지원 서류</dt><dd>이력서 필수, 포트폴리오 선택</dd></div>
+          </dl>
+          {isOpen
+            ? <a class="cr-btn cr-btn--brand cr-btn--block cr-apply__cta" href={applyHref}>{applyLabel}</a>
+            : <button type="button" class="cr-btn cr-btn--block cr-apply__cta" disabled>채용 마감</button>}
+          <button type="button" class="cr-btn cr-btn--ghost cr-btn--block" data-copy-link>
+            <Icon name="solar:link-linear" aria-hidden="true" />링크 복사
+          </button>
+          <p class="cr-apply__status" role="status" aria-live="polite" data-copy-status></p>
+          {isOpen && !CAREER_ONLINE_APPLY_OPEN && <p class="cr-apply__status">{applyNote}</p>}
+        </aside>
+
+        <article class="cr-detail__body">
+          <section class="cr-block" aria-labelledby="cr-intro">
+            <h2 class="cr-block__title" id="cr-intro">직무 소개</h2>
+            <p class="cr-block__text">{d.intro}</p>
+          </section>
+
+          <section class="cr-block" aria-labelledby="cr-duties">
+            <h2 class="cr-block__title" id="cr-duties">주요 업무</h2>
+            <ul class="cr-list">
+              {d.responsibilities.map((r) => <li>{r}</li>)}
+            </ul>
+          </section>
+
+          {extraLists.map(([label, items], i) => (
+            <section class="cr-block" aria-labelledby={`cr-extra-${i}`}>
+              <h2 class="cr-block__title" id={`cr-extra-${i}`}>{label}</h2>
+              <ul class="cr-list">{items.map((t) => <li>{t}</li>)}</ul>
+            </section>
+          ))}
+
+          <section class="cr-block" aria-labelledby="cr-docs">
+            <h2 class="cr-block__title" id="cr-docs">지원 서류</h2>
+            <CareerDocs />
+          </section>
+
+          <section class="cr-block" aria-labelledby="cr-steps">
+            <h2 class="cr-block__title" id="cr-steps">채용 절차</h2>
+            <CareerProcess />
+          </section>
+
+          <a class="cr-back cr-back--foot" href={`/career#job-${entry.id}`}><Icon name="solar:alt-arrow-left-linear" aria-hidden="true" />채용 목록으로 돌아가기</a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- 모바일·태블릿 하단 고정 지원 바 -->
+    <div class="cr-applybar">
+      <div class="cr-applybar__text">
+        <strong>{d.title}</strong>
+        <span>{!isOpen ? '채용 마감' : CAREER_ONLINE_APPLY_OPEN ? `채용 중 · 모집 인원 ${d.headcount}` : '채용 중 · 온라인 접수 준비 중'}</span>
+      </div>
+      {isOpen
+        ? <a class="cr-btn cr-btn--brand" href={applyHref}>{applyLabel}</a>
+        : <button type="button" class="cr-btn" disabled>채용 마감</button>}
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  btn?.addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (status) status.textContent = '링크를 복사했습니다.';
+    } catch {
+      if (status) status.textContent = `복사하지 못했습니다. 주소창의 링크를 직접 복사해 주세요: ${url}`;
+    }
+  });
+</script>
