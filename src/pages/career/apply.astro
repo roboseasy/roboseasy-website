@@ -6,8 +6,9 @@ import CareerShareMeta from '../../components/career/CareerShareMeta.astro';
 import { CAREER_CONSENT_VERSION, CAREER_FILE_POLICY as P, MAX_LEN, acceptOf, formatBytes } from '../../lib/career-apply.mjs';
 import '../../styles/pages/career.css';
 
-// 지원서 — /api/career-apply 로 보낸다. 서버 모드(disabled·mock·test·live)는 페이지가 GET 으로 확인하고,
+// 입사지원서 — /api/career-apply 로 보낸다. 서버 모드(disabled·mock·test·live)는 페이지가 GET 으로 확인하고,
 // 확인 전·실패 시에는 disabled 로 보고 아무것도 전송하지 않는다. live 는 운영 접수(서버가 production·코드 스위치로만 허용).
+// test(미리보기 실제 발송)는 테스트 토큰을 가진 탭에서만 열린다 — 토큰이 없으면 서버가 disabled 로 답한다.
 // 입력값과 첨부파일은 이 페이지의 메모리에만 있다 (저장소·외부 서비스 사용 안 함).
 // 입력 요소에 name 을 두지 않았다 — 스크립트가 실패해 기본 제출이 일어나도 URL 에 개인정보가 실리지 않게.
 // 서버로 보내는 FormData 는 스크립트가 필요한 항목만 골라 직접 만든다.
@@ -23,8 +24,8 @@ const files = [
 ] as const;
 ---
 <BaseLayout
-  title="지원서 | 로보시지 RoboSEasy 채용"
-  description="로보시지 채용 지원서 화면입니다."
+  title="입사지원서 | 로보시지 RoboSEasy 채용"
+  description="로보시지 채용 입사지원서 작성 페이지입니다."
   path="/career/apply"
   image="/img/career_img/og-career.png"
   bodyClass="career-page"
@@ -35,12 +36,12 @@ const files = [
   <main class="career cr-applyform">
     <div class="cr-container cr-applyform__inner">
       <a class="cr-back" href="/career#positions"><Icon name="solar:alt-arrow-left-linear" aria-hidden="true" />채용공고</a>
-      <h1 class="cr-applyform__title">지원서 작성</h1>
+      <h1 class="cr-applyform__title">입사지원서</h1>
 
       <div class="cr-notice" role="note" data-mode-notice>
         <strong data-mode-title>온라인 접수 준비 중</strong>
         <p data-mode-desc>
-          지금은 입력과 검증만 확인할 수 있습니다. 제출해도 지원서가 전송되거나 접수되지 않으며,
+          현재 온라인 지원 접수를 준비하고 있습니다. 지원서 양식은 미리 확인할 수 있지만 아직 제출할 수 없습니다.
           입력한 내용과 파일은 이 페이지를 벗어나면 사라집니다.
         </p>
       </div>
@@ -71,7 +72,7 @@ const files = [
                 {positions.map((p) => <option value={p.id}>{p.data.title} ({p.data.titleEn})</option>)}
               </select>
               <p class="cr-field__hint" id="ap-position-hint" data-position-hint>
-                채용 중인 직무만 선택할 수 있습니다. 공고의 지원하기로 들어오면 해당 직무가 자동으로 선택됩니다.
+                채용 중인 직무만 선택할 수 있습니다. 채용공고에서 지원서를 열면 해당 직무가 자동으로 선택됩니다.
               </p>
               <p class="cr-field__error" id="ap-position-err"></p>
             </div>
@@ -169,8 +170,8 @@ const files = [
           </fieldset>
 
           <div class="cr-form__submit">
-            <button type="submit" class="cr-btn cr-btn--brand cr-btn--block" data-submit>입력 확인 (전송하지 않음)</button>
-            <p class="cr-field__hint" data-mode-hint>온라인 접수가 열리기 전이라 입력 검증만 하고, 어떤 정보도 서버로 보내거나 메일로 발송하지 않습니다.</p>
+            <button type="submit" class="cr-btn cr-btn--brand cr-btn--block" data-submit>입력 내용 확인</button>
+            <p class="cr-field__hint" data-mode-hint>온라인 접수가 시작되기 전에는 입력 내용만 확인하며, 지원서는 전송되지 않습니다.</p>
             <div class="cr-result" role="status" tabindex="-1" hidden data-result>
               <strong data-result-title></strong>
               <p data-result-desc></p>
@@ -224,29 +225,31 @@ const files = [
 
     // ─── 접수 모드 — 서버가 알려준 값만 쓴다. 확인 전·실패 시 disabled ───
     const MODE_TEXT: Record<Mode, { title: string; desc: string; button: string; hint: string }> = {
+      // 운영 접수 전(disabled) — 제출할 수 있다고 오인하지 않게 '확인'만 말한다
       disabled: {
         title: '온라인 접수 준비 중',
-        desc: '지금은 입력과 검증만 확인할 수 있습니다. 제출해도 지원서가 전송되거나 접수되지 않으며, 입력한 내용과 파일은 이 페이지를 벗어나면 사라집니다.',
-        button: '입력 확인 (전송하지 않음)',
-        hint: '온라인 접수가 열리기 전이라 입력 검증만 하고, 어떤 정보도 서버로 보내거나 메일로 발송하지 않습니다.',
+        desc: '현재 온라인 지원 접수를 준비하고 있습니다. 지원서 양식은 미리 확인할 수 있지만 아직 제출할 수 없습니다. 입력한 내용과 파일은 이 페이지를 벗어나면 사라집니다.',
+        button: '입력 내용 확인',
+        hint: '온라인 접수가 시작되기 전에는 입력 내용만 확인하며, 지원서는 전송되지 않습니다.',
       },
+      // mock·test 는 미리보기·로컬 전용 — 운영 화면과 같은 흐름에 테스트 표시만 더한다
       mock: {
-        title: '서버 검증 테스트 (mock)',
-        desc: '제출하면 서버가 입력값과 파일을 검증하고 메일 내용을 만들지만 실제로 발송하지 않습니다. 실제 채용 접수가 아니므로 가상 정보만 입력해 주세요.',
-        button: '서버 검증 테스트 제출',
-        hint: 'mock 모드 — 메일을 발송하지 않으며 지원서는 접수되지 않습니다.',
+        title: '[테스트] 서버 검증 모드 (mock)',
+        desc: '제출하면 서버가 입력값과 첨부파일을 검증하지만 메일은 보내지 않습니다. 실제 채용 접수가 아니므로 가상 정보만 입력해 주세요.',
+        button: '지원서 제출 (테스트)',
+        hint: '테스트 — 메일을 보내지 않으며 지원서는 접수되지 않습니다.',
       },
       test: {
-        title: '테스트 발송 모드',
-        desc: '제출하면 서버에 설정된 테스트 수신함으로만 메일 발송을 요청합니다. 실제 채용 접수가 아니므로 가상 정보만 입력해 주세요.',
-        button: '테스트 발송',
-        hint: 'test 모드 — 서버에 설정된 테스트 수신함으로만 발송되며 지원서는 접수되지 않습니다.',
+        title: '[테스트] 테스트 발송 모드',
+        desc: '제출하면 지원서가 테스트 수신함으로만 메일 발송됩니다. 실제 채용 접수가 아니므로 가상 정보만 입력해 주세요.',
+        button: '지원서 제출 (테스트)',
+        hint: '테스트 — 테스트 수신함으로만 발송되며 실제 지원서로 접수되지 않습니다.',
       },
       live: {
         title: '온라인 지원',
-        desc: '제출하면 입력한 내용과 첨부파일이 로보시지 채용 담당자에게 메일로 전달됩니다. 제출 전에 내용을 확인해 주세요.',
+        desc: '작성한 지원서와 첨부파일은 로보시지 채용 담당자에게 전달됩니다. 제출 전에 입력 내용을 다시 확인해 주세요.',
         button: '지원서 제출',
-        hint: '제출한 지원서는 로보시지 채용 담당자에게 전달됩니다.',
+        hint: '제출 버튼을 누르면 지원서가 접수됩니다.',
       },
     };
     const renderMode = () => {
@@ -256,13 +259,41 @@ const files = [
       $('[data-mode-hint]').textContent = t.hint;
       if (!sending) submitBtn.textContent = t.button;
     };
-    fetch(API, { headers: { accept: 'application/json' }, cache: 'no-store' })
-      .then((r) => r.json())
-      .then((d) => {
-        if (typeof d?.serverTime === 'number') serverOffset = d.serverTime - Date.now();
-        if (d?.mode === 'mock' || d?.mode === 'test' || d?.mode === 'live') { mode = d.mode; renderMode(); }
-      })
-      .catch(() => {});
+    // 미리보기 테스트 토큰 — /career/apply#test-token=<토큰> 으로 받아 이 탭(sessionStorage)에만 두고 주소창에서 지운다.
+    // 서버는 test 모드에서만 이 헤더를 확인하고, 없거나 틀리면 접수가 닫힌 것과 같게 답한다 (운영 live 와 무관)
+    let testToken = '';
+    const readToken = () => {
+      try {
+        const m = /^#test-token=([\x21-\x7e]{32,256})$/.exec(location.hash);
+        if (m) {
+          sessionStorage.setItem('career-test-token', m[1]);
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        testToken = sessionStorage.getItem('career-test-token') ?? '';
+      } catch {
+        // 저장소를 쓸 수 없으면 토큰 없이 (= 일반 방문자와 같게) 동작
+      }
+    };
+    const authHeaders = (): Record<string, string> => (testToken ? { 'x-career-test-token': testToken } : {});
+
+    const loadMode = () =>
+      fetch(API, { headers: { accept: 'application/json', ...authHeaders() }, cache: 'no-store' })
+        .then((r) => r.json())
+        .then((d) => {
+          if (typeof d?.serverTime === 'number') serverOffset = d.serverTime - Date.now();
+          // 서버가 알려준 모드만 쓰고, 그 밖의 값은 disabled (토큰이 바뀌어 닫힌 경우 포함)
+          mode = d?.mode === 'mock' || d?.mode === 'test' || d?.mode === 'live' ? d.mode : 'disabled';
+          renderMode();
+        })
+        .catch(() => {});
+    readToken();
+    loadMode();
+    // 이미 열린 지원서 주소 뒤에 #test-token= 만 붙이면 새로고침 없이 hashchange 만 일어난다
+    window.addEventListener('hashchange', () => {
+      if (!location.hash.startsWith('#test-token=') || sending) return;
+      readToken();
+      loadMode();
+    });
 
     // 공고의 지원하기(?position=<slug>)로 들어오면 직무 자동 선택. 마감·없는 직무면 안내만 한다.
     const wanted = new URLSearchParams(location.search).get('position');
@@ -457,8 +488,8 @@ const files = [
       }
 
       if (mode === 'disabled') {
-        showResult('info', '입력 검증을 모두 통과했습니다. 지원서는 전송하지 않았습니다.',
-          '온라인 접수가 아직 열려 있지 않습니다. 입력한 내용은 이 페이지에만 있으며 어디에도 저장되지 않았습니다.');
+        showResult('info', '입력한 내용에 빠진 항목이 없습니다.',
+          '온라인 접수가 시작되면 제출할 수 있습니다. 지원서는 전송되지 않았으며, 입력한 내용은 이 페이지에만 있고 어디에도 저장되지 않았습니다.');
         return;
       }
 
@@ -471,7 +502,7 @@ const files = [
       let res: Response | null = null;
       let data: { ok?: boolean; code?: string; message?: string; mode?: Mode; duplicate?: boolean; emailId?: string; fields?: Partial<Record<Key, string>> } | null = null;
       try {
-        res = await fetch(API, { method: 'POST', body: fd, signal: AbortSignal.timeout(45_000) });
+        res = await fetch(API, { method: 'POST', body: fd, headers: authHeaders(), signal: AbortSignal.timeout(45_000) });
         data = await res.json().catch(() => null);
       } catch {
         // 연결 실패·응답 지연 — 아래에서 결과 불명으로 처리
@@ -484,21 +515,23 @@ const files = [
       const action = requestIdAction(code);
       if (!ok && !code) {
         showResult('error', '서버 응답을 받지 못했습니다.',
-          `네트워크 상태를 확인한 뒤 같은 내용으로 다시 제출해 주세요. 이미 발송됐더라도 같은 요청으로 처리돼 중복 발송되지 않습니다.${RETRY}`);
+          `네트워크 상태를 확인한 뒤 같은 내용으로 다시 제출해 주세요. 이미 접수됐더라도 같은 지원서로 처리돼 중복 접수되지 않습니다.${RETRY}`);
         return;
       }
 
       if (ok && data) {
-        const note = data.duplicate ? ' 같은 내용은 다시 발송하지 않았습니다.' : '';
+        const note = data.duplicate ? ' 같은 지원서는 한 번만 접수됩니다.' : '';
+        // 운영과 같은 완료 문구 — 테스트(mock·test)는 제목에 [테스트], 설명에 실제 접수가 아님을 덧붙인다
+        const DONE_TITLE = '지원서가 접수되었습니다.';
+        const DONE_DESC = `로보시지 채용 담당자에게 지원서가 전달되었습니다. 서류 검토 후 입력하신 연락처로 결과를 안내해 드립니다.${note}`;
         if (data.mode === 'live') {
-          showResult('ok', '지원서가 전송되었습니다.', `로보시지 채용 담당자에게 지원서가 전달되었습니다.${note}`);
+          showResult('ok', DONE_TITLE, DONE_DESC);
         } else if (data.mode === 'test') {
           // Resend 가 요청을 받은 것까지만 안다 — 배달 여부는 수신함·Resend 대시보드에서 확인
-          const id = data.emailId ? ` (Resend 이메일 ID ${data.emailId})` : '';
-          showResult('ok', '테스트 메일 발송 요청 완료 — 실제 채용 접수가 아닙니다.',
-            `서버 검증을 통과해 Resend 가 발송 요청을 받았습니다${id}. 실제 배달 여부는 테스트 수신함과 Resend 대시보드에서 확인해 주세요.${note}`);
+          const id = data.emailId ? ` Resend 이메일 ID: ${data.emailId}.` : '';
+          showResult('ok', `[테스트] ${DONE_TITLE}`, `${DONE_DESC} (테스트 발송 — 테스트 수신함으로만 전달되며 실제 지원서가 아닙니다.${id} 배달 여부는 수신함과 Resend 대시보드에서 확인해 주세요.)`);
         } else {
-          showResult('ok', '서버 검증 통과 (mock) — 메일은 발송하지 않았습니다.', `실제 채용 접수가 아니며 지원서는 접수되지 않았습니다.${note}`);
+          showResult('ok', `[테스트] ${DONE_TITLE}`, `(mock — 서버 검증만 통과했고 메일은 보내지 않았습니다. 실제 지원서가 아닙니다.)${note}`);
         }
         return;
       }
@@ -520,15 +553,15 @@ const files = [
       if (data?.code === 'disabled') {
         mode = 'disabled';
         renderMode();
-        showResult('info', '온라인 접수가 열려 있지 않습니다.', '지원서는 전송되지 않았습니다. 입력한 내용은 이 페이지에만 있습니다.');
+        showResult('info', '지금은 온라인 지원을 받고 있지 않습니다.', '지원서는 전송되지 않았습니다. 입력한 내용은 이 페이지에만 있습니다.');
         return;
       }
       const titles: Record<string, string> = {
         too_large: '요청 용량이 너무 큽니다.',
         rate_limited: '요청이 너무 많습니다.',
-        send_failed: '지원서를 발송하지 못했습니다.',
-        send_unknown: '발송 결과를 확인하지 못했습니다.',
-        send_rejected: '지원서를 보내지 못했습니다.',
+        send_failed: '지원서를 제출하지 못했습니다.',
+        send_unknown: '제출 결과를 확인하지 못했습니다.',
+        send_rejected: '지원서를 제출하지 못했습니다.',
         in_progress: '같은 지원서를 처리하고 있습니다.',
         unavailable: '지금은 지원서를 접수할 수 없습니다.',
       };

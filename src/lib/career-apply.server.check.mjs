@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
-import { CAREER_LIVE_RECIPIENT, CAREER_TEST_RECIPIENT, RESEND_SANDBOX_SENDER, SUBMIT_WINDOW_MS, buildCareerEmail, checkMailConfig, createCareerApplyHandler, resolveMode } from './career-apply.server.mjs';
+import { CAREER_LIVE_RECIPIENT, CAREER_TEST_RECIPIENT, CAREER_TEST_TOKEN_HEADER, RESEND_SANDBOX_SENDER, SUBMIT_WINDOW_MS, buildCareerEmail, checkMailConfig, createCareerApplyHandler, resolveMode, testAccess } from './career-apply.server.mjs';
 import { CAREER_CONSENT_VERSION } from './career-apply.mjs';
 import { _test as inspectInternals, inspectFileStructure } from './career-file-inspect.server.mjs';
 
@@ -13,8 +13,11 @@ const POSITIONS = [
   { id: 'designer', title: '디자이너', titleEn: 'Brand & Content Designer', status: 'open' },
   { id: 'closed-job', title: '마감 직무', titleEn: 'Closed', status: 'closed' },
 ];
+// test 모드 접근 토큰 (가상값) — 미리보기에서 실제 발송은 이 토큰을 가진 요청만
+const TEST_TOKEN = 'local-check-token-0123456789abcdefghij';
 const TEST_ENV = {
   CAREER_MODE: 'test',
+  CAREER_TEST_TOKEN: TEST_TOKEN,
   QUOTE_FROM: 'RoboSEasy <noreply@roboseasy.ai>', // 문의 API 와 같은 발신 변수 (가상값)
   RESEND_API_KEY: 're_dummy_key_for_local_tests', // 가짜 값 — send 가 가짜라 쓰이지 않는다
 };
@@ -74,8 +77,11 @@ function form(over = {}) {
   for (const [k, val] of Object.entries(v)) if (val !== undefined) fd.append(k, val);
   return fd;
 }
+const AUTH = { [CAREER_TEST_TOKEN_HEADER]: TEST_TOKEN };
+// 기본으로 테스트 토큰을 붙인다 (live·mock 은 토큰과 무관). 토큰 없는 요청은 headers 로 덮어 시험한다
 const post = (body, headers = {}) =>
-  new Request(`${ORIGIN}/api/career-apply`, { method: 'POST', body, headers: { origin: ORIGIN, ...headers } });
+  new Request(`${ORIGIN}/api/career-apply`, { method: 'POST', body, headers: { origin: ORIGIN, ...AUTH, ...headers } });
+const get = (headers = AUTH) => new Request(`${ORIGIN}/api/career-apply`, { headers });
 
 function setup({ env = TEST_ENV, context = 'local', sendImpl, rateLimit, now, sendCap, sendTimeoutMs, modeOf } = {}) {
   const calls = [];
@@ -140,11 +146,48 @@ await test('발송 설정 검사 — 문의와 같은 QUOTE_FROM, test 수신자
 
 await test('GET 은 모드와 서버 시각만 알려준다', async () => {
   const { h } = setup({ now: () => 1_765_000_000_000 });
-  const r = await h.status({ env: TEST_ENV, deployContext: 'local' });
+  const r = await h.status({ env: TEST_ENV, deployContext: 'local', request: get() });
   assert.deepEqual(await r.json(), { ok: true, mode: 'test', serverTime: 1_765_000_000_000 });
   assert.match(r.headers.get('cache-control'), /no-store/);
-  const bad = await h.status({ env: { ...TEST_ENV, RESEND_API_KEY: '' }, deployContext: 'local' });
+  const bad = await h.status({ env: { ...TEST_ENV, RESEND_API_KEY: '' }, deployContext: 'local', request: get() });
   assert.equal((await bad.json()).mode, 'disabled', '설정이 빠진 test 는 disabled 로 알린다');
+});
+
+await test('test 모드 접근 인증 — 토큰이 맞는 요청만 test, 나머지는 disabled 와 같게', async () => {
+  assert.equal(testAccess(TEST_ENV, TEST_TOKEN), 'ok');
+  for (const bad of [undefined, null, '', 'wrong', TEST_TOKEN.slice(0, -1), `${TEST_TOKEN}x`, ` ${TEST_TOKEN}`]) assert.equal(testAccess(TEST_ENV, bad), 'denied', JSON.stringify(bad));
+  for (const t of [undefined, '', 'short-token', 'a'.repeat(31), `${'a'.repeat(20)} ${'b'.repeat(20)}`, 'ㄱ'.repeat(40)]) {
+    assert.equal(testAccess({ ...TEST_ENV, CAREER_TEST_TOKEN: t }, t), 'unconfigured', `서버 토큰 ${JSON.stringify(t)} — 같은 값을 보내도 열리지 않음`);
+  }
+  for (const ctx of ['local', 'deploy-preview', 'branch-deploy']) {
+    for (const [label, headers] of [['토큰 없음', {}], ['틀린 토큰', { [CAREER_TEST_TOKEN_HEADER]: 'x'.repeat(40) }]]) {
+      const { h, calls, submit } = setup({ context: ctx });
+      assert.equal((await (await h.status({ env: TEST_ENV, deployContext: ctx, request: get(headers) })).json()).mode, 'disabled', `${ctx} GET ${label}`);
+      const r = await submit(post(form(), { [CAREER_TEST_TOKEN_HEADER]: '', ...headers }));
+      assert.equal(r.res.status, 503, `${ctx} POST ${label}`);
+      assert.equal(r.body.code, 'disabled');
+      assert.equal(calls.length, 0, '발송 없음');
+    }
+    const ok = setup({ context: ctx });
+    assert.equal((await (await ok.h.status({ env: TEST_ENV, deployContext: ctx, request: get() })).json()).mode, 'test', ctx);
+    assert.equal((await ok.submit(post(form()))).res.status, 200, ctx);
+    assert.equal(ok.calls.length, 1);
+    assert.deepEqual(ok.calls[0].payload.to, [CAREER_TEST_RECIPIENT]);
+  }
+  // 서버에 토큰 설정이 없으면 미리보기 test 는 아무도 열 수 없다 (로그에는 변수 이름만)
+  const { CAREER_TEST_TOKEN: _t, ...noToken } = TEST_ENV;
+  const nt = setup({ env: noToken, context: 'deploy-preview' });
+  const before = logged.length;
+  assert.equal((await (await nt.h.status({ env: noToken, deployContext: 'deploy-preview', request: get() })).json()).mode, 'disabled');
+  assert.equal((await nt.submit(post(form()))).body.code, 'disabled');
+  assert.equal(nt.calls.length, 0);
+  assert.ok(logged.slice(before).some((l) => l.includes('CAREER_TEST_TOKEN')), '설정 오류는 변수 이름으로 기록');
+  // mock(발송 없음)은 토큰 없이도 동작, production 은 토큰이 있어도 test 불가
+  assert.equal((await (await setup().h.status({ env: { ...noToken, CAREER_MODE: 'mock' }, deployContext: 'deploy-preview', request: get({}) })).json()).mode, 'mock');
+  const prod = setup({ context: 'production' });
+  assert.equal((await (await prod.h.status({ env: TEST_ENV, deployContext: 'production', request: get() })).json()).mode, 'disabled');
+  assert.equal((await prod.submit(post(form()))).res.status, 503);
+  assert.equal(prod.calls.length, 0);
 });
 
 // ─── 정상 요청 ───
@@ -248,7 +291,7 @@ await test('수신자 변경 시도 — 요청 항목으로도, 환경변수로�
 
 await test('잘못된 Content-Type', async () => {
   const { submit } = setup();
-  const req = new Request(`${ORIGIN}/api/career-apply`, { method: 'POST', body: JSON.stringify({ name: 'x' }), headers: { origin: ORIGIN, 'content-type': 'application/json' } });
+  const req = new Request(`${ORIGIN}/api/career-apply`, { method: 'POST', body: JSON.stringify({ name: 'x' }), headers: { origin: ORIGIN, ...AUTH, 'content-type': 'application/json' } });
   const { res, body } = await submit(req);
   assert.equal(res.status, 415);
   assert.equal(body.code, 'unsupported_media_type');
@@ -262,7 +305,7 @@ await test('다른 출처에서 온 요청', async () => {
 await test('요청 본문 크기 — Content-Length 로 파싱 전 거부, 스트림도 상한에서 중단', async () => {
   const { submit } = setup();
   const big = new Request(`${ORIGIN}/api/career-apply`, {
-    method: 'POST', body: 'x', headers: { origin: ORIGIN, 'content-type': 'multipart/form-data; boundary=abc', 'content-length': '5000000' },
+    method: 'POST', body: 'x', headers: { origin: ORIGIN, ...AUTH, 'content-type': 'multipart/form-data; boundary=abc', 'content-length': '5000000' },
   });
   assert.equal((await submit(big)).res.status, 413);
   const streamed = post(form({ resume: resumePdf(2_900_000), portfolio: file(pdfBytes(1_400_000), 'p.pdf', 'application/pdf') }));
@@ -283,7 +326,7 @@ await test('구조 이상 — 중복 항목, 텍스트/파일 뒤바뀜, 요청 
   assert.equal((await submit(post(form({ resume: 'not-a-file' })))).res.status, 400);
   assert.equal((await submit(post(form({ requestId: 'abc' })))).res.status, 400);
   assert.equal((await submit(post(form({ requestId: undefined })))).res.status, 400);
-  const broken = new Request(`${ORIGIN}/api/career-apply`, { method: 'POST', body: '--abc\r\ngarbage', headers: { origin: ORIGIN, 'content-type': 'multipart/form-data; boundary=abc' } });
+  const broken = new Request(`${ORIGIN}/api/career-apply`, { method: 'POST', body: '--abc\r\ngarbage', headers: { origin: ORIGIN, ...AUTH, 'content-type': 'multipart/form-data; boundary=abc' } });
   assert.equal((await submit(broken)).res.status, 400);
 });
 
@@ -496,6 +539,7 @@ await test('메일 발송 실패 — 내부 오류 숨김, 같은 ID 로 재시�
 // ─── 개인 Resend 테스트 계정 (onboarding@resend.dev) — 로컬 개발 서버 전용 예외 ───
 const SANDBOX_ENV = {
   CAREER_MODE: 'test',
+  CAREER_TEST_TOKEN: TEST_TOKEN,
   CAREER_FROM: `RoboSEasy Careers <${RESEND_SANDBOX_SENDER}>`,
   CAREER_TO: 'resend-owner@example.com', // 가상 — 실제로는 Resend 가입 이메일
   RESEND_API_KEY: 're_dummy_key_for_local_tests',
@@ -519,7 +563,7 @@ await test('공용 발신 주소는 로컬 개발 서버에서만, 수신자는 
 
 await test('공용 발신 — 로컬에서 CAREER_TO 로만 발송, 미리보기·production 에서는 발송 안 함', async () => {
   const local = setup({ env: SANDBOX_ENV, context: 'local' });
-  assert.equal((await (await local.h.status({ env: SANDBOX_ENV, deployContext: 'local' })).json()).mode, 'test');
+  assert.equal((await (await local.h.status({ env: SANDBOX_ENV, deployContext: 'local', request: get() })).json()).mode, 'test');
   const fd = form();
   fd.append('to', 'attacker@example.com');
   assert.equal((await local.submit(post(fd))).res.status, 400, '클라이언트가 수신자를 넣으면 거부');
@@ -532,7 +576,7 @@ await test('공용 발신 — 로컬에서 CAREER_TO 로만 발송, 미리보기
 
   for (const ctx of ['deploy-preview', 'branch-deploy']) {
     const p = setup({ env: SANDBOX_ENV, context: ctx });
-    assert.equal((await (await p.h.status({ env: SANDBOX_ENV, deployContext: ctx })).json()).mode, 'disabled', ctx);
+    assert.equal((await (await p.h.status({ env: SANDBOX_ENV, deployContext: ctx, request: get() })).json()).mode, 'disabled', ctx);
     const r = await p.submit(post(form()));
     assert.equal(r.res.status, 503, ctx);
     assert.equal(r.body.code, 'unavailable');
@@ -695,7 +739,7 @@ await test('동의 문구 판 — 화면이 표시한 판을 검증 (H5)', async
 
 await test('출처 — Origin 없음·교차 사이트 거부 (H3)', async () => {
   const { calls, submit } = setup();
-  const noOrigin = new Request(`${ORIGIN}/api/career-apply`, { method: 'POST', body: form() });
+  const noOrigin = new Request(`${ORIGIN}/api/career-apply`, { method: 'POST', body: form(), headers: AUTH });
   assert.equal((await submit(noOrigin)).res.status, 403, 'Origin 없는 직접 호출');
   assert.equal((await submit(post(form(), { 'sec-fetch-site': 'cross-site' }))).res.status, 403);
   assert.equal((await submit(post(form(), { 'sec-fetch-site': 'same-origin' }))).res.status, 200);
@@ -894,7 +938,7 @@ await test('API 키 형식 — 공백뿐·중간 공백·줄바꿈은 설정 오
 await test('로그에 개인정보·API 키 없음', () => {
   assert.ok(logged.length > 0, '실패 경로에서 로그가 남아야 점검 의미가 있다');
   const all = logged.join('\n');
-  for (const s of [...PII, TEST_ENV.RESEND_API_KEY, 'upstream rejected']) assert.ok(!all.includes(s), `로그에 '${s}' 포함`);
+  for (const s of [...PII, TEST_ENV.RESEND_API_KEY, TEST_TOKEN, 'upstream rejected']) assert.ok(!all.includes(s), `로그에 '${s}' 포함`);
 });
 
 console.error = origError;

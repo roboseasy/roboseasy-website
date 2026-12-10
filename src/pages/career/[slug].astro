@@ -21,12 +21,12 @@ const { entry } = Astro.props;
 const d = entry.data;
 const isOpen = d.status === 'open';
 const applyHref = `/career/apply?position=${entry.id}`;
-// 공고 상태(채용 중)와 온라인 접수 가능 여부는 다르다 — 접수가 열리기 전에는 지원서를 '미리보기'로 안내한다
-const applyLabel = CAREER_ONLINE_APPLY_OPEN ? '지원하기' : '지원서 미리보기';
+// 공고 상태(채용 중)와 온라인 접수 가능 여부는 다르다 — 접수가 열리기 전에는 '지원서 작성'(양식 확인)으로 안내하고 제출 불가를 함께 알린다
+const applyLabel = CAREER_ONLINE_APPLY_OPEN ? '지원하기' : '지원서 작성';
 // 직무별 공유 이미지(public/img/career_img/og-<slug>.png). 새 공고에 아직 없으면 Career 메인 이미지로 대신한다
 const jobImage = `/img/career_img/og-${entry.id}.png`;
 const hasJobImage = existsSync(`public${jobImage}`);
-const applyNote = '온라인 지원 접수 준비 중입니다. 지원서 화면은 미리 볼 수 있지만 아직 제출되지 않습니다.';
+const applyNote = '온라인 지원 접수를 준비하고 있습니다. 지원서 양식은 미리 확인할 수 있으며, 제출은 접수가 시작된 뒤 가능합니다.';
 
 // 근무 조건 — 데이터에 값이 들어온 항목만 노출
 const conditions = [

@@ -2,7 +2,7 @@ export const prerender = false;
 
 // 채용 지원 접수 API — 문의(contact.ts)와 환경변수·코드를 공유하지 않는다.
 // 처리 로직은 src/lib/career-apply.server.mjs, 여기서는 Astro·Resend·환경변수만 연결한다.
-// 발송 모드: CAREER_MODE = disabled(기본) | mock | test(미리보기) | live(production + CAREER_ONLINE_APPLY_OPEN 일 때만).
+// 발송 모드: CAREER_MODE = disabled(기본) | mock | test(미리보기, CAREER_TEST_TOKEN 인증 요청만) | live(production + CAREER_ONLINE_APPLY_OPEN 일 때만).
 // 메일은 문의 API 와 같은 RESEND_API_KEY·QUOTE_FROM 으로 보내고, 수신자는 모드별로 코드에 고정돼 있다 (QUOTE_TO 는 읽지 않음).
 //
 // 비밀값 원칙: 환경변수는 요청 시점에 서버 런타임에서만 읽는다. 이 파일에는 Astro 의 "env 객체 통째" 표현
@@ -33,6 +33,8 @@ const careerEnv = async () => {
     // 로컬 개인 Resend 계정 예외(onboarding@resend.dev)에서만 쓴다 — checkMailConfig 참고
     CAREER_FROM: e.CAREER_FROM ?? '',
     CAREER_TO: e.CAREER_TO ?? '',
+    // test 모드 접근 인증 토큰 (미리보기 전용) — career-apply.server.mjs testAccess
+    CAREER_TEST_TOKEN: e.CAREER_TEST_TOKEN ?? '',
     // 문의 API 와 같은 발신 주소 (test·live 공통)
     QUOTE_FROM: e.QUOTE_FROM ?? '',
     RESEND_API_KEY: (e.RESEND_API_KEY ?? '').trim(),
@@ -58,6 +60,6 @@ const clientIp = (ctx: Parameters<APIRoute>[0]): string => {
   }
 };
 
-export const GET: APIRoute = async () => handler.status({ env: await careerEnv(), deployContext });
+export const GET: APIRoute = async ({ request }) => handler.status({ env: await careerEnv(), deployContext, request });
 
 export const POST: APIRoute = async (ctx) => handler.submit(ctx.request, { env: await careerEnv(), deployContext, ip: clientIp(ctx) });

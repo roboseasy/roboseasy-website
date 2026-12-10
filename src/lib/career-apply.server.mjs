@@ -5,7 +5,7 @@
 // 개인정보 원칙: 지원서와 첨부파일은 요청 처리 중 메모리에만 있고 저장하지 않는다.
 // 로그에는 오류 종류·상태 코드와 Resend 이메일 ID 만 남기고 이름·연락처·이메일·파일 이름·본문은 남기지 않는다.
 
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import {
   CAREER_CONSENT_ACCEPTED,
   CAREER_FILE_POLICY,
@@ -55,6 +55,20 @@ export function resolveMode(rawMode, deployContext, applyOpen = CAREER_ONLINE_AP
   return NON_PRODUCTION_CONTEXTS.has(deployContext) ? m : 'disabled';
 }
 
+// test 모드 접근 인증 — 미리보기 URL 은 공개 PR 에 노출되므로, test(실제 발송)는 테스트 토큰을 가진 요청에만 열린다.
+// 토큰은 서버 환경변수 CAREER_TEST_TOKEN(32자 이상, 공백 없음)과 요청 헤더가 같아야 한다. 토큰 설정이 없거나 다르면 disabled 로 응답한다
+// — 인증되지 않은 방문자에게는 접수가 닫힌 화면과 같게 보이고, 본문을 읽지도 메일을 보내지도 않는다. mock(발송 없음)·live(운영)는 토큰과 무관하다.
+export const CAREER_TEST_TOKEN_HEADER = 'x-career-test-token';
+const TEST_TOKEN = /^[\x21-\x7e]{32,256}$/;
+const sha256 = (v) => createHash('sha256').update(String(v)).digest();
+/** @returns {'ok'|'denied'|'unconfigured'} */
+export function testAccess(env, presented) {
+  const want = String(env.CAREER_TEST_TOKEN ?? '').trim();
+  if (!TEST_TOKEN.test(want)) return 'unconfigured';
+  // 길이가 달라도 같은 시간이 걸리도록 해시끼리 비교한다
+  return presented && timingSafeEqual(sha256(want), sha256(presented)) ? 'ok' : 'denied';
+}
+
 /** 'Name <addr>' 또는 'addr' 에서 주소만 꺼낸다 */
 const addressOf = (v) => (/<([^<>]+)>\s*$/.exec(v)?.[1] ?? v).trim();
 
@@ -89,6 +103,7 @@ const NO_STORE = {
   'x-content-type-options': 'nosniff',
 };
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: NO_STORE });
+// message 는 화면에서 code 별 제목 아래에 붙는다 — 제목을 되풀이하지 않는다
 const fail = (status, code, message, extra = {}) => json(status, { ok: false, code, message, ...extra });
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -263,6 +278,15 @@ export function createCareerApplyHandler({
   const seen = new Map();
   const SEEN_TTL = 24 * 60 * 60_000; // Resend 멱등키 보관 기간과 같게
 
+  // 이 요청에 적용할 모드 — test 는 테스트 토큰이 맞을 때만, 아니면 disabled
+  const modeFor = (env, deployContext, request) => {
+    const mode = modeOf(env.CAREER_MODE, deployContext);
+    if (mode !== 'test') return mode;
+    const access = testAccess(env, request?.headers.get(CAREER_TEST_TOKEN_HEADER));
+    if (access === 'unconfigured') console.error('[career-apply] 발송 설정 오류: CAREER_TEST_TOKEN 없음 또는 형식 오류(32자 이상, 공백 없음)');
+    return access === 'ok' ? 'test' : 'disabled';
+  };
+
   const prune = (t) => {
     for (const [k, list] of hits) {
       const kept = list.filter((x) => t - x < rateLimit.windowMs);
@@ -275,8 +299,8 @@ export function createCareerApplyHandler({
   };
 
   /** GET — 화면이 접수 가능 여부를 알 수 있도록 모드와 서버 시각만 알려준다 (수신자·설정은 노출하지 않음) */
-  const status = ({ env, deployContext }) => {
-    let mode = modeOf(env.CAREER_MODE, deployContext);
+  const status = ({ env, deployContext, request }) => {
+    let mode = modeFor(env, deployContext, request);
     const { problem } = SENDING.has(mode) ? checkMailConfig(env, deployContext, mode) : { problem: '' };
     if (problem) {
       console.error(`[career-apply] 발송 설정 오류: ${problem}`);
@@ -288,12 +312,12 @@ export function createCareerApplyHandler({
   /** POST — 지원서 검증 후 mock 은 메일 생성까지, test 는 테스트 수신자, live 는 회사 관리자 수신자에게 실제 발송 */
   const submit = async (request, { env, deployContext, ip }) => {
     // 1. 모드 — disabled 면 본문을 읽지 않는다
-    const mode = modeOf(env.CAREER_MODE, deployContext);
+    const mode = modeFor(env, deployContext, request);
     if (mode === 'disabled') return fail(503, 'disabled', '현재 온라인 지원 접수가 열려 있지 않습니다. 지원서는 전송되지 않았습니다.');
     const config = SENDING.has(mode) ? checkMailConfig(env, deployContext, mode) : null;
     if (config?.problem) {
       console.error(`[career-apply] 발송 설정 오류: ${config.problem}`);
-      return fail(503, 'unavailable', '지금은 지원서를 접수할 수 없습니다. 지원서는 전송되지 않았습니다. 잠시 후 다시 시도해 주세요.', { retryable: true });
+      return fail(503, 'unavailable', '지원서는 전송되지 않았습니다. 잠시 후 다시 시도해 주세요.', { retryable: true });
     }
 
     // 2. 출처·형식 — 본문 파싱 전. 브라우저는 POST 에 Origin 을 항상 붙인다(없으면 스크립트 직접 호출로 본다)
@@ -464,7 +488,7 @@ export function createCareerApplyHandler({
       // 네트워크 오류·시간 초과 — Resend 에 도달했는지 알 수 없다. 같은 요청 ID 로 다시 보내면 멱등키가 중복을 막는다
       mark('unknown');
       console.error('[career-apply] 발송 결과 불명', { name: err?.name === 'timeout' ? 'timeout' : 'exception' });
-      return fail(504, 'send_unknown', '발송 결과를 확인하지 못했습니다. 이미 발송됐을 수 있습니다. 같은 내용으로 다시 제출하면 중복 없이 처리됩니다.', { retryable: true });
+      return fail(504, 'send_unknown', '이미 접수됐을 수 있습니다. 같은 내용으로 다시 제출하면 중복 없이 처리됩니다.', { retryable: true });
     }
 
     const error = result?.error;
@@ -473,7 +497,7 @@ export function createCareerApplyHandler({
       console.error('[career-apply] 메일 발송 실패', { kind, name: error?.name, statusCode: error?.statusCode });
       if (kind === 'conflict') {
         mark('failed');
-        return fail(409, 'request_id_reused', '이 지원서는 이미 발송 처리되었을 수 있습니다. 수신 여부를 확인한 뒤 필요할 때만 새 지원서로 제출해 주세요.');
+        return fail(409, 'request_id_reused', '이 지원서는 이미 접수되었을 수 있습니다. 수신 여부를 확인한 뒤 필요할 때만 새 지원서로 제출해 주세요.');
       }
       if (kind === 'in_progress') {
         mark('unknown');
@@ -481,10 +505,10 @@ export function createCareerApplyHandler({
       }
       if (kind === 'rejected') {
         mark('rejected');
-        return fail(502, 'send_rejected', '메일 발송 설정 문제로 지원서를 보내지 못했습니다. 지원서는 전송되지 않았습니다. 잠시 후 다시 시도해 주세요.');
+        return fail(502, 'send_rejected', '일시적인 문제가 발생했습니다. 지원서는 전송되지 않았습니다. 잠시 후 다시 시도해 주세요.');
       }
       mark('failed');
-      return fail(502, 'send_failed', '지원서를 발송하지 못했습니다. 입력 내용은 그대로 있으니 잠시 후 같은 내용으로 다시 제출해 주세요.', { retryable: true });
+      return fail(502, 'send_failed', '일시적인 문제가 발생했습니다. 잠시 후 같은 내용으로 다시 제출해 주세요.', { retryable: true });
     }
 
     // Resend 가 이메일 ID 를 주지 않았으면 접수 여부를 알 수 없다 — 성공으로 보지 않는다
@@ -492,7 +516,7 @@ export function createCareerApplyHandler({
     if (!emailId) {
       mark('unknown');
       console.error('[career-apply] 발송 결과 불명', { name: 'missing_email_id' });
-      return fail(504, 'send_unknown', '발송 결과를 확인하지 못했습니다. 이미 발송됐을 수 있습니다. 같은 내용으로 다시 제출하면 중복 없이 처리됩니다.', { retryable: true });
+      return fail(504, 'send_unknown', '이미 접수됐을 수 있습니다. 같은 내용으로 다시 제출하면 중복 없이 처리됩니다.', { retryable: true });
     }
     mark('done', { emailId });
     // Resend 가 발송 요청을 받았다는 뜻일 뿐 배달 완료가 아니다 — 배달 여부는 Resend 대시보드(Emails)·수신함에서 확인

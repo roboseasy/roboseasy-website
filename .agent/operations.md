@@ -48,6 +48,7 @@ git push origin main
 | `QUOTE_FROM` | 문의 메일 발신 주소. **채용 메일(test·live)도 같은 값을 발신 주소로 쓴다** — `@roboseasy.ai` 주소 하나여야 함(표시 이름 허용) | 문의 전송 실패 · 채용 발송 중단 |
 | `QUOTE_TO` | 문의 메일 수신 주소 — **채용은 읽지 않는다** (채용 수신자는 모드별로 코드에 고정) | 문의 전송 실패 |
 | `CAREER_MODE` | 채용 지원 API 모드 — `disabled`(기본)·`mock`·`test`·`live`. 그 밖의 값은 disabled. 켜지는 곳은 아래 "모드별 발송 설정" | disabled — 접수·발송 차단 |
+| `CAREER_TEST_TOKEN` | **test 모드 접근 인증 토큰 (Deploy Previews 컨텍스트에만)** — 32~256자, 공백 없는 영문·숫자·기호(예: `openssl rand -hex 32` 결과). test 모드는 이 값과 같은 `x-career-test-token` 헤더가 있는 요청에만 열린다. 비밀값(Secret)으로 등록. Production 에는 넣지 않는다. 로컬 `npm run dev` 에서 test 를 쓸 때도 필요(셸이나 `.env` 에 가상 토큰) | test 모드가 누구에게도 열리지 않음(disabled) |
 | `CAREER_FROM` / `CAREER_TO` | **로컬 개인 Resend 계정 예외 전용** — 로컬 `npm run dev` 에서 `CAREER_FROM=onboarding@resend.dev` 일 때만 `CAREER_TO`(그 계정 가입 이메일)로 보낸다. Netlify 에는 넣지 않는다 | 영향 없음 |
 
 ### 비밀값이 빌드 산출물에 들어가는 문제 (Astro 4)
@@ -73,7 +74,7 @@ git push origin main
 - **공고 상태(채용 중/마감)와 온라인 접수는 별개다.** 공고는 "채용 중"이어도 `CAREER_ONLINE_APPLY_OPEN = false`(`src/lib/career-apply.mjs`)인 동안 화면은 "지원서 미리보기 · 온라인 접수 준비 중"으로 표시하고 제출해도 전송하지 않는다. 이 값을 `true` 로 바꾸는 것은 아래 "운영 전 필수 조건"을 모두 끝낸 뒤 회사 결정으로 한다
 - 서버는 화면과 별도로 마지막에 막는다: 빌드 시점 Netlify `CONTEXT`(astro.config.mjs `define`)로 판정해 `mock`·`test` 는 로컬 `npm run dev` 와 deploy-preview·branch-deploy 에서만, `live` 는 production 이면서 `CAREER_ONLINE_APPLY_OPEN = true` 일 때만 켜진다. **지금(스위치 false)은 production 이 어떤 `CAREER_MODE` 여도 disabled.** 상태 조회(GET)가 실패해도 화면은 disabled 로 동작한다
   - `mock`: 서버 검증·메일 생성까지만, 발송 안 함 (API 키 불필요)
-  - `test`: 문의와 같은 `RESEND_API_KEY`·`QUOTE_FROM` 으로 `khs0521@roboseasy.ai` 에만 실제 발송
+  - `test`: 문의와 같은 `RESEND_API_KEY`·`QUOTE_FROM` 으로 `khs0521@roboseasy.ai` 에만 실제 발송. **테스트 토큰(`CAREER_TEST_TOKEN`)이 맞는 요청에만** 열리고, 나머지 방문자에게는 disabled 와 같다
   - `live`: 같은 키·발신으로 `admin@roboseasy.ai` 에만 발송 (운영)
   - 개인 Resend 테스트 계정 예외: **로컬 `npm run dev` 에서만** `CAREER_FROM=onboarding@resend.dev` 이면 `CAREER_TO` 한 곳(Resend 가입 이메일)으로. 미리보기·production 에는 이 예외가 없다
 
@@ -84,7 +85,7 @@ git push origin main
 | 모드 | 켜지는 곳 | 키 | 발신 | 수신 |
 |---|---|---|---|---|
 | `mock` | 로컬·deploy-preview·branch-deploy | 필요 없음 | — (발송 안 함) | — |
-| `test` | 로컬·deploy-preview·branch-deploy | `RESEND_API_KEY` | `QUOTE_FROM` | **`khs0521@roboseasy.ai` 고정** (`CAREER_TEST_RECIPIENT`) |
+| `test` | 로컬·deploy-preview·branch-deploy **+ 테스트 토큰이 맞는 요청만** | `RESEND_API_KEY` | `QUOTE_FROM` | **`khs0521@roboseasy.ai` 고정** (`CAREER_TEST_RECIPIENT`) |
 | `test` (로컬 개인 계정 예외) | 로컬 `npm run dev` 만 | `RESEND_API_KEY`(로컬 `.env` 개인 키) | `CAREER_FROM` = `onboarding@resend.dev` | `CAREER_TO` (그 계정 가입 이메일 하나) |
 | `live` | **production + 코드 스위치 `CAREER_ONLINE_APPLY_OPEN = true`** 일 때만 | `RESEND_API_KEY` | `QUOTE_FROM` | **`admin@roboseasy.ai` 고정** (`CAREER_LIVE_RECIPIENT`) |
 
@@ -95,19 +96,31 @@ git push origin main
 - test 메일은 제목 `[테스트]`·본문 "테스트 발송" 띠가 붙고, live 메일에는 붙지 않는다. Resend 멱등키·중복 기록은 모드별로 분리(`career-apply/<mode>/<요청 ID>`)
 - live 경로는 점검 스크립트에서 `resolveMode(…, true)` 로 스위치를 켠 판정을 주입해 시험한다(가짜 Resend). 격리 빌드에서도 스위치를 켠 복사본으로 발송 경로만 확인했다(네트워크 차단)
 
-### 회사 Resend 실제 발송 테스트 (승인 후, 접근 제한된 미리보기에서)
+### 회사 Resend 실제 발송 테스트 (승인 후, Deploy Preview 에서 토큰 인증으로)
 
-필요 권한: Netlify 팀 **Owner 또는 Developer** (사이트 설정·환경변수 편집, 배포 확인). GitHub 저장소 push·PR 권한. **초대를 수락한 뒤 Team members 에서 내 역할부터 확인** — Reviewer·Git Contributor 등이면 환경변수를 못 바꾸므로 Owner 에게 1~3을 요청한다. 아래 경로·조건은 docs.netlify.com 기준(2026-12 확인) — 실제 화면·요금제에서 다시 확인
+미리보기 URL 은 공개 저장소의 PR 에 노출된다. 그래서 Netlify 사이트 전체의 공개 범위는 그대로 두고, **채용 API 의 test 모드만 테스트 토큰으로 잠근다**:
+- 서버: `CAREER_MODE=test` 여도 요청 헤더 `x-career-test-token` 이 `CAREER_TEST_TOKEN` 과 같을 때만 test. 토큰이 없거나 틀리면 GET 은 `disabled`, POST 는 본문을 읽지 않고 503 `disabled` — **인증되지 않은 요청으로는 메일이 나가지 않는다**. 서버에 토큰 설정이 없거나 32자 미만이면 아무도 열 수 없다(로그: 변수 이름만)
+- 화면: `/career/apply#test-token=<토큰>` 으로 열면 토큰을 그 탭의 sessionStorage 에만 두고 주소창에서 지운다(# 뒤 값은 서버·Referer 로 가지 않음). 같은 탭에서 채용공고 → 지원서로 이동해도 유지되고, 탭을 닫으면 사라진다
+- 토큰을 가진 사람도 보낼 수 있는 곳은 `khs0521@roboseasy.ai` 하나뿐이고 제목에 `[테스트]` 가 붙는다. IP 별·전체 발송 횟수 제한은 그대로
 
-1. **사전 확인 (Netlify 관리자)** — Project configuration › Environment variables 에서 `RESEND_API_KEY`·`QUOTE_FROM` 의 **Scopes 에 Functions 가 있는지**, **Deploy Previews(또는 Branch deploys) 컨텍스트에도 값이 있는지** 확인. 값은 열람·복사하지 않는다(비밀값 표시 변수는 저장 후 어차피 보이지 않음). 미리보기 컨텍스트에 값이 없으면 미리보기 GET 이 `disabled`(로그: 변수 이름만)
-2. **미리보기 접근 제한** — Project configuration › General › Visitor access › Password Protection 에서 "비운영 배포만 보호"(Protect only non-production deploys)를 켠다. 문서상 비밀번호 보호는 Pro 이상, **비운영 배포만 보호는 Enterprise 로 적혀 있어 요금제 확인 필요**. 켤 수 없으면: 미리보기 URL 을 공유하지 않고, 테스트 직후 `CAREER_MODE` 를 지우고 재배포해 접수를 닫는다(아래 6)
-3. **`CAREER_MODE`** — Deploy Previews(또는 Branch deploys) 컨텍스트 값 `test`, **Production 컨텍스트 값은 `disabled` 로 명시**(문서에 컨텍스트 값이 없을 때 동작이 적혀 있지 않음. 코드도 production 의 test 를 막는다). Scopes 에 Functions 포함. 공개 저장소라면 신뢰하지 않는 PR(포크) 빌드에 비밀값을 넣지 않는 설정 유지
-4. **배포** — 사용자 승인 후 브랜치를 push 해 PR 을 열면 deploy-preview 가 빌드된다(환경변수는 새 배포부터 적용). **로컬 빌드 결과를 `netlify deploy` 로 올리지 않는다** (문의 API 비밀값 문제, 컨텍스트가 비어 어차피 disabled)
-5. **테스트** — 미리보기의 `/career/apply` 에서 "테스트 발송 모드" 안내가 보이는지 확인 → 가상 지원서(가상 이름·연락처·`@example.com`, 가상 PDF) 1건 제출 → 화면의 Resend 이메일 ID 확인 → `khs0521@roboseasy.ai` 수신함에서 제목 `[테스트]`, 첨부 열람, 답장 주소(가상 지원자 주소) 확인 → Resend 대시보드에서 delivered 확인
-6. **정리** — 테스트 메일 삭제, 미리보기 컨텍스트의 `CAREER_MODE` 를 `disabled` 로 바꾸고 재배포(환경변수는 새 배포부터 적용된다)
+필요 권한: Netlify Owner 또는 Developer(환경변수 편집·재배포). 아래 1·2·6 은 Netlify 설정 변경이라 **회사 담당자가 직접** 한다.
+
+1. **사전 확인** — Project configuration › Environment variables 에서 `RESEND_API_KEY`·`QUOTE_FROM` 이 **Deploy Previews 컨텍스트에도 값이 있고 Scopes 에 Functions 가 포함**됐는지 확인(값은 열람·복사하지 않는다)
+2. **토큰·모드 설정 (Deploy Previews 컨텍스트만)** — 터미널에서 `openssl rand -hex 32` 로 만든 64자 값을 `CAREER_TEST_TOKEN`(Secret, Functions 범위, **Deploy Previews 값만**)으로 등록, `CAREER_MODE` 의 Deploy Previews 값을 `disabled` → `test`. **Production 값은 건드리지 않는다**(`CAREER_MODE=disabled`, 토큰 없음). 토큰은 테스트하는 사람만 알고 채팅·PR·이슈에 붙이지 않는다
+3. **재배포** — 환경변수는 새 배포부터 적용된다. PR #60 의 Netlify 배포 화면에서 "Retry deploy"(또는 새 커밋 푸시 — 승인 필요)
+4. **잠금 확인 (토큰 없이)** — 새 시크릿 창에서 `https://deploy-preview-60--roboseasy.netlify.app/api/career-apply` → `"mode":"disabled"`, `/career/apply` → "온라인 접수 준비 중"이면 외부에는 닫혀 있는 것
+5. **테스트 (토큰으로)** — 같은 브라우저 새 탭에서 `https://deploy-preview-60--roboseasy.netlify.app/career/apply#test-token=<토큰>` → 안내가 "[테스트] 테스트 발송 모드"인지 확인(아니면 1·2 설정 문제 — Netlify 함수 로그에 변수 이름이 찍힌다). 그 탭에서 세 직무 공고 → "지원서 작성" → 직무 자동 선택을 확인하고:
+   - 유효성: 빈 칸 제출(오류 요약), 잘못된 이메일·연락처, 거주 지역 숫자, http 링크, 이력서 아닌 형식(.docx)·용량 초과 파일 거부
+   - 정상: 가상 이름·`@example.com` 이메일·가상 PDF 이력서(+선택 포트폴리오)로 **직무당 1건씩 최대 3건** 제출 → "[테스트] 지원서가 접수되었습니다." 와 Resend 이메일 ID 확인
+   - 중복: 성공 직후 같은 내용으로 한 번 더 제출 → "같은 지원서는 한 번만 접수됩니다"(메일 추가 발송 없음)
+   - `khs0521@roboseasy.ai` 수신함: 제목 `[테스트] [RoboSEasy 채용] …`, 본문 테스트 띠, 첨부 열람, 답장 주소가 가상 지원자 주소인지 → Resend 대시보드에서 delivered 확인
+   - 실패 화면: 접수 닫힘 화면은 4 에서 확인. 발송 실패 화면은 실제 장애를 만들 수 없어 점검 스크립트(가짜 Resend)로만 확인한다
+6. **정리** — 테스트 메일 삭제, Deploy Previews 의 `CAREER_MODE` 를 `disabled` 로 되돌리고 `CAREER_TEST_TOKEN` 삭제 → 재배포 → 4 를 다시 해 닫힘 확인
+- **로컬 빌드 결과를 `netlify deploy` 로 올리지 않는다**
 
 ### 운영 전환 (테스트 성공 + 아래 "운영 전 필수 조건" 완료 + 회사 승인 후)
 
+0. **개인정보처리방침 시행일** — `src/content/legal/privacy.md` 제13조 `[YYYY년 MM월 DD일]` 을 실제 정식 배포일로 바꾼다(회사 확인). `CAREER_ONLINE_APPLY_OPEN = true` 인데 자리표시가 남아 있으면 `node src/lib/career-apply.check.mjs` 가 실패한다. 처리방침 변경 공지(제13조 2항: 시행 7일 전)도 회사가 정한다
 1. Netlify `CAREER_MODE` 의 **Production 컨텍스트 값을 `live`** 로 (미리보기 컨텍스트는 `disabled`/`test` 그대로). 키·발신은 문의와 같은 값 그대로, 새 키 발급 없음
 2. 코드 스위치 `CAREER_ONLINE_APPLY_OPEN = true` (`src/lib/career-apply.mjs` 한 줄) — 화면의 "지원하기"·접수 안내와 서버 live 허용이 함께 바뀐다. 커밋·병합·배포는 승인 후
 3. 배포 후 운영 `/career/apply` 에서 안내가 "온라인 지원"인지 확인 → 회사 담당자가 가상 지원서 1건으로 `admin@roboseasy.ai` 수신 확인(제목에 `[테스트]` 없음) → 테스트 메일 삭제
@@ -168,7 +181,7 @@ git push origin main
 
 | 방안 | 비용 | 복잡도 | 현재 구조와의 호환 |
 |---|---|---|---|
-| Netlify 코드 기반 Rate limiting (함수 `config.rateLimit`) | 모든 요금제 제공, 무료는 규칙 2개 | 낮음 — 설정만 | 이 사이트 SSR 은 함수 하나(`/*`)라 **경로별 규칙이 전체 SSR 에 걸림** — 채용 API 만 따로 걸려면 별도 함수 분리 필요. 배포 환경에서만 검증 가능 |
+| Netlify 코드 기반 Rate limiting | 모든 요금제, 프로젝트당 규칙 무료·Personal 2개 / Pro 5개 (docs.netlify.com …/rate-limiting, 2026-12-10 확인) | 낮음 — 설정만 | **Astro 가 만드는 SSR 함수에는 `export const config`(rateLimit)를 넣을 수 없다**(Netlify 문서 명시). 남는 방법은 `netlify.toml` 리다이렉트 규칙의 `[redirects.rate_limit]`(`window_limit`·`window_size` 최대 180초·`aggregate_by = ["ip","domain"]`, 초과 시 429) 인데, 이 규칙이 SSR 함수가 처리하는 `/api/career-apply` 경로에 실제로 걸리는지는 **문서에 없어 미리보기에서 확인해야 한다**. 차단은 최대 10초 늦게 시작. 이번 작업에서는 적용하지 않음 |
 | Cloudflare Turnstile | 무료 | 중간 — 화면 위젯 스크립트 + 서버 siteverify 호출 | Cloudflare 계정·외부 스크립트·외부 호출 추가(외부 서비스 승인 필요). 봇 대량 제출에 가장 효과적 |
 | 공유 저장소(Netlify Blobs 등) 기반 횟수 제한·중복 기록 | 요금 공개 기준 불명확 — 확인 필요 | 중간~높음 | 기본은 최종 일관성이라 동시 요청을 완전히 막지 못함(조건부 쓰기 `onlyIfNew` 로 일부 보완). DB 도입 없음 원칙과 충돌 여부 회사 판단 필요 |
 
@@ -178,7 +191,7 @@ git push origin main
 
 실제 남는 로그는 다음뿐이다 (값·지원자 정보·파일 이름·API 키 없음):
 
-- `[career-apply] 발송 설정 오류: <설정 문제 종류>` — 모드 조회·제출 시 설정이 맞지 않을 때 (문제 종류만, 값 없음)
+- `[career-apply] 발송 설정 오류: <설정 문제 종류>` — 모드 조회·제출 시 설정이 맞지 않을 때 (문제 종류만, 값 없음). test 모드인데 `CAREER_TEST_TOKEN` 이 없거나 형식이 틀리면 그 변수 이름으로 남는다 — 토큰이 틀린 요청은 기록하지 않는다
 - `[career-apply] 발송 결과 불명 { name: 'timeout' | 'exception' | 'missing_email_id' }`
 - `[career-apply] 메일 발송 실패 { kind, name, statusCode }` — kind: conflict·in_progress·rejected·transient
 - `[career-apply] Resend 발송 요청 접수 { emailId }` — Resend 대시보드에서 해당 메일을 찾는 용도

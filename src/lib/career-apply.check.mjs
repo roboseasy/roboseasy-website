@@ -110,5 +110,7 @@ for (const c of ['', 'whatever', 'internal_error']) assert.equal(requestIdAction
     assert.ok(policy.includes(s) && form.includes(s), `처리방침·지원서 모두에 "${s}"`);
   }
   assert.ok(!/draft|초안|미확정/.test(CAREER_CONSENT_VERSION) && !form.includes('미확정'), '동의 판·화면에 초안 표시 없음');
+  // 운영 접수를 여는 커밋에서는 처리방침 시행일(제13조)이 실제 날짜여야 한다 — 자리표시가 남아 있으면 이 점검이 실패한다
+  if (CAREER_ONLINE_APPLY_OPEN) assert.ok(!/\[YYYY/.test(policy), '개인정보처리방침 시행일(제13조)을 정식 배포일로 채운 뒤 접수를 연다');
 }
 console.log('career-apply: all checks passed');
