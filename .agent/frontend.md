@@ -49,6 +49,7 @@ roboseasy-website/
 |---|---|
 | index.astro | / |
 | documents.astro / news.astro / contact.astro | /documents, /news, /contact |
+| hackathon-2026.astro | /hackathon-2026 (+ /hackathon 별칭 — `public/_redirects`) |
 | programs.astro + programs/[slug].astro | /programs, /programs/\<slug\> (getStaticPaths) |
 | products.astro + products/[id].astro | /products, /products/\<id\> (getStaticPaths) |
 | docs/[...slug].astro | /docs/\<category\>/\<slug\> (catch-all) |
@@ -64,7 +65,7 @@ roboseasy-website/
 모든 페이지가 상속. head/header/footer를 한 곳에서만 관리.
 
 - `title`, `description`, `path`, `image` props → `SeoMeta`가 canonical/OG/Twitter 절대 URL 합성. `SeoMeta`는 `type`(og:type, 기본 `'website'`) prop도 받지만 `BaseLayout`이 전달하지 않아 현재 쓸 수 없다 — `og:type='article'`이 필요해지면 `BaseLayout`에 통로를 뚫어야 한다
-- `MainHeader`/`MainFooter`는 모든 페이지에 무조건 렌더 — 헤더/푸터를 끄는 옵션은 없다. 자체 chrome을 가진 독립 랜딩 페이지가 필요해지면 `BaseLayout`을 쓰지 않는 별도 레이아웃을 만든다
+- `chrome={false}` — `MainHeader`/`MainFooter` 끄기 (hackathon-2026처럼 자체 헤더/푸터를 가진 랜딩 페이지)
 - `lockTheme` — 페이지 테마 고정: `'light'`면 라이트(`/products`, `/products/<id>`, 약관·개인정보), 그 외 기본 다크. `<html data-theme>`에 정적으로 반영 (런타임 토글 없음). 판정이 `lockTheme === 'light'` 단일 비교라 **`lockTheme`을 값 없이 넘기면(=`true`) 기본값과 결과가 같다** — 다크 고정 의도를 코드로 남기려는 경우가 아니면 생략해도 된다
 - `shopNav` — 판매 동선 페이지(/products, /products/\<id\>)용 레이아웃 플래그. `body.has-shop-nav`를 붙여 콘텐츠가 짧아도 푸터를 뷰포트 최하단에 고정 (global.css)
 - 글로벌 CSS 로드 순서: `tokens` → `reset` → `global`

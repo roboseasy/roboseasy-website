@@ -10,7 +10,6 @@
 
 ## 모니터링 (문제 시 대응)
 
-- **`/hackathon-2026` 인바운드 링크** — 종료된 해커톤 페이지를 삭제하고 `public/_redirects`에서 홈으로 301 처리했다(`/hackathon-2026`, `/hackathon`, `/hackathon-2026.html`). 옛 OG 이미지 `/img/hackaton-2026.png` 매핑은 대상 파일이 사라져 제거했으므로, 외부에 남은 공유 카드의 이미지는 깨진다
 - **홈 기술 목록의 `fa6-solid:robot` 종횡비** — "양팔 로봇 매니퓰레이션" 아이콘만 `fa6-solid`(viewBox 640×512, 비율 1.25)이고 나머지 5개는 `solar` bold(24×24, 비율 1.0)다. `mdi` 패키지를 걷어내려 교체했고 `solar`엔 로봇 아이콘이 없다. 48×48 컨테이너를 넘치진 않지만(22px × 1.25 = 27.5px) 목록에서 하나만 넓어 보일 수 있다 — 어색하면 `.about-item__icon svg { width: 1em }`로 정사각 강제하거나 `solar:settings-minimalistic-bold`로 대체
 
 ## TODO
