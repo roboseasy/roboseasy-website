@@ -23,7 +23,7 @@ const docs = defineCollection({
   schema: z.object({
     /** 페이지 제목 (사이드바·hero에서 사용) */
     title: z.string(),
-    /** 카테고리 — URL 첫 segment와 일치 (/docs/<category>/...) */
+    /** 카테고리 — 폴더명과 일치. 공개 주소(/docs/...)로는 src/lib/publicPath.mjs 가 바꾼다 */
     category: z.enum(['lerobot-library', 'a-ba', 'a-go', 'dual-a-ba', 'physical-labs']),
     /** 사이드바 그룹 라벨 (예: 'Setup', 'Dataset') */
     group: z.string(),

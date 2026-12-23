@@ -2,7 +2,7 @@
   "products": [
     {
       "id": "a-ba-max",
-      "name": "A-Ba(SO-ARM101) MAX",
+      "name": "SO-ARM101 MAX",
       "category": "a-ba",
       "price": 550000,
       "summary": "",
@@ -35,10 +35,10 @@
     },
     {
       "id": "a-go",
-      "name": "A-Go(LeKiwi)",
+      "name": "LeKiwi",
       "category": "a-go",
-      "price": 990000,
-      "summary": "",
+      "price": 880000,
+      "summary": "LeKiwi Mobile Base 단품입니다. 라즈베리파이는 포함되지 않으며, 견적 품목의 Full Set과는 다른 구성입니다.",
       "image": "/img/uploads/LeKiwi_Base_1.webp",
       "gallery": [
         "/img/uploads/제품출시포스터-01.webp",
@@ -63,10 +63,10 @@
     },
     {
       "id": "dual-a-ba",
-      "name": "Dual A-Ba(Dual SO-ARM)",
+      "name": "Dual SO-ARM101",
       "category": "a-ba",
       "price": 220000,
-      "summary": "",
+      "summary": "Dual SO-ARM101용 브리지 단품입니다. 로봇 팔은 별매입니다.",
       "image": "/img/uploads/Dual_A-Ba.webp",
       "gallery": [],
       "detailImages": [

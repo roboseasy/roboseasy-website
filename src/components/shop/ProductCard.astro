@@ -1,13 +1,14 @@
 ---
 // PRODUCTS 1×5 그리드용 작은 제품 카드 — 상품명만(가격 미표시).
-// 정사각 이미지 + 하단 제품명. 클릭 시 /products/[id] 상세로 이동.
+// 정사각 이미지 + 하단 제품명. 클릭 시 상세 페이지로 이동.
 import type { Product } from '../../data/products';
 import BrandPlaceholder from './BrandPlaceholder.astro';
+import { productSlug } from '../../lib/publicPath.mjs';
 
 type Props = Product;
 const { id, name, category, image } = Astro.props;
 ---
-<a class="product-card" href={`/products/${id}`} data-category={category}>
+<a class="product-card" href={`/products/${productSlug(id)}`} data-category={category}>
   <div class="product-card__media">
     {image ? (
       <img class="product-card__image" src={image} alt={name} loading="lazy" />

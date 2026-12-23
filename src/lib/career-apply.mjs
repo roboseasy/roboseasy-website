@@ -230,7 +230,7 @@ export function validateApplication(v) {
   }
 
   const url = v.portfolioUrl.trim();
-  if (url && (tooLong('portfolioUrl', url) || !isHttpsUrl(url))) e.portfolioUrl = 'https:// 로 시작하는 전체 주소를 입력해 주세요.';
+  if (url && (tooLong('portfolioUrl', url) || !isHttpsUrl(url))) e.portfolioUrl = 'https://로 시작하는 전체 주소를 입력해 주세요.';
 
   if (!v.consent) e.consent = '개인정보 수집 및 이용에 동의해야 지원할 수 있습니다.';
   return e;

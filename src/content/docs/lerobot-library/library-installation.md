@@ -48,11 +48,11 @@ pip install lerobot
 
 ## Optional dependencies
 
-LeRobot은 특정 기능을 위한 선택적 추가 기능을 제공합니다. 여러 추가 기능을 조합하여 lerobot 라이브러리를 사용할 수 있습니다(예: `.[aloha,feetech]`). 사용 가능한 모든 추가 기능은 `pyproject.toml` 파일을 참고해 주시기 바랍니다.
+LeRobot은 특정 기능을 위한 선택적 추가 기능을 제공합니다. 여러 추가 기능을 조합하여 LeRobot 라이브러리를 사용할 수 있습니다(예: `.[aloha,feetech]`). 사용 가능한 모든 추가 기능은 `pyproject.toml` 파일을 참고해 주시기 바랍니다.
 
 ### Simulations
 
-시뮬레이션을 위한 환경 패키지가 있습니다. 해당 패키지를 설치합니다: `aloha` ([gym-aloha](https://github.com/huggingface/gym-aloha)), or `pusht` ([gym-pusht](https://github.com/huggingface/gym-pusht))
+시뮬레이션을 위한 환경 패키지가 있습니다. 해당 패키지를 설치합니다: `aloha` ([gym-aloha](https://github.com/huggingface/gym-aloha)) 또는 `pusht` ([gym-pusht](https://github.com/huggingface/gym-pusht))
 
 예시:
 ```bash

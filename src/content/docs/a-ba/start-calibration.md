@@ -5,11 +5,11 @@ group: "Start"
 order: 60
 ---
 
-# A-Ba(SO-ARM101) Calibration
+# <span id="a-baso-arm101-calibration"></span>SO-ARM101 Calibration
 
 ## 개요
 
-SO-Arm **Leader Arm**으로 **Follower Arm**을 제어(teleoperation)하기 위해서는
+SO-ARM101 **Leader Arm**으로 **Follower Arm**을 제어(teleoperation)하기 위해서는
 **Leader Arm**과 **Follower Arm** 모두 Manual calibration을 진행해야 합니다.
 
 Calibration은 로봇 팔의 각 관절(joint)이 정확한 위치를 인식하고 매핑할 수 있도록 하는 중요한 과정입니다.
@@ -39,9 +39,9 @@ Calibration을 시작하기 전에 다음 사항들을 확인해주세요:
 
 ## 실습 영상
 
-실습 영상을 함께 같이 보면서 같이 진행해 보세요!
+실습 영상을 함께 보면서 진행해 보세요!
 
-<iframe width="100%" height="400" src="https://www.youtube.com/embed/vDS5eLKd9lM" title="SO-Arm Max 칼리브레이션 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/vDS5eLKd9lM" title="SO-ARM101 MAX 캘리브레이션 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ---
 
@@ -147,9 +147,9 @@ Calibration이 완료되면 다음 위치에 파일이 저장됩니다:
 
 각 Calibration 파일에는 다음 정보가 포함됩니다:
 
-- 각 관절의 최소값(MIN)
+- 각 관절의 최솟값(MIN)
 - 현재 위치(POS)
-- 최대값(MAX)
+- 최댓값(MAX)
 
 > **성공** ✨ `SUCCESS` 
 >
@@ -174,7 +174,7 @@ Calibration 결과가 만족스럽지 않다면 동일한 명령어로 다시 �
 ## 다음 단계
 
 <div class="card-grid">
-  <a href="/docs/a-ba/start-teleoperation" class="card">
+  <a href="/docs/so-arm101/start-teleoperation" class="card">
     <h3>🎮 Teleoperation</h3>
     <p>Leader Arm으로 Follower Arm을 제어해봅니다</p>
   </a>

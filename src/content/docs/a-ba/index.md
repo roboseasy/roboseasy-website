@@ -1,27 +1,27 @@
 ---
 title: "소개"
 category: "a-ba"
-group: "A-Ba(SO-ARM101)"
+group: "SO-ARM101"
 order: 10
 ---
 
-# A-Ba(SO-ARM101) 소개
+# <span id="a-baso-arm101-소개"></span>SO-ARM101 소개
 
-> ℹ️ **A-Ba(SO-ARM101) 시작하기**
-<br>이 섹션에서는 SO ARM을 사용하여 LeRobot을 시작하는 방법을 단계별로 안내합니다.
+> ℹ️ **SO-ARM101 시작하기**
+<br>이 섹션에서는 SO-ARM101을 사용하여 LeRobot을 시작하는 방법을 단계별로 안내합니다.
 
-A-Ba(SO-ARM101)은 LeRobot 생태계에서 지원하는 저가형 로봇 팔입니다. 
+SO-ARM101은 LeRobot 생태계에서 지원하는 저가형 로봇 팔입니다.
 <br>교육 및 연구 목적으로 설계되었으며, LeRobot의 모든 기능을 실습할 수 있습니다.
 
 <div style="text-align: center;">
-  <img src="/img/documents_img/lerobot-so-arm.webp" alt="A-Ba(SO-ARM101)" width="500px">
+  <img src="/img/documents_img/lerobot-so-arm.webp" alt="SO-ARM101" width="500px">
 </div>
 
 > ✨ **최신 버전**
-<br>A-Ba(SO-ARM101)은 SO-ARM100의 차세대 버전으로,
+<br>SO-ARM101은 SO-ARM100의 차세대 버전으로,
 <br> 개선된 배선과 더 쉽게 조립할 수 있는 설계를 특징으로 합니다.
 
-그중 특히, A-Ba(SO-ARM101)은 RobotStudio와 Hugging Face가 협력하여 개발한 오픈소스 로봇 팔입니다. <br>LeRobot 라이브러리와 완벽하게 호환되며, AI 로봇공학 학습에 최적화되어 있습니다.
+그중 특히, SO-ARM101은 TheRobotStudio와 Hugging Face가 협력하여 개발한 오픈소스 로봇 팔입니다. <br>LeRobot 라이브러리와 완벽하게 호환되며, AI 로봇공학 학습에 최적화되어 있습니다.
 
 ## 주요 특징
 
@@ -58,7 +58,7 @@ A-Ba(SO-ARM101)은 LeRobot 생태계에서 지원하는 저가형 로봇 팔입�
 
 **총 시스템 비용**: 약 50만원
 
-‘Seeed Studio’, ‘Wowrobo’ 그리고 저희 [‘RoboSEasy’](https://smartstore.naver.com/roboseasy/products/12169101368?nl-query=lerobot%20%EA%B5%AC%EB%A7%A4&nl-au=0bf4503d107c402f90b0e21dfbf29ca9) 에서 키트를 주문 할 수 있습니다.
+‘Seeed Studio’, ‘Wowrobo’ 그리고 저희 [‘RoboSEasy’](https://smartstore.naver.com/roboseasy/products/12169101368?nl-query=lerobot%20%EA%B5%AC%EB%A7%A4&nl-au=0bf4503d107c402f90b0e21dfbf29ca9)에서 키트를 주문할 수 있습니다.
 
 *   해외 구매의 경우 관세, 배송비 다 고려하면 약 50만원 수준에서 직구가 가능합니다.
 *   [‘RoboSEasy’](https://smartstore.naver.com/roboseasy/products/12169101368?nl-query=lerobot%20%EA%B5%AC%EB%A7%A4&nl-au=0bf4503d107c402f90b0e21dfbf29ca9) 키트는 카메라 홀더를 포함하여 55만원 수준에서 구매 가능하며, 다양한 옵션을 제공합니다.
@@ -67,14 +67,14 @@ A-Ba(SO-ARM101)은 LeRobot 생태계에서 지원하는 저가형 로봇 팔입�
 
 **1단계**: 기본 세트 (약 50만원)
 
-*   리더, Follower Arm용 서보 12개
+*   Leader, Follower Arm용 서보 12개
 *   드라이버 보드 2개
 *   전원 공급장치
 
 **2단계**: 확장 옵션 (약 10만원 ~)
 
 *   카메라 등 추가 센서
-*   양팔로봇 브릿지
+*   양팔 로봇 브리지
 
 ## 🔌 확장 옵션
 
@@ -85,7 +85,7 @@ A-Ba(SO-ARM101)은 LeRobot 생태계에서 지원하는 저가형 로봇 팔입�
 *   **Belly Camera**: 객체 탐지를 위한 근접 뷰
 *   **Open Gripper**: 평행 파지
 *   **Dual Arm Bridge**: 양팔 협응 구현
-*   **A-Go(LeKiwi)**: 모바일 베이스
+*   **LeKiwi**: 모바일 베이스
 
 ## 🔌 실제 응용
 
@@ -95,46 +95,46 @@ A-Ba(SO-ARM101)은 LeRobot 생태계에서 지원하는 저가형 로봇 팔입�
 
 ## 📚 리소스
 
-### A-Ba(SO-ARM101) 공식 자료
+### <span id="a-baso-arm101-공식-자료"></span>SO-ARM101 공식 자료
 
 *   [GitHub 저장소](https://github.com/TheRobotStudio/SO-ARM100)
 *   [3D 파일 및 BOM](https://github.com/TheRobotStudio/SO-ARM100/tree/main/hardware)
 *   [조립 매뉴얼](https://github.com/TheRobotStudio/SO-ARM100/blob/main/docs/assembly.md)
 *   [LeRobot 통합 가이드](https://huggingface.co/docs/lerobot/robots/so100)
 
-*A-Ba(SO-ARM101) 프로젝트는 지속적으로 발전하고 있습니다. 최신 업데이트는 각 GitHub 저장소를 확인하세요.*
+*SO-ARM101 프로젝트는 지속적으로 발전하고 있습니다. 최신 업데이트는 각 GitHub 저장소를 확인하세요.*
 
 ## 시작하기 전에
 
-SO ARM을 시작하기 전에 다음 사항들을 확인해주세요:
+SO-ARM101을 시작하기 전에 다음 사항들을 확인해주세요:
 
-1.  **하드웨어 준비**: A-Ba(SO-ARM101) 키트
+1.  **하드웨어 준비**: SO-ARM101 키트
 2.  **소프트웨어 환경**: Python 3.12+ 및 필수 라이브러리
 3.  **기본 지식**: 로봇공학 및 머신러닝 기초
 
 ## 시작 가이드
 
-A-Ba(SO-ARM101)을 처음 시작하시나요? 아래 순서를 따라 진행하세요:
+SO-ARM101을 처음 시작하시나요? 아래 순서를 따라 진행하세요:
 
-1. [소프트웨어 설치](/docs/a-ba/setup-software-installation)
-2. [조립 가이드](/docs/a-ba/setup-hardware-assembly)
+1. [소프트웨어 설치](/docs/so-arm101/setup-software-installation)
+2. [조립 가이드](/docs/so-arm101/setup-hardware-assembly)
 3. 설정 방법 선택
    - ⚡ [원터치 세팅 (추천)](/programs)
-   - 🔌 수동 설정 ([USB](/docs/a-ba/setup-hardware-usbport) + [카메라](/docs/a-ba/setup-hardware-cameraport))
-4. [Calibration](/docs/a-ba/start-calibration)
+   - 🔌 수동 설정 ([USB](/docs/so-arm101/setup-hardware-usbport) + [카메라](/docs/so-arm101/setup-hardware-cameraport))
+4. [Calibration](/docs/so-arm101/start-calibration)
 
 ## 다음 단계
 
 <div class="card-grid">
-  <a href="/docs/a-ba/setup-software-installation" class="card">
+  <a href="/docs/so-arm101/setup-software-installation" class="card">
     <h3>💻 소프트웨어 설치</h3>
     <p>LeRobot 라이브러리와 가상환경을 설치합니다</p>
   </a>
-  <a href="/docs/a-ba/setup-hardware-assembly" class="card">
+  <a href="/docs/so-arm101/setup-hardware-assembly" class="card">
     <h3>🔧 조립 가이드</h3>
-    <p>A-Ba(SO-ARM101) 하드웨어를 조립합니다</p>
+    <p>SO-ARM101 하드웨어를 조립합니다</p>
   </a>
 </div>
 
 > **실습 준비**
-> <br>모든 단계를 순서대로 따라하시면 A-Ba(SO-ARM101)을 이용한 LeRobot 실습을 성공적으로 진행할 수 있습니다!
+> <br>모든 단계를 순서대로 따라 하시면 SO-ARM101을 이용한 LeRobot 실습을 성공적으로 진행할 수 있습니다!

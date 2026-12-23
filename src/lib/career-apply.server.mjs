@@ -455,7 +455,7 @@ export function createCareerApplyHandler({
 
     // 9. 발송 — 모드별 서버 설정(checkMailConfig)의 발신·수신자로만. 발신·수신·답장 주소는 클라이언트가 바꿀 수 없다
     if (sends.length >= sendCap.max) {
-      return fail(429, 'rate_limited', '지금은 요청이 많아 잠시 후 다시 시도해 주세요. 지원서는 전송되지 않았습니다.', { retryable: true });
+      return fail(429, 'rate_limited', '지금은 요청이 많으니 잠시 후 다시 시도해 주세요. 지원서는 전송되지 않았습니다.', { retryable: true });
     }
     sends.push(t);
     seen.set(seenKey, { state: 'pending', fingerprint, at });

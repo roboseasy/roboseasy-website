@@ -30,7 +30,7 @@ roboseasy-website/
 │   │   └── api/                # SSR 엔드포인트 (contact.ts, quote-download.ts)
 │   ├── content/                # 콘텐츠 컬렉션 (config.ts에 zod 스키마)
 │   │   ├── programs/           # JSON (카드 메타데이터)
-│   │   └── docs/               # 마크다운 (lerobot-library, a-ba, a-go, dual-a-ba, physical-labs)
+│   │   └── docs/               # 마크다운 (lerobot-library, a-ba, a-go, dual-a-ba, physical-labs — 공개 주소는 src/lib/publicPath.mjs 가 so-arm101·lekiwi·dual-so-arm101 로 바꿈)
 │   ├── data/                   # 컬렉션 외 정적 데이터 (products.json·ts, news.json, landing-news.json)
 │   ├── lib/                    # 공용 서버 로직 (buildQuoteExcel.ts)
 │   ├── excel/                  # 견적서 엑셀 템플릿

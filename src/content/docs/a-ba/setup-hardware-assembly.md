@@ -5,11 +5,11 @@ group: "Setup"
 order: 30
 ---
 
-# A-Ba(SO-ARM101) 조립 가이드
+# <span id="a-baso-arm101-조립-가이드"></span>SO-ARM101 조립 가이드
 
 > **정보** ℹ️ `INFO`
 >
-> 이 문서는 HuggingFace LeRobot SO-Arm 101 공식 가이드를 기반으로, 
+> 이 문서는 Hugging Face LeRobot SO-ARM101 공식 가이드를 기반으로,
 > <br>RoboSEasy 스타일로 재구성한 한국어 조립 안내서입니다.
 
 ## 1. 개요
@@ -21,13 +21,13 @@ SO-101은 6축 오픈소스 로봇 팔로, 3D 프린팅 부품과 STS3215 서보
 ### 2.1 부품 소싱 및 3D 프린팅
 
 - [SO-ARM100/101 README](https://github.com/TheRobotStudio/SO-ARM100)에서 부품 목록(BOM)과 3D 프린팅 파일을 확인하세요.
-- 로보시지는 로보시지만의 3D 프린팅을 제공합니다. 더욱 넓은 확장성과 불편한 부분을 개선하였습니다.
+- 로보시지는 로보시지만의 3D 프린팅 부품을 제공합니다. 확장성을 넓히고 불편한 부분을 개선하였습니다.
 - [3D 파츠 구매하기](https://smartstore.naver.com/roboseasy/products/12361795642)
-- [A-Ba(SO-ARM101) 풀패키지 구매하기](https://smartstore.naver.com/roboseasy/products/12169101368?nl-query=lerobot%20%EA%B5%AC%EB%A7%A4&nl-au=0bf4503d107c402f90b0e21dfbf29ca9)
+- [SO-ARM101 풀패키지 구매하기](https://smartstore.naver.com/roboseasy/products/12169101368?nl-query=lerobot%20%EA%B5%AC%EB%A7%A4&nl-au=0bf4503d107c402f90b0e21dfbf29ca9)
 
 ### 2.2 LeRobot 설치
 
-- [설치 가이드](/docs/a-ba/setup-software-installation)를 참고하여 LeRobot을 설치하세요.
+- [설치 가이드](/docs/so-arm101/setup-software-installation)를 참고하여 LeRobot을 설치하세요.
 - Feetech SDK도 추가로 설치해야 합니다.
 
 **가상환경 활성화**
@@ -52,8 +52,8 @@ pip install -e ".[feetech]"
 
 > **팁** 💡`TIP`
 >
-> 반드시 조립 전, 모터 설정을 먼저해주세요. 
-> <br>조립 후 모터 설정을 하게 되면 모터 케이블을 다시 빼고 하나씩 모터 설정을 해야합니다.
+> 반드시 조립 전, 모터 설정을 먼저 해주세요.
+> <br>조립 후 모터 설정을 하게 되면 모터 케이블을 다시 빼고 하나씩 모터 설정을 해야 합니다.
 
 ### 3.1 USB 포트 찾기
 
@@ -76,7 +76,7 @@ Reconnect the USB cable
 
 해당 보드의 포트는 `/dev/ttyACM0`입니다.
 
-이제 Follower 보드와 PC와 연결된 USB 케이블만 남겨두고 같은 명령어를 실행합니다.
+이제 Follower 보드와 PC를 연결한 USB 케이블만 남겨두고 같은 명령어를 실행합니다.
 
 ```bash
 lerobot-find-port
@@ -96,7 +96,7 @@ Reconnect the USB cable
 > **팁** 💡`TIP`
 >
 > Ubuntu에서는 기본적으로 포트 사용 권한이 제한되어 있습니다. 
-> <br>따라서 **사용자를 `dialout` 그룹에 추가** 해 두면, 
+> <br>따라서 **사용자를 `dialout` 그룹에 추가**해 두면,
 > <br>매번 포트 권한을 직접 설정하지 않아도 되어 훨씬 편리하게 사용할 수 있습니다.
 
 dialout 그룹 권한 부여
@@ -114,7 +114,7 @@ sudo usermod -a -G dialout $USER
 
 각 모터는 고유 ID가 필요하며, 통신을 위해 동일한 Baudrate로 설정해야 합니다.
 
-아래 명령어를 실행하고 터미널에서 보이는 가이드에 따라서 모터와 순서를 따르세요.
+아래 명령어를 실행하고 터미널에 보이는 안내에 따라 모터를 순서대로 연결하세요.
 
 > **팁** 💡`TIP`
 >
@@ -184,7 +184,7 @@ lerobot-setup-motors \
 1. 두 번째 모터를 위에서 삽입합니다.
 2. M2x6mm 나사 4개로 고정합니다.
 3. 모터 혼 2개를 설치하고, M3x6mm 혼 나사로 고정합니다.
-4. 상완 부품을 M3x6mm 나사 4개씩 양쪽에 고정합니다.
+4. 상완 부품을 M3x6mm 나사 4개씩으로 양쪽에 고정합니다.
 
 **참고 영상:**
 
@@ -197,7 +197,7 @@ lerobot-setup-motors \
 
 1. 세 번째 모터를 삽입하고, M2x6mm 나사 4개로 고정합니다.
 2. 모터 혼 2개를 설치하고, M3x6mm 혼 나사로 고정합니다.
-3. 전완 부품을 M3x6mm 나사 4개씩 양쪽에 고정합니다.
+3. 전완 부품을 M3x6mm 나사 4개씩으로 양쪽에 고정합니다.
 
 **참고 영상:**
 
@@ -223,7 +223,7 @@ lerobot-setup-motors \
 
 1. 다섯 번째 모터를 손목 홀더에 넣고, M2x6mm 전면 나사 2개로 고정합니다.
 2. 모터 혼 1개를 설치하고, M3x6mm 혼 나사로 고정합니다.
-3. 손목 부품을 M3x6mm 나사 4개씩 양쪽에 고정합니다.
+3. 손목 부품을 M3x6mm 나사 4개씩으로 양쪽에 고정합니다.
 
 **참고 영상:**
 
@@ -235,9 +235,9 @@ lerobot-setup-motors \
 ### Gripper (그리퍼)
 
 1. 그리퍼를 5번 모터에 부착하고, 손목의 모터 혼에 M3x6mm 나사 4개로 고정합니다.
-2. 그리퍼 모터를 삽입하고, M2x6mm 나사 2개씩 양쪽에 고정합니다.
+2. 그리퍼 모터를 삽입하고, M2x6mm 나사 2개씩으로 양쪽에 고정합니다.
 3. 모터 혼을 설치하고, M3x6mm 혼 나사로 고정합니다.
-4. 그리퍼 클로를 M3x6mm 나사 4개씩 양쪽에 고정합니다.
+4. 그리퍼 클로를 M3x6mm 나사 4개씩으로 양쪽에 고정합니다.
 
 **참고 영상:**
 
@@ -254,15 +254,15 @@ lerobot-setup-motors \
 
 ### 팔로워암 조립 영상
 
-<iframe width="100%" height="400" src="https://www.youtube.com/embed/I2O7ipTH5VI" title="SO-Arm Max 팔로워암 조립 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/I2O7ipTH5VI" title="SO-ARM101 MAX 팔로워암 조립 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ### 리더암 조립 영상
 
-<iframe width="100%" height="400" src="https://www.youtube.com/embed/WuzyrXT91Qg" title="SO-Arm Max 리더암 조립 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/WuzyrXT91Qg" title="SO-ARM101 MAX 리더암 조립 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ---
 
-## 6. 참고 및 문제해결
+## <span id="6-참고-및-문제해결"></span>6. 참고 및 문제 해결
 
 - [공식 GitHub 문서](https://github.com/huggingface/lerobot/blob/main/docs/source/so101.mdx)
 - [RoboSEasy Discord](https://discord.com/invite/s3KuuzsPFb)
@@ -281,7 +281,7 @@ lerobot-setup-motors \
     <h3>⚡ 원터치 세팅 (추천)</h3>
     <p>모든 설정을 한 번에 자동으로 완료합니다</p>
   </a>
-  <a href="/docs/a-ba/setup-hardware-usbport" class="card">
+  <a href="/docs/so-arm101/setup-hardware-usbport" class="card">
     <h3>🔌 단계별 진행</h3>
     <p>USB 포트와 카메라 포트를 하나씩 고정합니다</p>
   </a>

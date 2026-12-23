@@ -13,13 +13,13 @@ order: 20
 - uv
 - python venv
 
-그리고 lerobot 라이브러리를 각 가상환경에 맞게 설치합니다.
+그리고 LeRobot 라이브러리를 각 가상환경에 맞게 설치합니다.
 
 ## 1. 가상환경 준비
 
 ### 1.1. Conda 가상환경 
 
-#### miniforge 설치 
+#### Miniforge 설치
 OS나 CPU 아키텍처 (하드웨어)와 상관없이 아래와 같은 명령어를 통해 Miniforge를 설치합니다.
 
 ```bash
@@ -30,7 +30,7 @@ bash Miniforge3-$(uname)-$(uname -m).sh
 
 ```
 
-#### miniconda 설치
+#### Miniconda 설치
 
 OS나 CPU 아키텍처 (하드웨어)와 상관없이 아래와 같은 명령어를 통해 Miniconda를 설치합니다.
 
@@ -64,7 +64,7 @@ conda create -n lerobot python=3.12 -y
 
 ```
 
-그다음, conda 환경을 활성화합니다. 이후 lerobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다.
+그다음, conda 환경을 활성화합니다. 이후 LeRobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다.
 
 ```bash
 
@@ -72,7 +72,7 @@ conda activate lerobot
 
 ```
 
-이어서 `ffmpeg` 를 해당 환경에 설치합니다.
+이어서 `ffmpeg`를 해당 환경에 설치합니다.
 
 ```bash
 
@@ -82,13 +82,13 @@ conda install ffmpeg -c conda-forge
 
 > 💡`TIP` 일반적으로 이 명령은 `libsvtav1 encoder`를 사용하여 컴파일된 `ffmpeg 7.x` 버전을 해당 플랫폼에 설치합니다. `libsvtav1`이 지원되지 않는 경우 (`ffmpeg -encoders` 명령으로 지원되는 인코더 목록을 확인하세요), 다음 방법을 시도해 볼 수 있습니다:
 > 
-> -   _[모든 플랫폼]_ Explicitly install `ffmpeg 7.X` using:
+> -   _[모든 플랫폼]_ `ffmpeg 7.X`를 명시적으로 설치합니다:
 > 
 >     ```bash
 >     conda install ffmpeg=7.1.1 -c conda-forge
 >     ```
 > 
-> -   _[리눅스에서만]_ 자체 ffmpeg를 사용하려면: [ffmpeg 빌드 종속성을 설치](https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu#GettheDependencies)하고 [libsvtav1을 사용하여 소스에서 ffmpeg를 컴파일](https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu#libsvtav1)한 다음, `which ffmpeg` 명령어를 사용하여 설치 환경에 맞는 ffmpeg 바이너리를 사용해야 합니다.
+> -   _[리눅스에서만]_ 자체 ffmpeg를 사용하려면 [ffmpeg 빌드 종속성을 설치](https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu#GettheDependencies)하고 [libsvtav1을 사용하여 소스에서 ffmpeg를 컴파일](https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu#libsvtav1)한 다음, `which ffmpeg` 명령어를 사용하여 설치 환경에 맞는 ffmpeg 바이너리를 사용해야 합니다.
 
 
 ### 1.2. uv 가상환경 
@@ -115,13 +115,13 @@ Python 3.12로 uv를 이용해서 가상환경을 생성합니다.
 uv venv ~/lerobot-env --python 3.12
 ```
 
-그다음, 가상환경을 활성화합니다. 이후 lerobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다.
+그다음, 가상환경을 활성화합니다. 이후 LeRobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다.
 
 ```bash
 source ~/lerobot-env/bin/activate
 ```
 
-이어서 `ffmpeg` 를 해당 환경에 설치합니다.
+이어서 `ffmpeg`를 해당 환경에 설치합니다.
 
 ```bash
 
@@ -142,13 +142,13 @@ Python 3.12로 venv를 이용해서 가상환경을 생성합니다.
 python3.12 -m venv ~/lerobot-env
 ```
 
-그다음, 가상환경을 활성화합니다. 이후 lerobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다.
+그다음, 가상환경을 활성화합니다. 이후 LeRobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다.
 
 ```bash
 source ~/lerobot-env/bin/activate
 ```
 
-이어서 `ffmpeg` 를 해당 환경에 설치합니다.
+이어서 `ffmpeg`를 해당 환경에 설치합니다.
 
 ```bash
 

@@ -27,7 +27,7 @@ GR00T N1.7은 NVIDIA에서 개발한 3B 파라미터 규모의 범용 로봇 기
 > <br>**Jupyter Notebook 예제**
 >
 > **Colab에서 돌려보기:**
-> - GPU가 없으신 분들을 위해 Colab에서 자신의 데이터셋을 올리고 <br>학습을 진행한 뒤 모델을 허깅페이스에 업로드 하세요.
+> - GPU가 없으신 분들을 위해 Colab에서 자신의 데이터셋을 올리고 <br>학습을 진행한 뒤 모델을 허깅페이스에 업로드하세요.
 > - 그리고 자신의 Host PC에서 모델을 GPU 없이 실행할 수 있습니다.
 >
 > [GR00T N1.7 노트북 열기](https://github.com/roboseasy/notebook/blob/main/lerobot/training-groot.ipynb)
@@ -84,7 +84,7 @@ pip install "lerobot[groot]"
 GR00T N1.7은 SmolVLA와 유사하게 자연어 명령 레이블링이 필요합니다.
 
 <div class="card-grid">
-  <a href="/docs/a-ba/dataset-record" class="card">
+  <a href="/docs/so-arm101/dataset-record" class="card">
     <h3>📹 Record & Replay</h3>
     <p>GR00T N1.7 모델을 훈련시키기 위해 데이터셋을 수집합니다</p>
   </a>
@@ -303,9 +303,9 @@ instructions = [
 
 로컬 컴퓨터에 강력한 GPU가 없는 경우, [GR00T N1.7 학습 노트북](https://colab.research.google.com/github/huggingface/notebooks/blob/main/lerobot/training-smolvla.ipynb)을 따라 Google Colab을 활용하여 모델을 학습할 수 있습니다.
 
-### 파인 튜닝 옵션
+### <span id="파인-튜닝-옵션"></span>파인튜닝 옵션
 
-다음을 실행하여 파인 튜닝 옵션에 대한 전체 개요를 볼 수 있습니다:
+다음을 실행하여 파인튜닝 옵션에 대한 전체 개요를 볼 수 있습니다:
 
 ```bash
 lerobot-train --help
@@ -347,7 +347,7 @@ lerobot-eval \
 ## 추가 리소스
 
 - [GR00T 공식 페이지](https://developer.nvidia.com/isaac/gr00t)
-- [GR00T N1.7 기반 모델 (HuggingFace)](https://huggingface.co/nvidia/GR00T-N1.7-3B)
+- [GR00T N1.7 기반 모델 (Hugging Face)](https://huggingface.co/nvidia/GR00T-N1.7-3B)
 - [NVIDIA Isaac GR00T](https://github.com/NVIDIA/Isaac-GR00T)
 - [LeRobot GR00T 문서](https://huggingface.co/docs/lerobot/main/en/groot)
 

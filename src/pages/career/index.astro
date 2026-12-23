@@ -24,10 +24,9 @@ const shareDescription = open.length
   : '현재 채용 중인 포지션이 없습니다. 채용 절차와 회사 소개를 확인하세요.';
 // 모든 공고가 마감되면 WE ARE HIRING 이미지 대신 사이트 공통 공유 이미지(SeoMeta 기본값, 같은 1200×630)를 쓴다
 
-// 홈페이지 Hardware 카드(TheRobotStudio 공식 파트너)와 제품 목록(A-Ba(SO-ARM101), A-Go(LeKiwi)) 표기를 따른다.
-// 제품명 하이픈 뒤에 단어 결합자(U+2060)를 넣어 'A-' 나 'SO-' 에서 줄이 끊기지 않게 했다
+// 홈페이지 Hardware 카드(TheRobotStudio 공식 파트너)와 제품 목록(SO-ARM101, LeKiwi) 표기를 따른다.
 const areas = [
-  { en: 'Hardware', title: '로봇 하드웨어', desc: 'TheRobotStudio 공식 파트너입니다. A-⁠Ba(SO-⁠ARM101)와 A-⁠Go(LeKiwi) 등 누구나 시작할 수 있는 가격의 로봇을 선보입니다.' },
+  { en: 'Hardware', title: '로봇 하드웨어', desc: 'TheRobotStudio 공식 파트너입니다. <span>SO-ARM101</span>과 LeKiwi 등 누구나 시작할 수 있는 가격의 로봇을 선보입니다.' },
   { en: 'Software', title: 'Physical Labs', desc: '로봇 데이터 수집부터 학습까지의 전 과정을 어떤 환경에서든 Physical Labs 하나로 진행할 수 있게 합니다.' },
   { en: 'Education', title: '교육', desc: '개인부터 학교, 기업까지 다양한 고객에게 로봇과 Physical AI 교육 프로그램, 그리고 워크숍을 제공합니다.' },
   { en: 'Community', title: '커뮤니티', desc: 'Physical AI 커뮤니티와 유튜브, SNS, 블로그로 로봇 기술과 소식을 함께 나눕니다.' },
@@ -80,7 +79,7 @@ const areas = [
         <div class="cr-about__intro">
           <h2 class="cr-section__title" id="cr-about-title">로보시지는<br />이런 일을 합니다</h2>
           <p>
-            로보시지는 제품과 소프트웨어, 교육을 통해 전국민의 Physical AI 접근성을 높이는 회사입니다.
+            로보시지는 제품과 소프트웨어, 교육을 통해 전 국민의 Physical AI 접근성을 높이는 회사입니다.
             로봇을 연구실 밖으로 꺼내 더 많은 사람이 직접 만지고 배우고 활용할 수 있도록 만들고 있습니다.
           </p>
           <a class="cr-textlink" href="/">로보시지 홈페이지 둘러보기</a>
@@ -90,7 +89,7 @@ const areas = [
             <li class="cr-area">
               <p class="cr-area__en" lang="en">{a.en}</p>
               <h3 class="cr-area__title">{a.title}</h3>
-              <p class="cr-area__desc">{a.desc}</p>
+              <p class="cr-area__desc" set:html={a.desc} />
             </li>
           ))}
         </ul>

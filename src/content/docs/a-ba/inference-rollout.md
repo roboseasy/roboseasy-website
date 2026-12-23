@@ -236,7 +236,7 @@ lerobot-rollout \
 
 로봇은 계속 돌아가되, **"방금 그 동작 좋았다" 싶은 순간만** 골라 저장하고 싶을 때 씁니다.
 
-Highlight는 메모리 상의 링버퍼(ring buffer)에 최근 N초 분량의 데이터를 계속 덮어쓰며 담아 둡니다. 사용자가 저장 키를 누르면 **버퍼에 남아 있던 과거 N초가 먼저 저장되고**, 이어서 실시간 기록이 시작됩니다. 키를 다시 누르면 에피소드가 마감됩니다. 즉 "좋은 장면이 지나간 뒤에" 눌러도 그 장면을 놓치지 않습니다.
+Highlight는 메모리상의 링버퍼(ring buffer)에 최근 N초 분량의 데이터를 계속 덮어쓰며 담아 둡니다. 사용자가 저장 키를 누르면 **버퍼에 남아 있던 과거 N초가 먼저 저장되고**, 이어서 실시간 기록이 시작됩니다. 키를 다시 누르면 에피소드가 마감됩니다. 즉 "좋은 장면이 지나간 뒤에" 눌러도 그 장면을 놓치지 않습니다.
 
 **명령어**
 
@@ -539,7 +539,7 @@ finally:
 
 > **로봇 Port·Calibration 관련 오류**
 >
-> `--robot.id`는 [Calibration](/docs/a-ba/start-calibration)에서 사용한 값과 **동일해야** 합니다. LeRobot은 이 `id`로 Calibration 파일을 찾습니다. Port 인식 문제는 [USB 포트 고정 세팅](/docs/a-ba/setup-hardware-usbport)을 참고하세요.
+> `--robot.id`는 [Calibration](/docs/so-arm101/start-calibration)에서 사용한 값과 **동일해야** 합니다. LeRobot은 이 `id`로 Calibration 파일을 찾습니다. Port 인식 문제는 [USB 포트 고정 세팅](/docs/so-arm101/setup-hardware-usbport)을 참고하세요.
 
 ---
 
@@ -550,15 +550,15 @@ finally:
 하지만 모델이 커질수록 추론 한 번에 걸리는 시간이 길어지고, 그동안 로봇은 멈춰 있게 됩니다. 이 **추론 지연을 감추는 접근**으로는 추론을 별도 Server로 떼어내 예측과 실행을 분리하는 **비동기 추론(Async Inference)**, 그리고 위에서 소개한 **실시간 청킹(RTC)** 두 가지가 있습니다.
 
 <div class="card-grid">
-  <a href="/docs/a-ba/policy-act" class="card">
+  <a href="/docs/so-arm101/policy-act" class="card">
     <h3>🤖 ACT</h3>
-    <p>Action Chunking Transformer <br>모델을 학습합니다</p>
+    <p>Action Chunking with Transformers <br>모델을 학습합니다</p>
   </a>
-  <a href="/docs/a-ba/policy-smolvla" class="card">
+  <a href="/docs/so-arm101/policy-smolvla" class="card">
     <h3>🧠 SmolVLA</h3>
     <p>Vision-Language-Action <br>모델을 학습합니다</p>
   </a>
-  <a href="/docs/a-ba/policy-groot" class="card">
+  <a href="/docs/so-arm101/policy-groot" class="card">
     <h3>🚀 GR00T N1.7</h3>
     <p>NVIDIA의 대규모 기반 <br>모델을 활용합니다</p>
   </a>

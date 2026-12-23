@@ -9,7 +9,7 @@ order: 50
 
 > **왜 카메라 포트 고정이 필요한가?**
 >
-> USB 카메라를 매번 연결할 때마다 `/dev/video0`, `/dev/video2` 등의 번호가 달라지는 문제가 있습니다.
+> USB 카메라를 연결할 때마다 `/dev/video0`, `/dev/video2` 등의 번호가 달라지는 문제가 있습니다.
 > <br>이로 인해 상단 카메라와 손목 카메라가 바뀌어 인식되면, <br>**녹화 데이터가 뒤섞이거나 학습에 잘못된 영상이 사용될 위험**이 있습니다.
 > <br>이 문제를 **udev 규칙**을 통해 간단히 해결할 수 있습니다.
 
@@ -28,7 +28,7 @@ LeRobot 텔레오퍼레이션을 진행할 때, 여러 대의 카메라가 USB �
 - **반복 실험 비효율**: 매번 카메라를 다시 확인하고 수정해야 하므로 **연구·개발 효율이 저하**됩니다.
 
 이 가이드에서는 위 문제를 해결하기 위해,
-<br>각 카메라의 **USB 포트 위치(KERNELS)** 를 기반으로 고정 포트를 지정하는 **udev 규칙 설정 방법**을 설명합니다.
+<br>각 카메라의 <strong>USB 포트 위치(KERNELS)</strong>를 기반으로 고정 포트를 지정하는 **udev 규칙 설정 방법**을 설명합니다.
 
 이 과정을 완료하면,
 USB 케이블을 재연결하더라도 항상 아래처럼 고정된 경로로 인식됩니다.
@@ -169,7 +169,7 @@ lrwxrwxrwx 1 root root 7 1월 10 15:30 /dev/cam_wrist -> video4
 ## 다음 단계
 
 <div class="card-grid">
-  <a href="/docs/a-ba/start-calibration" class="card">
+  <a href="/docs/so-arm101/start-calibration" class="card">
     <h3>⚙️ Calibration</h3>
     <p>로봇을 보정하고 사용 준비를 완료합니다</p>
   </a>

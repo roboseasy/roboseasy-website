@@ -8,8 +8,8 @@ import { inflateSync, constants as zc } from 'node:zlib';
 
 const BROKEN = '파일이 손상되었거나 형식이 올바르지 않습니다. 원본 프로그램에서 다시 저장한 파일을 첨부해 주세요.';
 const TRAILING = '파일 끝에 다른 데이터가 붙어 있어 받을 수 없습니다. 원본 프로그램에서 다시 저장한 파일을 첨부해 주세요.';
-const PDF_ACTIVE = 'PDF 에 스크립트·첨부파일·외부 실행 같은 동작 요소가 들어 있어 받을 수 없습니다. "PDF로 인쇄/저장"으로 다시 만든 파일을 첨부해 주세요.';
-const PDF_ENCRYPTED = '암호가 걸리거나 보호된 PDF 는 받을 수 없습니다. 보호를 해제한 PDF 로 다시 저장해 첨부해 주세요.';
+const PDF_ACTIVE = 'PDF에 스크립트·첨부파일·외부 실행 같은 동작 요소가 들어 있어 받을 수 없습니다. "PDF로 인쇄/저장"으로 다시 만든 파일을 첨부해 주세요.';
+const PDF_ENCRYPTED = '암호가 걸리거나 보호된 PDF는 받을 수 없습니다. 보호를 해제한 PDF로 다시 저장해 첨부해 주세요.';
 const PDF_TOO_COMPLEX = 'PDF 구조가 너무 복잡해 확인할 수 없습니다. "PDF로 인쇄/저장"으로 다시 만든 파일을 첨부해 주세요.';
 
 // ─── PNG: IHDR 로 시작, 모든 청크 CRC 일치, IDAT 존재, IEND 로 끝나고 그 뒤에 데이터 없음 ───
