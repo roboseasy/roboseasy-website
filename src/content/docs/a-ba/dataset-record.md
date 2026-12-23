@@ -11,10 +11,10 @@ order: 80
 
 ## 개요
 
-Record 는 로봇 학습의 핵심 과정으로, 
-<br>**텔레오퍼레이션을 통해 데이터를 수집(Record)** 하는 기능입니다.
+Record는 로봇 학습의 핵심 과정으로,
+<br><strong>텔레오퍼레이션을 통해 데이터를 수집(Record)</strong>하는 기능입니다.
 
-데이터셋 구축은 로봇 학습의 핵심 과정으로, 텔레오퍼레이션을 통해 데이터(궤적 + 영상)를 수집(Record) 합니다.
+데이터셋 구축은 로봇 학습의 핵심 과정으로, 텔레오퍼레이션을 통해 데이터(궤적 + 영상)를 수집(Record)합니다.
 
 > **정보** ℹ️ `INFO`
 >
@@ -31,7 +31,7 @@ Record 는 로봇 학습의 핵심 과정으로,
 
 ## 실습 영상
 
-실습 영상을 함께 같이 보면서 같이 진행해 보세요!
+실습 영상을 함께 보면서 진행해 보세요!
 
 <iframe width="100%" height="400" src="https://www.youtube.com/embed/Ape2Qg_waGA" title="데이터 수집과 재생 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
@@ -39,11 +39,11 @@ Record 는 로봇 학습의 핵심 과정으로,
 
 ## 준비 사항
 
-`Record` 를 시작하기 전에 다음 사항들을 확인해주세요:
+`Record`를 시작하기 전에 다음 사항들을 확인해주세요:
 
 ### 하드웨어 준비
 
-- A-Ba(SO-ARM101) Leader Arm과 Follower Arm이 캘리브레이션 완료된 상태
+- SO-ARM101 Leader Arm과 Follower Arm이 캘리브레이션 완료된 상태
 - USB 포트 연결 상태 확인 (`/dev/so101_leader`, `/dev/so101_follower`)
 - 카메라 연결 (선택사항, 시각 데이터 수집용)
 - 충분한 작업 공간 확보
@@ -59,17 +59,17 @@ cd lerobot
 conda activate lerobot
 ```
 
-#### 1. HuggingFace 계정 설정
+#### <span id="1-huggingface-계정-설정"></span>1. Hugging Face 계정 설정
 
-먼저 HuggingFace 계정 설정과 환경 변수를 구성합니다:
+먼저 Hugging Face 계정 설정과 환경 변수를 구성합니다:
 
 ```bash
-# 1. HuggingFace CLI 토큰으로 로그인
+# 1. Hugging Face CLI 토큰으로 로그인
 hf auth login --add-to-git-credential --token YOUR_TOKEN_HERE
 
 # 2. 로그인 확인 및 환경 변수 설정
 hf auth whoami
-# 로그인이 성공했다면 본인의 HuggingFace 사용자명이 출력됩니다.
+# 로그인이 성공했다면 본인의 Hugging Face 사용자명이 출력됩니다.
 HF_USER=$(hf auth whoami -q 2>/dev/null)
 echo $HF_USER
 
@@ -78,7 +78,7 @@ echo $HF_USER
 > **정보** ℹ️ `INFO`
 > <br>**토큰 생성 방법**
 >
-> 1. [HuggingFace 토큰 설정 페이지](https://huggingface.co/settings/tokens)에서 새 토큰 생성
+> 1. [Hugging Face 토큰 설정 페이지](https://huggingface.co/settings/tokens)에서 새 토큰 생성
 > 2. 권한은 "Write" 선택 (데이터셋 업로드용)
 > 3. 생성된 토큰을 위 명령어에 사용
 
@@ -145,16 +145,16 @@ pip install rerun-sdk
 
 ## Record (데이터 수집)
 
-원격조작(Teleoperation)이 익숙해졌다면 데이터셋을 기록할 차례입니다
+원격조작(Teleoperation)이 익숙해졌다면 데이터셋을 기록할 차례입니다.
 
 고품질의 인공지능 모델을 만들기 위해서는 무턱대고 기록하기보다 아래와 같은 체계적인 계획을 세우는 것이 중요합니다.
 
 1. **Task 정의:** 로봇이 수행할 구체적인 목표를 정합니다. (예: 물건 들어 옮기기, 물체 박스에 넣기 등)
-2. **궤적 최적화 및 연습:** 정의한 Task를 가장 일관되고 효율적으로 수행할 수 있는 이동 경로(궤적)을 고민하고 충분히 연습합니다.
+2. **궤적 최적화 및 연습:** 정의한 Task를 가장 일관되고 효율적으로 수행할 수 있는 이동 경로(궤적)를 고민하고 충분히 연습합니다.
 3. **수행 시간 측정:** 일관된 동작으로 Task를 한 번 완료하는 데 소요되는 평균 시간을 확인합니다.
 4. **에피소드 간 준비 시간 확인:** 한 번의 Task를 마친 뒤, 다음 에피소드(데이터 수집)를 시작하기 위해 로봇과 환경을 초기 상태로 되돌리는 데 걸리는 시간을 체크합니다.
 
-이번 시간에는 인터넷 클라우드 업로드 없이, 아주 간단하게 에피소드 별 데이터셋을 쌓아보겠습니다.
+이번 시간에는 인터넷 클라우드 업로드 없이, 아주 간단하게 에피소드별 데이터셋을 쌓아보겠습니다.
 
 하나의 Task를 위해 최소 약 50개의 에피소드를 쌓아야 하지만, 우선 이번 시간에는 10개의 에피소드만 쌓아보겠습니다.
 
@@ -175,12 +175,12 @@ conda activate lerobot
 
 ### CLI 사용법
 
-다음 데이터셋을 수집하는 코드입니다.
+다음은 데이터셋을 수집하는 코드입니다.
 
 
-따로 HuggingFace 자동 업로드를 비활성화하지 않았다면,
-데이터 수집이 완료 후 곧바로 HuggingFace에서 자신의 데이터셋 레파지토리에
-데이터셋이 자동으로 업로드 됩니다.
+따로 Hugging Face 자동 업로드를 비활성화하지 않았다면,
+데이터 수집이 완료된 후 곧바로 Hugging Face에서 자신의 데이터셋 저장소에
+데이터셋이 자동으로 업로드됩니다.
 
 ```bash
 export HF_USER="HueyWoo"
@@ -252,7 +252,7 @@ lerobot-record \
     -   `--teleop.port=/dev/so101_leader`: 리더 로봇 포트
     -   `--teleop.id=leader`: 리더 로봇 고유 ID
 3.  데이터셋 설정
-    -   `--dataset.repo_id`: HuggingFace Hub 데이터셋 이름 (`username/dataset_name`)
+    -   `--dataset.repo_id`: Hugging Face Hub 데이터셋 이름 (`username/dataset_name`)
     -   `--dataset.single_task`: 작업에 대한 명확한 설명
     -   `--dataset.fps`: 데이터 수집 주파수 (기본값: 30Hz)
     -   `--dataset.num_episodes=10`: 수집할 에피소드 수
@@ -261,14 +261,14 @@ lerobot-record \
 4.  추가 옵션
     -   `--display_data=true`: 실시간 데이터 시각화 (기본값: false)
     -  `--dataset.video=true`: 비디오 인코딩 활성화 (기본값: true)
-    -   `--dataset.push_to_hub=true`: HuggingFace Hub에 자동 업로드 (기본값: true)
+    -   `--dataset.push_to_hub=true`: Hugging Face Hub에 자동 업로드 (기본값: true)
 
 
-### Rerun 캐쉬 삭제 
+### <span id="rerun-캐쉬-삭제"></span>Rerun 캐시 삭제
 
-종종 카메라 이름이 바뀌거나 관절의 이름이 바뀌었음에도 rerun.io에서 즉시 적용되지 않아, 해당 데이터 시각화가 안보이는 경우가 있습니다.
+종종 카메라 이름이 바뀌거나 관절의 이름이 바뀌었음에도 rerun.io에서 즉시 적용되지 않아, 해당 데이터 시각화가 안 보이는 경우가 있습니다.
 
-그런 경우 rerun.io관한 캐시를 삭제해주세요.
+그런 경우 rerun.io에 관한 캐시를 삭제해주세요.
 
 1. 녹화 폴더의 캐시 삭제 
 
@@ -300,7 +300,7 @@ rm -rf ~/.cache/rerun
 
 2. **데이터 수집 수행**
    - Leader Arm을 조작하여 원하는 작업을 수행
-   - Follower Arm이 실시간으로 동작을 따라함
+   - Follower Arm이 실시간으로 동작을 따라 함
    - 카메라가 시각 정보를 동시에 기록
 
 3. **에피소드 완료**
@@ -327,9 +327,9 @@ rm -rf ~/.cache/rerun
 
 ### 로컬 저장 후 나중에 허깅페이스 수동 업로드
 
-로컬에서 작업 완료 후 선택적으로 HuggingFace Hub에 업로드할 수 있습니다:
+로컬에서 작업 완료 후 선택적으로 Hugging Face Hub에 업로드할 수 있습니다:
 
-기록한 데이터셋은 `~/.cache/huggingface/lerobot/${HF_USER}/${TASK_NAME}_YYYYMMDD_HHMMSS` 에 있습니다. 아래 `_20261011_153000` 부분은 `ls ~/.cache/huggingface/lerobot/${HF_USER}/` 로 확인한 실제 이름으로 바꾸세요:
+기록한 데이터셋은 `~/.cache/huggingface/lerobot/${HF_USER}/${TASK_NAME}_YYYYMMDD_HHMMSS`에 있습니다. 아래 `_20261011_153000` 부분은 `ls ~/.cache/huggingface/lerobot/${HF_USER}/`로 확인한 실제 이름으로 바꾸세요:
 
 ```bash
 # Python을 사용한 수동 업로드
@@ -352,7 +352,7 @@ print('Upload completed!')
 
 하나의 데이터셋에 50개를 모으는 가장 단순한 방법은 로컬 경로 (`~/.cache/huggingface/lerobot/HueyWoo/pick_and_place_YYYYMMDD_HHMMSS`)에 저장된 기존 데이터셋을 삭제하고 처음부터 다시 50개를 수집하는 것입니다. 
 
-하지만 지금까지 공들여 쌓은 데이터를 삭제하는 것은 매우 비효율적입니다. lerobot은 이러한 상황을 위해 기존 데이터에 이어서 새로운 에피소드를 추가할 수 있는 기능을 제공합니다. `--resume=true` 옵션을 추가하면, 아래와 같이 기존에 저장된 데이터셋 이후부터 학습 데이터를 이어서 쌓을 수 있습니다. 
+하지만 지금까지 공들여 쌓은 데이터를 삭제하는 것은 매우 비효율적입니다. LeRobot은 이러한 상황을 위해 기존 데이터에 이어서 새로운 에피소드를 추가할 수 있는 기능을 제공합니다. `--resume=true` 옵션을 추가하면, 아래와 같이 기존에 저장된 데이터셋 이후부터 학습 데이터를 이어서 쌓을 수 있습니다.
 
 ### Resume 기본 사용법
 
@@ -385,7 +385,7 @@ lerobot-record \
 > <br>**Resume 사용 시 주의사항**
 >
 > - `--dataset.num_episodes`는 **추가로 수집할** 에피소드 수를 입력합니다
-> - 10개를 추가 수집하려면 `--dataset.num_episodes=10`로 설정
+> - 10개를 추가 수집하려면 `--dataset.num_episodes=10`으로 설정
 > - `--resume=true`에는 기존 데이터셋 폴더를 가리키는 `--dataset.root`가 **필수**입니다 (없으면 `resume() requires an explicit 'root' directory` 오류)
 > - 모든 다른 설정(카메라, 태스크 등)은 기존과 동일하게 유지해야 합니다
 
@@ -411,7 +411,7 @@ lerobot-record \
 
 ---
 
-## **HuggingFace LeRobot이 공식 제공하는 데이터 수집을 위한 팁!!**
+## <span id="huggingface-lerobot이-공식-제공하는-데이터-수집을-위한-팁"></span>**Hugging Face LeRobot이 공식 제공하는 데이터 수집을 위한 팁!!**
 
 데이터 기록에 익숙해졌다면 학습을 위한 더 큰 데이터셋을 만들 수 있습니다. 시작하기 좋은 작업은 물체를 여러 위치에서 집어 보관함에 넣는 것입니다. 최소 50개의 에피소드를 기록하고, 위치당 10개의 에피소드를 녹화할 것을 권장합니다. 기록하는 동안 카메라는 고정된 상태를 유지하고 일관된 집기 동작을 유지하세요. 또한 조작하는 물체가 카메라에 잘 보이는지 확인해야 합니다. 좋은 기준은 카메라 이미지만 보고도 스스로 작업을 수행할 수 있어야 한다는 것입니다.
 
@@ -419,7 +419,7 @@ lerobot-record \
 
 급격하게 많은 변동성을 부여할 경우 결과 도출에 방해가 될 수 있으므로 피하도록 합니다.
 
-이 중요한 주제에 대해 더 자세히 알아보고 싶다면, 무엇이 좋은 데이터셋을 만드는지에 대해 HuggingFace가 작성한 [블로그 포스트](https://huggingface.co/blog/lerobot-datasets#what-makes-a-good-dataset)를 확인하실 수 있습니다.
+이 중요한 주제에 대해 더 자세히 알아보고 싶다면, 무엇이 좋은 데이터셋을 만드는지에 대해 Hugging Face가 작성한 [블로그 포스트](https://huggingface.co/blog/lerobot-datasets#what-makes-a-good-dataset)를 확인하실 수 있습니다.
 
 ---
 
@@ -453,15 +453,15 @@ rm -rf ~/.cache/huggingface/lerobot/
 Record & Replay 설정이 완료되었다면, 이제 Policy 모델을 학습하고 실행해보세요:
 
 <div class="card-grid">
-  <a href="/docs/a-ba/policy-act" class="card">
+  <a href="/docs/so-arm101/policy-act" class="card">
     <h3>🤖 ACT</h3>
-    <p>Action Chunking Transformer 모델을 <br>학습합니다</p>
+    <p>Action Chunking with Transformers 모델을 <br>학습합니다</p>
   </a>
-  <a href="/docs/a-ba/policy-smolvla" class="card">
+  <a href="/docs/so-arm101/policy-smolvla" class="card">
     <h3>🧠 SmolVLA</h3>
     <p>Vision-Language-Action <br>모델을 학습합니다</p>
   </a>
-  <a href="/docs/a-ba/policy-groot" class="card">
+  <a href="/docs/so-arm101/policy-groot" class="card">
     <h3>🚀 GR00T N1.7</h3>
     <p>NVIDIA의 대규모 기반 <br>모델을 활용합니다</p>
   </a>

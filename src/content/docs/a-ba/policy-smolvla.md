@@ -7,7 +7,7 @@ order: 130
 
 # SmolVLA
 
-SmolVLA는 HuggingFace에서 개발한 경량화된 Vision-Language-Action (VLA) 모델입니다. 
+SmolVLA는 Hugging Face에서 개발한 경량화된 Vision-Language-Action (VLA) 모델입니다.
 <br>자연어 명령을 이해하고 로봇의 동작을 제어할 수 있는 강력한 기반 모델입니다.
 
 > **팁** 💡`TIP`
@@ -22,7 +22,7 @@ SmolVLA는 HuggingFace에서 개발한 경량화된 Vision-Language-Action (VLA)
 >
 > **Colab에서 돌려보기:**
 > - GPU가 없으신 분들을 위해 Colab에서 자신의 데이터셋을 올리고 
-<br>학습을 진행한 뒤 모델을 허깅페이스에 업로드 하세요.
+<br>학습을 진행한 뒤 모델을 허깅페이스에 업로드하세요.
 > - 그리고 자신의 Host PC에서 모델을 GPU 없이 실행할 수 있습니다.
 >
 > [SmolVLA 노트북 열기](https://github.com/roboseasy/notebook/blob/main/lerobot/training-smolvla.ipynb)
@@ -69,11 +69,11 @@ pip install -e ".[smolvla]"
 
 ### 2. 데이터셋 준비
 
-act 모델 학습을 위해 수집한 데이터셋과 달리, 
-<br>`--dataset.single_task` 에피소드를 명확한 자연어 명령 레이블링을 해주어야 합니다.
+ACT 모델 학습을 위해 수집한 데이터셋과 달리,
+<br>`--dataset.single_task`로 에피소드에 명확한 자연어 명령을 레이블링해 주어야 합니다.
 
 <div class="card-grid">
-  <a href="/docs/a-ba/dataset-record" class="card">
+  <a href="/docs/so-arm101/dataset-record" class="card">
     <h3>📹 Record & Replay</h3>
     <p>SmolVLA 모델을 훈련시키기 위해 데이터셋을 수집합니다</p>
   </a>
@@ -94,7 +94,7 @@ act 모델 학습을 위해 수집한 데이터셋과 달리,
 hf auth login
 ```
 
-다음은 학습할 모델에 대한 환경 변수를 설정해주어야 합니다:
+다음으로 학습할 모델에 대한 환경 변수를 설정해주어야 합니다:
 
 ```bash
 export HF_USER="HueyWoo"
@@ -105,9 +105,9 @@ export TASK_DESCRIPTION="Pick a ball and place"
 
 ### 3. 파인튜닝
 
-act 모델과 달리 사전 학습된 모델을 load해서 파인튜닝하기 때문에, 사전 학습된 모델이 필요합니다.
+ACT 모델과 달리 사전 학습된 모델을 load해서 파인튜닝하기 때문에, 사전 학습된 모델이 필요합니다.
 
-해당 위치에 사전 학습된 모델이 없다면, 코드에서 자동으로 허깅페이스의 사전 학습된 모델을 다운로드 합니다.
+해당 위치에 사전 학습된 모델이 없다면, 코드에서 자동으로 허깅페이스의 사전 학습된 모델을 다운로드합니다.
 
 <!-- tabs:start -->
 
@@ -255,7 +255,7 @@ lerobot-rollout \
 |------|---------|-----|
 | 자연어 명령 | ✅ 지원 | ❌ 미지원 |
 | 파라미터 수 | 450M | ~100M |
-| 학습 시간 | 더 김 | 빠름 |
+| 학습 시간 | 더 김 | 짧음 |
 | 일반화 능력 | 높음 | 보통 |
 | 메모리 사용량 | 높음 | 낮음 |
 
@@ -285,6 +285,6 @@ lerobot-rollout \
 ## 추가 리소스
 
 - [SmolVLA 논문](https://huggingface.co/papers/2506.01844)
-- [HuggingFace 모델 허브](https://huggingface.co/lerobot/smolvla_base)
+- [Hugging Face 모델 허브](https://huggingface.co/lerobot/smolvla_base)
 - [공식 문서](https://huggingface.co/docs/lerobot/main/en/smolvla)
 - [예제 노트북](https://github.com/huggingface/notebooks/blob/main/lerobot/training-smolvla.ipynb)

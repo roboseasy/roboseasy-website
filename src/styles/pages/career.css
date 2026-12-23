@@ -446,6 +446,11 @@
     line-height: 1.7;
 }
 
+/* 제품명이 하이픈에서 줄바꿈되지 않게 */
+.cr-area__desc span {
+    white-space: nowrap;
+}
+
 /* ─── Process — 관절(●)을 잇는 링크(─) 모티브 ─── */
 .cr-process {
     list-style: none;

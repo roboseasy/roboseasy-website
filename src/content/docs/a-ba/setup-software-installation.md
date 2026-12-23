@@ -8,7 +8,7 @@ order: 20
 # LeRobot 설치 가이드
 
 > ⚠️ **시작하기 전에**
-LeRobot 설치 전에 Python 3.12과 Git이 설치되어 있는지 확인하세요.
+LeRobot 설치 전에 Python 3.12와 Git이 설치되어 있는지 확인하세요.
 
 ## 시스템 요구사항
 
@@ -20,16 +20,16 @@ LeRobot 설치 전에 Python 3.12과 Git이 설치되어 있는지 확인하세�
 ### 권장 요구사항
 
 - **CUDA 지원 GPU** (학습 시에 없으면 너무 느림…)
-- **USB 가 많은 컴퓨터** (카메라, 로봇 모두 USB 인데 허브 통하면 프레임 밀리는 문제 많음)
+- **USB가 많은 컴퓨터** (카메라, 로봇 모두 USB인데 허브 통하면 프레임 밀리는 문제 많음)
 
 > ℹ️ **필자의 추천 시스템 구성**
 >
-> **입문자**: Macbook 또는 리눅스 노트북으로 시작하셔도 됩니다. 학습은 클라우드 GPU를 빌려서 하시면 됩니다.<br>
-> **본격파**: 안정적으로 시도하시려면 다음 사양의 데스크탑을 추천합니다:
+> **입문자**: MacBook 또는 리눅스 노트북으로 시작하셔도 됩니다. 학습은 클라우드 GPU를 빌려서 하시면 됩니다.<br>
+> **본격파**: 안정적으로 시도하시려면 다음 사양의 데스크톱을 추천합니다:
 >
 > - NVIDIA GPU 최소 30시리즈 이상 (ex. 3070)
 > - USB 포트 4개 이상 (허브 사용 시 프레임 드롭 주의)
-> - Jetson 도 좋음
+> - Jetson도 좋음
 
 ## 라이브러리 설치하기
 
@@ -39,7 +39,7 @@ LeRobot 설치 전에 Python 3.12과 Git이 설치되어 있는지 확인하세�
 - uv
 - python venv
 
-그리고 lerobot 라이브러리를 각 가상환경에 맞게 설치합니다.
+그리고 LeRobot 라이브러리를 각 가상환경에 맞게 설치합니다.
 
 ## 1. 가상환경 준비
 
@@ -79,7 +79,7 @@ echo $(uname -m)
 | `$(uname -m)` | CPU 아키텍처 (하드웨어) | `x86_64` (인텔/AMD 64비트), `arm64` (애플 실리콘 M1/M2), `aarch64` (라즈베리 파이/제슨)  |
 
 #### 환경 셋업
-Python 3.12으로 conda를 이용해서 가상환경을 생성합니다:
+Python 3.12로 conda를 이용해서 가상환경을 생성합니다:
 
 ```bash
 
@@ -87,7 +87,7 @@ conda create -n lerobot python=3.12 -y
 
 ```
 
-그다음, conda 환경을 활성화합니다. 이후 lerobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다:
+그다음, conda 환경을 활성화합니다. 이후 LeRobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다:
 
 ```bash
 
@@ -95,7 +95,7 @@ conda activate lerobot
 
 ```
 
-이어서 `ffmpeg` 를 해당 환경에 설치합니다:
+이어서 `ffmpeg`를 해당 환경에 설치합니다:
 
 ```bash
 
@@ -105,7 +105,7 @@ conda install ffmpeg -c conda-forge
 
 > 💡`TIP` 일반적으로 이 명령은 `libsvtav1 encoder`를 사용하여 컴파일된 `ffmpeg 7.x` 버전을 해당 플랫폼에 설치합니다. `libsvtav1`이 지원되지 않는 경우 (`ffmpeg -encoders` 명령으로 지원되는 인코더 목록을 확인하세요), 다음 방법을 시도해 볼 수 있습니다:
 > 
-> -   _[모든 플랫폼]_ Explicitly install `ffmpeg 7.X` using:
+> -   _[모든 플랫폼]_ `ffmpeg 7.X`를 명시적으로 설치합니다:
 > 
 > ```bash
 > conda install ffmpeg=7.1.1 -c conda-forge
@@ -131,19 +131,19 @@ uv --version
 
 
 #### 환경 셋업
-Python 3.12으로 uv를 이용해서 가상환경을 생성합니다:
+Python 3.12로 uv를 이용해서 가상환경을 생성합니다:
 
 ```bash
 uv venv ~/lerobot-env --python 3.12
 ```
 
-그다음, 가상환경을 활성화합니다. 이후 lerobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다:
+그다음, 가상환경을 활성화합니다. 이후 LeRobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다:
 
 ```bash
 source ~/lerobot-env/bin/activate
 ```
 
-이어서 `ffmpeg` 를 해당 환경에 설치합니다:
+이어서 `ffmpeg`를 해당 환경에 설치합니다:
 
 ```bash
 
@@ -158,19 +158,19 @@ sudo apt install ffmpeg
 venv는 Python 표준 라이브러리로, 별도의 설치 없이 가상환경을 생성하고 관리할 수 있습니다.
 
 #### 환경 셋업
-Python 3.12으로 venv를 이용해서 가상환경을 생성합니다:
+Python 3.12로 venv를 이용해서 가상환경을 생성합니다:
 
 ```bash
 python3.12 -m venv ~/lerobot-env
 ```
 
-그다음, 가상환경을 활성화합니다. 이후 lerobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다:
+그다음, 가상환경을 활성화합니다. 이후 LeRobot 구동 시에는 항상 이 환경에 진입한 상태여야 합니다:
 
 ```bash
 source ~/lerobot-env/bin/activate
 ```
 
-이어서 `ffmpeg` 를 해당 환경에 설치합니다:
+이어서 `ffmpeg`를 해당 환경에 설치합니다:
 
 ```bash
 
@@ -232,13 +232,13 @@ pip install lerobot
 해당 설치는 default 종속성만 설치합니다.
 
 
-버전확인 
+버전 확인
 ```
 pip show lerobot | grep -i version
 ```
 
 
-### 2.3 특정 버전 설치
+### 2.3. 특정 버전 설치
 
 특정 버전(예: `v0.5.1`)을 설치하고 싶다면, clone 시 `--branch` 옵션으로 해당 버전의 태그를 지정할 수 있습니다:
 
@@ -255,7 +255,7 @@ git fetch --tags
 git checkout v0.5.1
 ```
 
-버전확인
+버전 확인
 ```
 
 python -c "import lerobot; print(lerobot.__version__)"
@@ -273,7 +273,7 @@ pip install -e ".[all]"           # Everything (all policies, envs, hardware, de
 # uv 가상환경인 경우
 # uv pip install -e .
 ```
-PyPI를 통해 라이브러리를 설치할 때, 특정 버전만 설치하고 싶다면, 
+PyPI를 통해 라이브러리를 설치할 때, 특정 버전만 설치하고 싶다면 다음 명령을 실행합니다:
 
 ```bash
 
@@ -288,13 +288,13 @@ pip install lerobot==0.6.0
 
 
 
-### 2.4 Optional dependencies
+### 2.4. Optional dependencies
 
-LeRobot은 특정 기능을 위한 선택적 추가 기능을 제공합니다. 여러 추가 기능을 조합하여 lerobot 라이브러리를 사용할 수 있습니다(예: `.[aloha,feetech]`). 사용 가능한 모든 추가 기능은 `pyproject.toml` 파일을 참고해 주시기 바랍니다.
+LeRobot은 특정 기능을 위한 선택적 추가 기능을 제공합니다. 여러 추가 기능을 조합하여 LeRobot 라이브러리를 사용할 수 있습니다(예: `.[aloha,feetech]`). 사용 가능한 모든 추가 기능은 `pyproject.toml` 파일을 참고해 주시기 바랍니다.
 
 #### Simulations
 
-시뮬레이션을 위한 환경 패키지가 있습니다. 해당 패키지를 설치합니다: `aloha` (gym-aloha[3]), or `pusht` (gym-pusht[4])
+시뮬레이션을 위한 환경 패키지가 있습니다. 해당 패키지를 설치합니다: `aloha` (gym-aloha[3]) 또는 `pusht` (gym-pusht[4])
 
 예시:
 ```bash
@@ -368,7 +368,7 @@ GPU를 사용하려면 CUDA와 PyTorch가 올바르게 설치되어야 합니다
 nvidia-smi
 ```
 
-CUDA 가 정상적으로 설치되어 있지 않다면, CUDA 셋업부터… 다시 하셔야 합니다.
+CUDA가 정상적으로 설치되어 있지 않다면, CUDA 셋업부터… 다시 하셔야 합니다.
 
 </details>
 
@@ -391,13 +391,13 @@ ffmpeg -version
 ## 다음 단계
 
 <div class="card-grid">
-  <a href="/docs/a-ba/setup-hardware-assembly" class="card">
+  <a href="/docs/so-arm101/setup-hardware-assembly" class="card">
     <h3>🔧 조립 가이드</h3>
-    <p>A-Ba(SO-ARM101) 하드웨어를 조립합니다</p>
+    <p>SO-ARM101 하드웨어를 조립합니다</p>
   </a>
-  <a href="/docs/a-ba/setup-hardware-usbport" class="card">
+  <a href="/docs/so-arm101/setup-hardware-usbport" class="card">
     <h3>🔌 USB 포트 고정</h3>
-    <p>USB 포트 한 번의 설정으로 계속 사용 가능하게 합니다</p>
+    <p>한 번의 설정으로 USB 포트를 계속 사용할 수 있게 합니다</p>
   </a>
 </div>
 

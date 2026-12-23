@@ -40,8 +40,8 @@ lerobot-edit-dataset --help
 ```
 
 > **팁** 💡`TIP`
-> <br>`lerobot-edit-dataset` 는 매우 민감한 명령어이기 때문에 
-> `lerobot-edit-dataset` 에서  `--push_to_hub` 기본값은 `false` 입니다.
+> <br>`lerobot-edit-dataset`은 매우 민감한 명령어이기 때문에
+> `lerobot-edit-dataset`에서 `--push_to_hub` 기본값은 `false`입니다.
 
 
 ## 사용 예시
@@ -82,7 +82,7 @@ lerobot-edit-dataset \
     --operation.episode_indices="[0, 2, 5]"
 
 ```
-- `lerobot-edit-dataset` 에서  `--push_to_hub` 기본값은 `false` 이기 때문에 에피소드 삭제 후 새 데이터셋은 바로 업로드가 되지 않습니다. 
+- `lerobot-edit-dataset`에서 `--push_to_hub` 기본값은 `false`이기 때문에 에피소드 삭제 후 새 데이터셋은 바로 업로드가 되지 않습니다.
 
 
 ### 2. 데이터셋 분할

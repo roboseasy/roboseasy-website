@@ -3,10 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrandPlaceholder from '../../components/shop/BrandPlaceholder.astro';
 import { products, CATEGORY_LABELS, NAVER_STORE_URL } from '../../data/products';
 import type { Product } from '../../data/products';
+import { productSlug } from '../../lib/publicPath.mjs';
 import '../../styles/pages/product-detail.css';
 
 export function getStaticPaths() {
-  return products.map((p) => ({ params: { id: p.id }, props: { product: p } }));
+  return products.map((p) => ({ params: { id: productSlug(p.id) }, props: { product: p } }));
 }
 
 interface Props { product: Product }
@@ -29,9 +30,9 @@ const details = detailImages && detailImages.length ? detailImages : Array.from(
 const specs = specImages && specImages.length ? specImages : Array.from({ length: 1 }, () => null);
 
 const title = `${name} - RoboSEasy | 로보시지`;
-const description = summary ?? `${name} 제품 정보와 구매 안내.`;
+const description = summary || `${name} 제품 정보와 구매 안내.`;
 ---
-<BaseLayout title={title} description={description} path={`/products/${product.id}`} lockTheme="light" shopNav>
+<BaseLayout title={title} description={description} path={`/products/${productSlug(product.id)}`} lockTheme="light" shopNav>
   {/* 부품·액세서리는 카탈로그에 없는 제품 — 검색 노출을 막고 링크로만 접근하게 한다 (sitemap 제외는 astro.config.mjs) */}
   {category === 'addon' && <meta name="robots" content="noindex" slot="head" />}
   <article class="pdp">
@@ -92,7 +93,7 @@ const description = summary ?? `${name} 제품 정보와 구매 안내.`;
             ) : (
               <a class="pdp__buy" href={buyUrl} target="_blank" rel="noopener">구매하기</a>
             )}
-            <a class="pdp__quote" href="/contact">견적보기</a>
+            <a class="pdp__quote" href="/contact">견적 보기</a>
           </div>
         </div>
       </div>

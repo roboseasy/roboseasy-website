@@ -1,11 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
+import { docSlug } from '../../lib/publicPath.mjs';
 
 interface Props {
   /** 현재 페이지의 카테고리 */
   category: 'lerobot-library' | 'a-ba' | 'a-go' | 'dual-a-ba' | 'physical-labs';
-  /** 현재 페이지 URL path (예: '/docs/a-ba/setup-hardware-assembly') — 활성 항목 표시용 */
+  /** 현재 페이지 URL path (예: '/docs/so-arm101/setup-hardware-assembly') — 활성 항목 표시용 */
   currentPath: string;
 }
 
@@ -28,12 +29,6 @@ for (const entry of entries) {
   }
 }
 
-// entry → URL path 변환 (index.md → 카테고리 루트)
-function entryHref(entry: Entry): string {
-  // entry.slug 형태: "a-ba/setup-hardware-assembly" 또는 "a-ba/index"
-  const slug = entry.slug.endsWith('/index') ? entry.slug.replace(/\/index$/, '') : entry.slug;
-  return `/docs/${slug}`;
-}
 ---
 <aside class="docs-sidebar">
   <nav class="docs-sidebar__nav" aria-label="문서 목차">
@@ -42,7 +37,7 @@ function entryHref(entry: Entry): string {
         <div class="docs-sidebar__group-title">{label}</div>
         <ul class="docs-sidebar__list">
           {items.map((entry) => {
-            const href = entryHref(entry);
+            const href = `/docs/${docSlug(entry.slug)}`;
             const isActive = currentPath === href || currentPath === `${href}/`;
             return (
               <li class="docs-sidebar__item">
@@ -65,7 +60,7 @@ function entryHref(entry: Entry): string {
         </a>
       </li>
       <li class="docs-sidebar__item">
-        <a class="docs-sidebar__link" href="https://huggingface.co/lerobot" target="_blank" rel="noopener">🤗 HuggingFace</a>
+        <a class="docs-sidebar__link" href="https://huggingface.co/lerobot" target="_blank" rel="noopener">🤗 Hugging Face</a>
       </li>
       <li class="docs-sidebar__item">
         <a class="docs-sidebar__link" href="https://discord.com/invite/s3KuuzsPFb" target="_blank" rel="noopener">

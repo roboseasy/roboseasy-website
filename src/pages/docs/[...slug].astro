@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Sidebar from '../../components/docs/Sidebar.astro';
+import { docSlug } from '../../lib/publicPath.mjs';
 import '../../styles/pages/docs.css';
 
 type Category = 'lerobot-library' | 'a-ba' | 'a-go' | 'dual-a-ba' | 'physical-labs';
@@ -9,19 +10,19 @@ type Category = 'lerobot-library' | 'a-ba' | 'a-go' | 'dual-a-ba' | 'physical-la
 const heroByCategory: Record<Category, { heading: string; description: string }> = {
   'lerobot-library': {
     heading: 'LeRobot Library',
-    description: 'HuggingFace LeRobot 라이브러리 완벽 가이드',
+    description: 'Hugging Face LeRobot 라이브러리 완벽 가이드',
   },
   'a-ba': {
-    heading: 'A-Ba(SO-ARM101)',
-    description: 'A-Ba(SO-ARM101) 조립부터 텔레오퍼레이션까지 완벽 가이드',
+    heading: 'SO-ARM101',
+    description: 'SO-ARM101 조립부터 텔레오퍼레이션까지 완벽 가이드',
   },
   'a-go': {
-    heading: 'A-Go(LeKiwi)',
-    description: 'A-Go(LeKiwi) 모바일 로봇 사용 설명서 — SD 카드 · 네트워크 · 웹 대시보드 · Physical Labs · ROS 2 개발',
+    heading: 'LeKiwi',
+    description: 'LeKiwi 모바일 로봇 사용 설명서 — SD 카드 · 네트워크 · 웹 대시보드 · Physical Labs · ROS 2 개발',
   },
   'dual-a-ba': {
-    heading: 'Dual A-Ba(Dual SO-ARM)',
-    description: 'Dual A-Ba(Dual SO-ARM) 확장형 로봇 플랫폼 활용 가이드',
+    heading: 'Dual SO-ARM101',
+    description: 'Dual SO-ARM101 확장형 로봇 플랫폼 활용 가이드',
   },
   'physical-labs': {
     heading: 'Physical Labs',
@@ -29,17 +30,11 @@ const heroByCategory: Record<Category, { heading: string; description: string }>
   },
 };
 
-// entry → URL slug (index.md 는 카테고리 루트로 매핑)
-function entrySlugToParam(entrySlug: string): string {
-  return entrySlug.endsWith('/index') ? entrySlug.replace(/\/index$/, '') : entrySlug;
-}
-
 export async function getStaticPaths() {
   const entries = await getCollection('docs');
   return entries.map((entry) => {
-    const slug = entry.slug.endsWith('/index') ? entry.slug.replace(/\/index$/, '') : entry.slug;
     return {
-      params: { slug },
+      params: { slug: docSlug(entry.slug) },
       props: { entry },
     };
   });
@@ -54,7 +49,7 @@ const { Content } = await entry.render();
 
 const category = entry.data.category as Category;
 const hero = heroByCategory[category];
-const currentPath = `/docs/${entrySlugToParam(entry.slug)}`;
+const currentPath = `/docs/${docSlug(entry.slug)}`;
 
 // 같은 카테고리에서 이전/다음 항목 계산
 const siblings = (await getCollection('docs', ({ data }) => data.category === category)).sort(
@@ -73,7 +68,7 @@ const prev = bySlug(entry.data.prev) ?? (idx > 0 ? siblings[idx - 1] : null);
 const next = bySlug(entry.data.next) ?? (idx < siblings.length - 1 ? siblings[idx + 1] : null);
 
 function pagerHref(e: CollectionEntry<'docs'>): string {
-  return `/docs/${entrySlugToParam(e.slug)}`;
+  return `/docs/${docSlug(e.slug)}`;
 }
 
 const seoTitle = `${entry.data.title} - ${hero.heading} | RoboSEasy`;

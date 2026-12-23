@@ -8,9 +8,9 @@ import { Icon } from 'astro-icon/components';
                         <img src="/img/programs_img/endeffector-teleop-gui.webp" alt="End-Effector Teleop GUI" class="program-modal__image" >
                     </div>
                     <div class="program-modal__info-section">
-                        <span class="program-modal__badge"><Icon name="fa6-solid:robot" /> RobosEasy</span>
+                        <span class="program-modal__badge"><Icon name="fa6-solid:robot" /> RoboSEasy</span>
                         <h2 class="program-modal__title">End-Effector Teleop GUI</h2>
-                        <p class="program-modal__subtitle">A-Ba(SO-ARM101) 로봇 팔의 엔드이펙터를 키보드로 직접 제어하는 GUI. P-제어와 2D 역기구학(IK)을 기반으로 동작하며, 실시간 카메라 피드와 관절 상태 모니터링을 지원합니다.</p>
+                        <p class="program-modal__subtitle">SO-ARM101 로봇 팔의 엔드이펙터를 키보드로 직접 제어하는 GUI. P-제어와 2D 역기구학(IK)을 기반으로 동작하며, 실시간 카메라 피드와 관절 상태 모니터링을 지원합니다.</p>
                         <a href="https://drive.google.com/file/d/1lAFLX7U60FygCjQlVMCf3TUf3wz3cC14/view?usp=sharing" target="_blank" class="program-modal__download-btn">
                             <Icon name="fa6-solid:download" /> AppImage 다운로드
                         </a>
@@ -67,7 +67,7 @@ import { Icon } from 'astro-icon/components';
                             <div class="modal-timeline">
                                 <div class="modal-timeline__item">
                                     <div class="modal-timeline__num">1</div>
-                                    <div class="modal-timeline__body"><div class="modal-timeline__title">캘리브레이션 파일 확인</div><div class="modal-timeline__desc"><code>~/calibration/robots/so_follower/</code> 경로에 캘리브레이션 파일이 있어야 합니다. lerobot 캘리브레이션을 먼저 완료하세요.</div></div>
+                                    <div class="modal-timeline__body"><div class="modal-timeline__title">캘리브레이션 파일 확인</div><div class="modal-timeline__desc"><code>~/calibration/robots/so_follower/</code> 경로에 캘리브레이션 파일이 있어야 합니다. LeRobot 캘리브레이션을 먼저 완료하세요.</div></div>
                                 </div>
                                 <div class="modal-timeline__item">
                                     <div class="modal-timeline__num">2</div>
@@ -88,8 +88,8 @@ import { Icon } from 'astro-icon/components';
                             <div class="modal-spec-list">
                                 <div class="modal-spec-item"><Icon name="fa6-brands:linux" /><span class="modal-spec-item__label">운영체제</span><span class="modal-spec-item__value">Linux x86_64 (Ubuntu 20.04 이상 권장)</span></div>
                                 <div class="modal-spec-item"><Icon name="fa6-solid:memory" /><span class="modal-spec-item__label">권장 사양</span><span class="modal-spec-item__value">RAM 4GB 이상</span></div>
-                                <div class="modal-spec-item"><Icon name="fa6-brands:usb" /><span class="modal-spec-item__label">하드웨어</span><span class="modal-spec-item__value">USB 포트, A-Ba(SO-ARM101), 웹캠 (선택)</span></div>
-                                <div class="modal-spec-item"><Icon name="fa6-solid:file-lines" /><span class="modal-spec-item__label">캘리브레이션</span><span class="modal-spec-item__value">lerobot 캘리브레이션 파일 필요</span></div>
+                                <div class="modal-spec-item"><Icon name="fa6-brands:usb" /><span class="modal-spec-item__label">하드웨어</span><span class="modal-spec-item__value">USB 포트, SO-ARM101, 웹캠 (선택)</span></div>
+                                <div class="modal-spec-item"><Icon name="fa6-solid:file-lines" /><span class="modal-spec-item__label">캘리브레이션</span><span class="modal-spec-item__value">LeRobot 캘리브레이션 파일 필요</span></div>
                             </div>
                         </div>
                     </div>
@@ -170,7 +170,7 @@ import { Icon } from 'astro-icon/components';
                         </div>
                         <div class="modal-callout modal-callout--warning">
                             <Icon name="fa6-solid:triangle-exclamation" class="modal-callout__icon" />
-                            <div><div class="modal-callout__title">연결 필요</div><p class="modal-callout__text">이동 버튼과 전체 순차 실행은 로봇이 <strong>Connected</strong> 상태에서만 동작합니다.</p></div>
+                            <div><div class="modal-callout__title">연결 필요</div><p class="modal-callout__text">이동 버튼과 전체 순차 실행은 로봇이 <strong>Connected</strong> 상태일 때만 동작합니다.</p></div>
                         </div>
                     </div>
 
@@ -199,7 +199,7 @@ import { Icon } from 'astro-icon/components';
                                 </div>
                                 <div class="modal-accordion__body">
                                     <div class="modal-accordion__solution">
-                                        <p><code>~/calibration/robots/so_follower/</code> 경로에 캘리브레이션 파일이 있는지 확인하세요. lerobot 캘리브레이션을 먼저 완료해야 합니다.</p>
+                                        <p><code>~/calibration/robots/so_follower/</code> 경로에 캘리브레이션 파일이 있는지 확인하세요. LeRobot 캘리브레이션을 먼저 완료해야 합니다.</p>
                                     </div>
                                 </div>
                             </div>

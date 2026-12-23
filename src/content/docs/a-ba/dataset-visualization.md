@@ -14,15 +14,15 @@ order: 100
 
 ### 방법 1: 온라인 시각화
 
-**HuggingFace 웹 플랫폼 사용하기**
+**Hugging Face 웹 플랫폼 사용하기**
 
 `--dataset.push_to_hub=true` 옵션을 사용하여 데이터셋을 허브에 업로드했다면, 다음 명령어로 제공되는 저장소 ID를 복사하여 붙여넣으면 온라인에서 데이터셋을 시각화할 수 있습니다.
 
-[HuggingFace 웹 플랫폼](https://huggingface.co/spaces/lerobot/visualize_dataset)
+[Hugging Face 웹 플랫폼](https://huggingface.co/spaces/lerobot/visualize_dataset)
 
-자신의 계정에서 확인하고 싶은 데이터셋 레포 id를 복사하고 붙여넣기를 한 이후 "Go" 버튼을 눌러주면, 아래와 같이 각 에피소드 별로 확인할 수 있습니다.
+자신의 계정에서 확인하고 싶은 데이터셋 레포 id를 복사하고 붙여넣기를 한 이후 "Go" 버튼을 눌러주면, 아래와 같이 각 에피소드별로 확인할 수 있습니다.
 
-![HuggingFace 시각화](/img/so_arm/huggingface_vis.webp)
+![Hugging Face 시각화](/img/so_arm/huggingface_vis.webp)
 
 ### 방법 2: 로컬 시각화
 
@@ -54,7 +54,7 @@ lerobot-dataset-viz \
     
 ```
 
--   `--root`를 생략하면 HuggingFace 캐시 폴더(`~/.cache/huggingface/`)에서 데이터를 찾고, 없으면 Hub에서 다운로드합니다.
+-   `--root`를 생략하면 Hugging Face 캐시 폴더(`~/.cache/huggingface/`)에서 데이터를 찾고, 없으면 Hub에서 다운로드합니다.
 -   `--root ./HueyWoo/pick_and_place`를 지정하면 해당 로컬 경로에서 직접 데이터를 로드합니다.
 -   `--mode local`은 기본값이라 생략해도 동일합니다. (`distant`로 설정하면 웹 브라우저로 볼 수 있음)
 
@@ -62,7 +62,7 @@ lerobot-dataset-viz \
 
 ![로컬 시각화](/img/so_arm/local_vis.webp)
 
-원격 서버에 저장된 데이터셋 시각화를 포함한 고급 사용법은 다음을 실행하십시오:
+원격 서버에 저장된 데이터셋 시각화를 포함한 고급 사용법은 다음을 실행해 확인하십시오:
 
 ```bash
 

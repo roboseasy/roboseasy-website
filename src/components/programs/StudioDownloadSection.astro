@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 // /programs 페이지 상단 "Download Physical Labs" 섹션.
-// (구 RoboSEasy Studio — 2026-07 에 Physical Labs 로 제품명 변경)
+// (구 RoboSEasy Studio — 2026-07 에 Physical Labs로 제품명 변경)
 // 3-OS 컬럼 레이아웃 — OS 아이콘 + 메인 다운로드 버튼만 노출 (variant 칩 없음).
 //
 // 데이터 구조:
@@ -89,7 +89,7 @@ const versionAssetsJson = JSON.stringify(
 <section class="studio-download">
   <header class="studio-download__header">
     <h2 class="studio-download__title">Download Physical Labs</h2>
-    <p class="studio-download__subtitle">로봇 학습·제어 통합 스튜디오. 무료 로봇 데스크탑 앱 (구 RoboSEasy Studio)</p>
+    <p class="studio-download__subtitle">로봇 학습·제어 통합 스튜디오. 무료 로봇 데스크톱 앱 (구 RoboSEasy Studio)</p>
     <div class="studio-download__toolbar">
       <label class="studio-download__version-label" for="studio-version-select">Version</label>
       <select
@@ -170,7 +170,7 @@ const versionAssetsJson = JSON.stringify(
     const el = e.target.closest('[data-asset-key]');
     if (el && el.getAttribute('href') === '#') {
       e.preventDefault();
-      alert('죄송합니다. 준비중입니다.');
+      alert('죄송합니다. 준비 중입니다.');
     }
   });
 </script>

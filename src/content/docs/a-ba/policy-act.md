@@ -18,14 +18,14 @@ ACT는 복잡한 로봇 조작 작업을 위한 혁신적인 모방 학습 알�
 > - **빠른 학습**:
 >   - RTX 3090에서 5시간 내 학습 완료
 >   - A100에서 1.5시간 내 학습 완료
-> - **A-Ba(SO-ARM101) 성공 사례 다수**: 저가의 하드웨어에서도 간단한 작업이 완수된 사례가 많음
+> - **SO-ARM101 성공 사례 다수**: 저가의 하드웨어에서도 간단한 작업이 완수된 사례가 많음
 
 > ℹ️ **필자 의견**
 > <br>**ACT 모델을 사용해본 개인적인 경험을 공유합니다**
 >
 > - Pre-Trained 모델이 아니라 바닥부터 학습해서 보통 사용합니다.
 > - 아주 작고 효율적이라서 간단한 Task를 학습하고 구동할 수 있습니다.
-> - 꽤 잘 되는데… **Overfit이 심합니다**. 조명이나 물체 등 환경이 변하면 안 되는 경우가 많습니다.
+> - 꽤 잘되는데… **Overfit이 심합니다**. 조명이나 물체 등 환경이 변하면 안 되는 경우가 많습니다.
 > - 그래도 처음 시작하기엔 아주 좋은 모델입니다! 👍
 
 > **팁** 💡`TIP`
@@ -33,7 +33,7 @@ ACT는 복잡한 로봇 조작 작업을 위한 혁신적인 모방 학습 알�
 >
 > **Colab에서 돌려보기:**
 > - GPU가 없으신 분들을 위해 Colab에서 자신의 데이터셋을 올리고 
-<br>학습을 진행한 뒤 모델을 허깅페이스에 업로드 하세요.
+<br>학습을 진행한 뒤 모델을 허깅페이스에 업로드하세요.
 > - 그리고 자신의 Host PC에서 모델을 GPU 없이 실행할 수 있습니다.
 >
 > [ACT 노트북 열기](https://colab.research.google.com/drive/1yTr0jfilDxL_kzf0froSZ6d9Whz4Ya5M)
@@ -68,7 +68,7 @@ ACT는 Stanford에서 개발한 알고리즘으로, 다음과 같은 핵심 혁�
 
 ## 실습 영상
 
-실습 영상을 함께 같이 보면서 같이 진행해 보세요!
+실습 영상을 함께 보면서 진행해 보세요!
 
 <iframe width="100%" height="400" src="https://www.youtube.com/embed/ILz0K2XjZF8" title="ACT 학습과 실행 가이드 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
@@ -81,7 +81,7 @@ ACT는 Stanford에서 개발한 알고리즘으로, 다음과 같은 핵심 혁�
 Record & Replay 페이지를 참고하여 데이터셋을 수집하세요.
 
 <div class="card-grid">
-  <a href="/docs/a-ba/dataset-record" class="card">
+  <a href="/docs/so-arm101/dataset-record" class="card">
     <h3>📹 Record & Replay</h3>
     <p>ACT 모델을 훈련시키기 위해 데이터셋을 수집합니다</p>
   </a>
@@ -246,7 +246,7 @@ lerobot-rollout \
 **주요 옵션**
 
 - `--strategy.type=base`: 기록 없이 정책만 실행
-- `--policy.path`: 학습된 정책 경로 (HuggingFace Hub ID 또는 로컬 체크포인트)
+- `--policy.path`: 학습된 정책 경로 (Hugging Face Hub ID 또는 로컬 체크포인트)
 - `--task`: 정책에 전달할 작업 설명 (ACT는 언어 조건이 없어 생략 가능)
 - `--duration`: 실행 시간(초), `0`이면 무한 실행
 - `--display_data=true`: Rerun으로 관측·행동 실시간 시각화

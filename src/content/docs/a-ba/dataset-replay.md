@@ -57,7 +57,7 @@ lerobot-replay \
 
 
 
-다음 시간은 구축한 데이터셋으로 직접 로봇의 움직임을 replay 하는것이 아니라 rerun을 통해 영상으로 확인해보겠습니다.
+다음 시간에는 구축한 데이터셋으로 직접 로봇의 움직임을 replay하는 것이 아니라 rerun을 통해 영상으로 확인해보겠습니다.
 
 
 ## 다음 단계
@@ -65,15 +65,15 @@ lerobot-replay \
 Record & Replay 설정이 완료되었다면, 이제 Policy 모델을 학습하고 실행해보세요:
 
 <div class="card-grid">
-  <a href="/docs/a-ba/policy-act" class="card">
+  <a href="/docs/so-arm101/policy-act" class="card">
     <h3>🤖 ACT</h3>
-    <p>Action Chunking Transformer 모델을 <br>학습합니다</p>
+    <p>Action Chunking with Transformers 모델을 <br>학습합니다</p>
   </a>
-  <a href="/docs/a-ba/policy-smolvla" class="card">
+  <a href="/docs/so-arm101/policy-smolvla" class="card">
     <h3>🧠 SmolVLA</h3>
     <p>Vision-Language-Action <br>모델을 학습합니다</p>
   </a>
-  <a href="/docs/a-ba/policy-groot" class="card">
+  <a href="/docs/so-arm101/policy-groot" class="card">
     <h3>🚀 GR00T N1.7</h3>
     <p>NVIDIA의 대규모 기반 <br>모델을 활용합니다</p>
   </a>

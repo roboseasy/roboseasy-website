@@ -5,20 +5,20 @@ group: "Start"
 order: 70
 ---
 
-# A-Ba(SO-ARM101) Teleoperation
+# <span id="a-baso-arm101-teleoperation"></span>SO-ARM101 Teleoperation
 
 > **리더-팔로워 텔레오퍼레이션이란?**
 >
 > 리더-팔로워(Leader-Follower) 방식은 한 대의 로봇(리더)을 사람이 직접 조작하면, 
-> <br>다른 로봇(팔로워)이 그 동작을 실시간으로 따라하는 직관적 원격 제어 방식입니다.
-> <br>A-Ba(SO-ARM101) 두 대와 Ubuntu 환경에서 
+> <br>다른 로봇(팔로워)이 그 동작을 실시간으로 따라 하는 직관적 원격 제어 방식입니다.
+> <br>SO-ARM101 두 대와 Ubuntu 환경에서
 > <br>USB 포트(`/dev/so101_leader`, `/dev/so101_follower`)로 쉽게 구현할 수 있습니다.
 
 ---
 
 ## 개요
 
-- **직관적 제어**: Leader Arm을 손으로 움직이면 Follower Arm이 그대로 따라함
+- **직관적 제어**: Leader Arm을 손으로 움직이면 Follower Arm이 그대로 따라 함
 - **고품질 데이터 수집**: Imitation Learning 등 학습용 데이터셋 구축에 최적
 - **Ubuntu 환경**: USB 포트(`/dev/so101_leader`, `/dev/so101_follower`) 기준 설명
 
@@ -26,15 +26,15 @@ order: 70
 
 ## 실습 영상
 
-실습 영상을 함께 같이 보면서 같이 진행해 보세요!
+실습 영상을 함께 보면서 진행해 보세요!
 
-<iframe width="100%" height="400" src="https://www.youtube.com/embed/x55GjA5352U" title="SO-Arm Max 텔레오퍼레이션 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/x55GjA5352U" title="SO-ARM101 MAX 텔레오퍼레이션 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ---
 
 ## 하드웨어 및 환경 준비
 
-- **A-Ba(SO-ARM101) 로봇 2대** (리더/팔로워)
+- **SO-ARM101 로봇 2대** (리더/팔로워)
 - **Ubuntu PC** (USB 포트 2개 이상)
 - **USB 케이블 2개**
 - **(선택) 카메라**: 데이터 수집/모델 추론용
@@ -42,7 +42,7 @@ order: 70
 ### 캘리브레이션
 
 리더/팔로워 모두 캘리브레이션을 반드시 진행해야 합니다.
-<br>자세한 방법은 [A-Ba(SO-ARM101) 캘리브레이션 가이드](/docs/a-ba/start-calibration) 참고.
+<br>자세한 방법은 [SO-ARM101 캘리브레이션 가이드](/docs/so-arm101/start-calibration) 참고.
 
 ---
 
@@ -100,7 +100,7 @@ Camera#1:
 
 ## 2. 텔레오퍼레이션 실행 예시
 
-A-Ba(SO-ARM101) 두 대를 Ubuntu에서 USB로 연결한 환경 기준 예시입니다.
+SO-ARM101 두 대를 Ubuntu에서 USB로 연결한 환경 기준 예시입니다.
 
 <!-- tabs:start -->
 
@@ -181,8 +181,8 @@ lerobot-teleoperate \
 > **경고** ⚠️ `WARN`
 > <br>**자주 발생하는 문제와 해결법**
 >
-> - **포트 인식 안됨**: USB 케이블 재연결, 포트 번호 확인, 권한 설정(`chmod 666`)
-> - **카메라 인식 안됨**: 카메라 index 확인, OpenCV 설치 확인, 다른 USB 포트 사용
+> - **포트 인식 안 됨**: USB 케이블 재연결, 포트 번호 확인, 권한 설정(`chmod 666`)
+> - **카메라 인식 안 됨**: 카메라 index 확인, OpenCV 설치 확인, 다른 USB 포트 사용
 > - **동기화 문제**: 캘리브레이션 파일 삭제 후 재실행
 >   ```bash
 >   rm -rf ~/.cache/huggingface/lerobot/calibration/
@@ -203,8 +203,8 @@ lerobot-teleoperate \
 
 > **팁** 💡`TIP`
 >
-> 실패 케이스도 데이터로 수집하면 학습에 더 유리합니다
-> <br>여러 번 반복해 다양한 상황을 기록하세요
+> 실패 케이스도 데이터로 수집하면 학습에 더 유리합니다.
+> <br>여러 번 반복해 다양한 상황을 기록하세요.
 > <br>카메라 연결 순서에 따라 index가 달라질 수 있으니, 항상 `lerobot-find-cameras`로 확인합니다.
 
 ---
@@ -214,7 +214,7 @@ lerobot-teleoperate \
 Teleoperation을 완료하였다면, 다음 단계로 진행하세요:
 
 <div class="card-grid">
-  <a href="/docs/a-ba/dataset-record" class="card">
+  <a href="/docs/so-arm101/dataset-record" class="card">
     <h3>📹 Record & Replay</h3>
     <p>VLA 모델을 훈련시키기 위해 데이터셋을 수집합니다</p>
   </a>
