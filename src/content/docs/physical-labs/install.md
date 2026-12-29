@@ -42,14 +42,14 @@ NVIDIA GPU는 설치에 필요하지 않습니다. 훈련을 GPU로 하려면 �
 
 ### 2.1. 설치 파일 내려받기
 
-[프로그램 페이지](/programs) 맨 위 **Download Physical Labs**에서 **Version**이 `v0.6.0 — latest · Windows 0.1.7 · Ubuntu 0.2.5`인지 확인하고 **.deb** 버튼을 누릅니다. `physical-labs_0.6.0-0.2.5_amd64.deb` (약 20MB)가 다운로드 폴더에 저장됩니다.
+[프로그램 페이지](/programs) 맨 위 **Download Physical Labs**에서 **Version**이 `v0.6.0 — latest · Windows 0.2.7 · Ubuntu 0.2.7`인지 확인하고 **.deb** 버튼을 누릅니다. `physical-labs_0.6.0-0.2.7_amd64.deb` (약 20MB)가 다운로드 폴더에 저장됩니다.
 
 터미널에서 바로 받아도 됩니다.
 
 ```bash
 # 우분투
 cd "$(xdg-user-dir DOWNLOAD)"
-wget https://github.com/roboseasy/physical-labs-app-deploy/releases/download/v0.6.0-0.2.5/physical-labs_0.6.0-0.2.5_amd64.deb
+wget https://github.com/roboseasy/physical-labs-app-deploy/releases/download/v0.6.0-0.2.7/physical-labs_0.6.0-0.2.7_amd64.deb
 ```
 
 `xdg-user-dir DOWNLOAD`는 다운로드 폴더의 위치를 찾아 줍니다. 한국어로 설치한 Ubuntu에서는 이 폴더가 `~/Downloads`가 아니라 `~/다운로드`입니다.
@@ -61,7 +61,7 @@ wget https://github.com/roboseasy/physical-labs-app-deploy/releases/download/v0.
 ```bash
 # 우분투
 cd "$(xdg-user-dir DOWNLOAD)"
-sudo apt install ./physical-labs_0.6.0-0.2.5_amd64.deb
+sudo apt install ./physical-labs_0.6.0-0.2.7_amd64.deb
 ```
 
 - 비밀번호를 물으면 이 PC에 로그인할 때 쓰는 비밀번호를 입력합니다. 입력하는 동안 화면에는 아무것도 보이지 않습니다.
@@ -237,10 +237,10 @@ sudo apt install ./physical-labs_<새 버전>_amd64.deb
 
 ```bash
 # 우분투
-sudo apt install --reinstall ./physical-labs_0.6.0-0.2.5_amd64.deb
+sudo apt install --reinstall ./physical-labs_0.6.0-0.2.7_amd64.deb
 ```
 
-앱 화면에는 버전이 나오지 않습니다. 설치된 버전은 터미널에서 확인합니다. `0.2.5`처럼 앱 버전이 나옵니다.
+앱 화면에는 버전이 나오지 않습니다. 설치된 버전은 터미널에서 확인합니다. `0.2.7`처럼 앱 버전이 나옵니다.
 
 ```bash
 # 우분투
@@ -282,7 +282,7 @@ cat /opt/physical-labs/VERSION
 > - NVIDIA GPU와 드라이버 570 이상이 있으면 설치 프로그램이 처음부터 GPU 버전 PyTorch를 설치합니다. 내려받기가 약 2.8GB 늘어나 시간도 더 걸립니다.
 > - 시리얼 포트 권한(`dialout`) 단계가 없습니다.
 
-1. **[PC]** [프로그램 페이지](/programs)에서 **Windows** 버튼을 눌러 `physical-labs-setup_0.6.0-0.1.7_win64.exe`를 받습니다. Windows 10 · 11 (64비트)용입니다.
+1. **[PC]** [프로그램 페이지](/programs)에서 **Windows** 버튼을 눌러 `physical-labs-setup_0.6.0-0.2.7_win64.exe`를 받습니다. Windows 10 · 11 (64비트)용입니다.
 2. **[PC]** 받은 파일을 두 번 누릅니다. 파란 Microsoft Defender SmartScreen 경고 창이 뜨면 **추가 정보** → **실행**을 누릅니다. 서명되지 않은 설치 파일이라 뜨는 안내입니다.
 3. **[PC]** 설치 마법사를 따라갑니다. 설치 모드(모든 사용자 / 현재 사용자)를 묻는 창이 뜨면 현재 사용자 쪽을 고릅니다. 그래야 관리자 권한 없이 내 계정에 설치됩니다. 앱은 `%LOCALAPPDATA%\Programs\PhysicalLabs`에 설치됩니다. 64비트 Python 3.12 · 3.13이 없는 PC에서는 함께 들어 있는 Python 3.12를 먼저 설치합니다 (약 30초).
 4. **[PC]** `기본 구성 설치` 페이지에서 `기본 구성을 설치합니다 (약 5분 · 내려받기 약 0.4GB, 인터넷 필수).`가 보입니다. 끝날 때까지 기다립니다.
@@ -316,7 +316,7 @@ cat /opt/physical-labs/VERSION
 
 ## 9. 정리
 
-- Ubuntu 24.04에서 `sudo apt install ./physical-labs_0.6.0-0.2.5_amd64.deb`로 설치합니다. `dpkg -i`는 쓰지 않습니다.
+- Ubuntu 24.04에서 `sudo apt install ./physical-labs_0.6.0-0.2.7_amd64.deb`로 설치합니다. `dpkg -i`는 쓰지 않습니다.
 - 설치에는 **기본 구성**(로그인 · 모터 셋업 · 로봇 설정, CPU 버전 PyTorch)만 들어가고 2~3분 걸립니다. 나머지 기능은 앱에서 처음 열 때 설치합니다.
 - 설치가 계정을 `dialout` 그룹에 넣으므로 **한 번 로그아웃했다가 다시 로그인**합니다.
 - 처음 켜면 **시작하기** → 브라우저에서 구글 로그인(5분 안에) → 약관 동의 → 홈 화면 순서입니다.
