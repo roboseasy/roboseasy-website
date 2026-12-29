@@ -128,7 +128,7 @@ Physical Labs는 로봇 설정부터 데이터 수집 · 훈련 · 추론까지 
 앱 자체의 설명은 [Physical Labs 소개](/docs/physical-labs)와 [설치와 첫 실행](/docs/physical-labs/install)에, LeKiwi를 붙이는 방법은 [Physical Labs 연결](/docs/lekiwi/physical-labs-setup)에 있습니다.
 
 > **정보** ℹ️ `INFO`
-> <br>**새 LeKiwi(ROS 2)는 Physical Labs Ubuntu(.deb) 판에서 쓸 수 있습니다** 이 설명서는 Ubuntu(.deb) 0.2.5 기준입니다. Windows 판(최신 0.1.7)은 새 LeKiwi(ROS 2) 연결을 지원하지 않습니다. Windows에서는 브라우저로 웹 화면을 쓸 수 있지만, PC 에이전트도 Linux 전용이라 리더암으로 팔을 움직이려면 Linux(Ubuntu) 노트북이 필요합니다. 앱은 [다운로드 페이지](/programs)에서 받습니다.
+> <br>**새 LeKiwi(ROS 2)는 Physical Labs Ubuntu(.deb) 판과 Windows 판에서 씁니다** 이 설명서는 Ubuntu(.deb) 0.2.5 기준입니다. Windows 판은 0.2.6부터 새 LeKiwi(ROS 2)를 지원합니다. 웹 화면에 리더암을 잇는 PC 에이전트는 Linux 전용이라, Windows 노트북에서 리더암으로 팔을 움직일 때는 Physical Labs를 씁니다. 앱은 [다운로드 페이지](/programs)에서 받습니다.
 
 > **팁** 💡`TIP`
 > <br>**Physical Labs는 켤 때 인터넷이 필요합니다** 앱이 시작할 때 구글 로그인을 확인하기 때문입니다. 노트북을 로봇의 AP(인터넷 없음)에 붙일 때는 인터넷이 될 때 앱을 먼저 켜 둔 뒤 와이파이를 바꾸세요. 켜 둔 앱은 그대로 계속 쓸 수 있습니다. 자세한 순서는 [Physical Labs 연결](/docs/lekiwi/physical-labs-setup)에 있습니다.

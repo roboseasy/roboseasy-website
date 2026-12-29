@@ -35,7 +35,7 @@ Physical Labs를 쓰다 자주 만나는 문제를 증상별로 모았습니다.
 화면 · 메뉴를 찾는 문제(<strong>☰</strong>가 두 개, 탭이 회색 등)는 [화면 둘러보기](/docs/physical-labs/screens)의 문제 해결 표에 있습니다.
 
 > **정보** ℹ️ `INFO`
-> <br>**이 페이지는 Ubuntu 판 0.2.5 기준입니다** Windows 판 최신은 0.1.7이고, 새 LeKiwi(ROS 2) · SO-102 · USB 포트 고정을 지원하지 않습니다. Windows 판에는 시리얼 포트 권한 창과 관리자 비밀번호 창도 없습니다. 판별 차이는 [소개](/docs/physical-labs) 4절에 있습니다.
+> <br>**이 페이지는 Ubuntu 판 0.2.5 기준입니다** Windows 판은 USB 포트 고정이 없습니다. Windows 판에는 시리얼 포트 권한 창과 관리자 비밀번호 창도 없습니다. 판별 차이는 [소개](/docs/physical-labs) 4절에 있습니다.
 
 ---
 

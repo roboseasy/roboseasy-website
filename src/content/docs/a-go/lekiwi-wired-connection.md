@@ -44,7 +44,7 @@ LeKiwi의 두뇌는 라즈베리파이입니다. 이 라즈베리파이에는 �
 로봇은 PC를 거쳐 인터넷까지 쓸 수 있습니다. 이 방식을 NAT(Network Address Translation)라고 하며, 집 공유기가 여러 기기를 회선 하나로 내보내는 것과 같은 원리입니다.
 
 > **정보** ℹ️ `INFO`
-> <br>**윈도우 PC에서도 유선 연결 · SSH · 웹 화면은 그대로 됩니다** 다만 Windows 판 Physical Labs(0.1.7)는 새 LeKiwi(ROS 2)를 아직 지원하지 않습니다. Physical Labs로 로봇을 다루려면 Ubuntu 판을 씁니다.
+> <br>**윈도우 PC에서도 유선 연결 · SSH · 웹 화면은 그대로 됩니다** Windows 판 Physical Labs는 0.2.6부터 새 LeKiwi(ROS 2)를 지원합니다.
 
 ---
 

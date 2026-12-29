@@ -33,7 +33,7 @@ Physical Labs로 LeKiwi를 쓰려면 먼저 앱에 로봇을 하나 만들고, �
 | **인터넷** | 앱을 켤 때와 기능 패키지를 설치할 때 필요합니다 (1.3절) |
 
 > **정보** ℹ️ `INFO`
-> <br>**Windows 판 Physical Labs(최신 0.1.7)는 새 LeKiwi(ROS 2)를 지원하지 않습니다** Windows 노트북에서는 브라우저로 로봇의 웹 화면을 씁니다 ([대시보드와 조작 권한](/docs/lekiwi/web-dashboard)). 앱으로 텔레오퍼레이션 · 데이터 수집 · 추론을 하려면 Ubuntu 노트북이 필요합니다.
+> <br>**Windows 판 Physical Labs는 0.2.6부터 새 LeKiwi(ROS 2)를 지원합니다** 이 문서는 Ubuntu 노트북 기준입니다.
 
 ### 1.2. 앱은 로봇과 이렇게 주고받습니다
 

@@ -286,7 +286,7 @@ Hub에만 있는 데이터셋을 누르면 `로컬 데이터셋 없음` 안내�
 - 지울 때는 폴더를 직접 지우기보다 데이터셋 창고의 **데이터셋 삭제**를 씁니다.
 
 > **정보** ℹ️ `INFO`
-> <br>Windows 판(0.1.7)은 같은 모양으로 `%USERPROFILE%\.cache\huggingface\lerobot\<사용자명>\<태스크 이름>`에 저장합니다. Windows 판은 SO-102와 새 LeKiwi(ROS 2)를 지원하지 않습니다.
+> <br>Windows 판은 같은 모양으로 `%USERPROFILE%\.cache\huggingface\lerobot\<사용자명>\<태스크 이름>`에 저장합니다.
 
 ### 6.2. 업로드는 공개 저장소로
 
@@ -335,7 +335,7 @@ LeKiwi도 같은 **데이터** › **수집** 화면을 씁니다. 다른 점만
 로봇 켜기, AP 모드에서 모으기, 바퀴까지 넣은 수집 요령은 [데이터 · 학습 · 추론](/docs/lekiwi/physical-labs-workflow)에서 이어서 설명합니다.
 
 > **정보** ℹ️ `INFO`
-> <br>Windows 판(0.1.7)은 새 LeKiwi(ROS 2)를 지원하지 않습니다. 새 LeKiwi(ROS 2)로 데이터를 모으려면 Ubuntu 판 0.2.7을 쓰세요.
+> <br>Windows 판은 0.2.6부터 새 LeKiwi(ROS 2)로도 데이터를 모읍니다. 그 전 Windows 판은 새 LeKiwi(ROS 2)를 지원하지 않으니 업데이트하세요.
 
 ---
 

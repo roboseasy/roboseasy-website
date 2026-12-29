@@ -69,7 +69,7 @@ description: "LeKiwi 팔로워 팔과 리더암을 웹 화면 또는 Physical La
 로봇을 조작하는 곳은 한 번에 한 곳뿐입니다. 웹 화면이 조작 권한을 쥐고 있으면 앱의 보정이 막히고, 앱이 텔레오퍼레이션 · 데이터 수집 · 추론을 하는 동안에는 웹 화면의 보정이 막힙니다. 조작 권한은 [대시보드와 조작 권한](/docs/lekiwi/web-dashboard)에서 자세히 다룹니다.
 
 > **정보** ℹ️ `INFO`
-> <br>**Windows 노트북이라면** 웹 화면의 팔로워 보정과 접은 자세 저장은 어느 운영체제의 브라우저에서나 됩니다. 리더암 보정은 PC 에이전트(리눅스 전용)나 Physical Labs Ubuntu 판이 필요합니다. Windows 판 Physical Labs의 최신 판(0.1.7)은 새 LeKiwi(ROS 2 로봇)를 지원하지 않습니다.
+> <br>**Windows 노트북이라면** 웹 화면의 팔로워 보정과 접은 자세 저장은 어느 운영체제의 브라우저에서나 됩니다. 리더암 보정은 PC 에이전트(리눅스 전용)나 Physical Labs가 필요합니다. Windows 판 Physical Labs는 0.2.6부터 새 LeKiwi(ROS 2 로봇)를 지원합니다.
 
 ### 1.4. 가운데 자세
 

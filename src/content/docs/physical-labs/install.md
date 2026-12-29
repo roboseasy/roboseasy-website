@@ -11,7 +11,7 @@ description: "Physical Labs를 Ubuntu · Windows에 설치하고 처음 켜서 �
 Ubuntu에서는 `.deb` 파일 하나로 Physical Labs를 설치합니다. 설치할 때는 로그인 · 모터 셋업 · 로봇 설정에 필요한 **기본 구성**만 들어가고, 칼리브레이션 · 데이터 · 훈련 같은 기능은 그 기능을 처음 열 때 앱 안에서 설치합니다. 이 페이지에서는 Ubuntu에 설치하고, 처음 켜서 구글 로그인과 약관 동의를 마치고 홈 화면이 뜰 때까지를 안내합니다. Windows 설치는 7절에 짧게 정리했습니다.
 
 > **정보** ℹ️ `INFO`
-> <br>**이 문서는 Ubuntu 판 0.2.5 기준입니다** Windows 판은 0.1.7이 최신이고, 새 LeKiwi(ROS 2 로봇) · SO-102 · USB 포트 고정을 지원하지 않습니다. 이 기능들을 쓰려면 Ubuntu PC를 준비하세요.
+> <br>**이 문서는 Ubuntu 판 0.2.5 기준입니다** Windows 판도 대부분의 기능을 씁니다. USB 포트 고정이 없는 것처럼 다른 점은 [소개](/docs/physical-labs) 4.2절에 있습니다. Windows에 설치하는 방법은 7절에 있습니다.
 
 > 🎯 **학습 목표**
 >
@@ -276,7 +276,7 @@ cat /opt/physical-labs/VERSION
 ## <span id="7-windows-에-설치하기"></span>7. Windows에 설치하기
 
 > **정보** ℹ️ `INFO`
-> <br>**Windows 판(0.1.7)은 Ubuntu 판과 다릅니다** 새 LeKiwi(ROS 2 로봇) · SO-102 · USB 포트 고정이 없습니다 (자세한 표는 [소개](/docs/physical-labs) 4.2절). 설치와 관련해서는 이렇게 다릅니다.
+> <br>**Windows 판은 설치 과정이 Ubuntu 판과 다릅니다** 기능은 대부분 같고, USB 포트 고정이 없는 것처럼 다른 점은 [소개](/docs/physical-labs) 4.2절에 있습니다. 설치와 관련해서는 이렇게 다릅니다.
 >
 > - 관리자 권한 없이 내 계정에만 설치됩니다. 기능 패키지를 설치할 때도 관리자 비밀번호를 묻지 않습니다.
 > - NVIDIA GPU와 드라이버 570 이상이 있으면 설치 프로그램이 처음부터 GPU 버전 PyTorch를 설치합니다. 내려받기가 약 2.8GB 늘어나 시간도 더 걸립니다.
