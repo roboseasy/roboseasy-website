@@ -243,7 +243,7 @@ LeKiwi는 팔로워 팔이 로봇 안의 라즈베리파이에 연결되어 있�
 ### 6.3. Windows
 
 > **정보** ℹ️ `INFO`
-> <br>**Windows(최신 0.1.7)에서도 보정 순서는 같습니다** 포트가 `COM3`처럼 보이고, 보정 파일은 사용자 폴더(`%USERPROFILE%`) 아래의 같은 모양 경로(`.cache\huggingface\lerobot\calibration\…`)에 저장됩니다. `시리얼 포트 권한 문제` 창은 없습니다. SO-102와 새 LeKiwi(ROS 2)는 Windows 0.1.7에서 쓸 수 없습니다.
+> <br>**Windows 판에서도 보정 순서는 같습니다** 포트가 `COM3`처럼 보이고, 보정 파일은 사용자 폴더(`%USERPROFILE%`) 아래의 같은 모양 경로(`.cache\huggingface\lerobot\calibration\…`)에 저장됩니다. `시리얼 포트 권한 문제` 창은 없습니다.
 
 ---
 

@@ -317,7 +317,7 @@ Ubuntu 판 Physical Labs에서도 로봇 설정의 `2. Lekiwi (원격)` 칸에�
 > <br>**노트북을 로봇 AP에 붙이기 전에 앱을 켜 두세요** 앱은 켤 때 인터넷으로 로그인을 확인하므로, 인터넷이 없는 AP에 붙은 채로는 새로 켜지 못합니다. 켜 둔 앱은 AP에 붙은 뒤에도 계속 쓸 수 있습니다. AP에 붙어 있는 동안 수집한 데이터셋은 Hugging Face 업로드를 건너뛰고 PC에 남습니다.
 
 > **정보** ℹ️ `INFO`
-> <br>**Windows 판 Physical Labs(0.1.7)는 새 LeKiwi(ROS 2)를 아직 지원하지 않습니다** Windows PC에서는 웹 화면(2절)으로 네트워크를 바꿉니다.
+> <br>**Windows 판 Physical Labs는 0.2.6부터 새 LeKiwi(ROS 2)를 지원합니다** 그 전 판을 쓰는 Windows PC에서는 웹 화면(2절)으로 네트워크를 바꿉니다.
 
 ---
 
